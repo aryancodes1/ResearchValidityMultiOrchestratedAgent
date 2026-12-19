@@ -1,0 +1,86 @@
+# ResearchValiditySwarmAgent (inventcheck)
+
+A prior-art swarm that checks a confidential invention or research idea against published **papers** worldwide (OpenAlex) and **Indian patents** (Lens.org, jurisdiction IN only). A strong orchestrator model and fast worker models split the idea into features, search, map evidence with verbatim quotes, attack its novelty, audit the matches, and write a report:
+- a novelty-risk rating, computed by code
+- a feature-by-feature prior-art chart
+- "where you may still have room" directions
+
+See `REQUIREMENTS.md` for the spec. This is Mode B (invention check). Mode A (topic landscape) is not built yet.
+
+> A research aid, not legal advice. Every report carries a fixed disclaimer.
+
+## Setup
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # then fill in your keys
+```
+
+## Run
+```bash
+python3 -m inventcheck check --config runs/demo.yaml   # report: clients/demo/runs/test1/report.html
+python3 -m inventcheck purge demo                      # delete every file of a client
+```
+Write your own invention as a Markdown file and copy `runs/demo.yaml` for each run. The `.gitignore` excludes `clients/` and every `runs/*.yaml` except the demo, so client inventions and reports are never committed.
+
+## Keys (`.env`)
+| Variable | For | Notes |
+|---|---|---|
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` / `GROQ_API_KEY` | LLM agents | Set one. With none set, the signed-in `claude` CLI is used. |
+| `LLM_PROVIDER` | Force a provider | `anthropic`, `openai`, `gemini` or `groq`. Optional: otherwise the first key found, in that order. |
+| `ORCHESTRATOR_MODEL`, `WORKER_MODEL` | Override model names | Also settable per run as `orchestrator_model` / `worker_model` in the YAML |
+| `OPENALEX_API_KEY` | Paper search | Free key at openalex.org. Without one, OpenAlex allows about 100 searches a day per IP, about 1.5 runs. |
+| `LENS_API_KEY` | Indian patent search | From lens.org. Free for non-commercial use, a paid plan for commercial. Without it, patents are skipped. |
+
+## LLM providers
+| Provider | Orchestrator (AG-1) | Workers (AG-2…AG-9) | How |
+|---|---|---|---|
+| anthropic (default) | `claude-opus-5-5` | `claude-haiku-5-5` | Messages API with forced tool output, or `claude -p --json-schema` |
+| openai | `gpt-5` | `gpt-5-mini` | Chat Completions |
+| gemini | `gemini-2.5-pro` | `gemini-2.5-flash` | Google's OpenAI-compatible endpoint |
+| groq | `llama-3.3-70b-versatile` | `llama-3.1-8b-instant` | OpenAI-compatible |
+
+- **Structured output:** OpenAI, Gemini and Groq share one code path. It asks for JSON-schema output, falls back to JSON mode, then to extracting JSON from plain text. Every answer is validated against the agent's schema, and a failure is retried once with the error attached.
+- **Stale model names:** the non-Anthropic defaults may go out of date as providers rename models, so set them in `.env` if a call fails with "model not found".
+- **Model rule:** code enforces it for every provider (SYS-1). The orchestrator runs only on the strong model, and a worker may never run on the orchestrator's model.
+- **Cost tracking:** only the `claude` CLI reports dollar cost. Other providers log tokens per call in `run.log.json`.
+
+**Status:** Anthropic (CLI) is tested end to end. OpenAI, Gemini and Groq are tested against a mock server: the request format, the fallback chain and the schema checks. They have not yet been run against the real APIs.
+
+## Indian patents
+- **Source:** Lens.org Patent API, full-text query over title, abstract and claims.
+- **Filters:** `jurisdiction = IN`, and only documents published before the priority date.
+- **Why not IP India directly:** its own search (InPASS) has no API and is behind a CAPTCHA, so it is not used.
+- **Status: untested against the live API.** It was written from docs.api.lens.org, and the response parsing is tested on a sample. Run it once with a real key and check `data/corpus.json`.
+
+## Agents
+| Agent | Tier | Job |
+|---|---|---|
+| AG-1 Orchestrator | strong | Reviews the plan, writes the summary and claim-room directions |
+| AG-2 Query Strategist | fast | Writes search queries |
+| AG-3 Element Splitter | fast | Splits the invention into features (2–4 essential) |
+| AG-6 Element Mapper ×N | fast | Finds the closest documents per feature, with verbatim quotes |
+| AG-7 Prior-Art Hunter ×2 | fast | Adversarial re-search from new angles |
+| AG-9 Citation Checker ×N | fast | Audits every essential-feature match, plus a sample of the rest, and removes unsupported matches |
+
+Code-enforced checks:
+- **Model rule (SYS-1):** each agent runs only on its tier's model.
+- **Confidentiality (CF-2):** no query copies 6 or more words from the disclosure.
+- **Citations (SC-1, SC-2):** no invented document IDs, and every quote is verbatim.
+- **Novelty risk (IB-5):** computed by code, never by an LLM.
+
+## Benchmark (AT-2): does it find what the patent examiner cited?
+```bash
+python3 -m bench.answer_key 20 US10734673B2     # pick patents from public Google Patents pages
+python3 -m bench.run --limit 9                  # run on each claim 1, score recall@20
+```
+- **Answer key:** examiner-cited references read from individual `patents.google.com/patent/...` pages, which robots.txt allows, at one page every 2 s, and cached. The benchmark uses US patents because they list examiner citations. It scores **paper recall**. Indian-patent recall would need Indian patents with examiner citations, which aren't covered yet.
+- **Pilot (3 battery patents, 23 queries each because of the free OpenAlex allowance):**
+  - paper recall@20 was 22%
+  - all 9 missed papers were never retrieved by the search, not ranked too low
+- **Field finding (80 battery patents):** only 5.1% of examiner citations are papers.
+
+## Limits
+- Abstracts only, not full texts.
+- Indian patents only. No other patent office is searched, by design.
+- No Mode A grid, no `resume`, and no element checkpoint yet.
+- Hand-offs are stored as JSON under `clients/<id>/runs/<run>/memory/` and mirrored to ruflo memory when `ruflo_memory: true`.

@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# client data: confidential inventions and their reports (CF-3) - never commit
+clients/
+bench/clients/
+runs/*.yaml
+!runs/demo.yaml
+
+# caches and ruflo memory (may mirror client data)
+cache/
+.swarm/
+.claude-flow/
+__pycache__/
+*.pyc
+.DS_Store

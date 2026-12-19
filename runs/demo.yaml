@@ -1,0 +1,14 @@
+# Mode B test run on a fictional invention.
+client_id: demo
+run_id: test2
+disclosure: examples/demo-disclosure.md   # fictional test invention
+priority_date: "2024-06-01"   # only prior art published before this counts
+from_year: 2005
+per_query: 25                 # OpenAlex results per query
+max_corpus: 500
+candidates_per_element: 15    # docs shown to each Element Mapper
+citation_sample: 15
+max_workers: 8
+budget_usd: 5
+max_minutes: 25
+ruflo_memory: true            # mirror agent hand-offs into ruflo memory

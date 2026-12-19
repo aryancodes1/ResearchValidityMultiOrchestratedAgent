@@ -1,0 +1,3272 @@
+[
+ {
+  "pub": "US11217781B2",
+  "title": "Methods for manufacturing electrodes including fluoropolymer-based solid electrolyte interface layers",
+  "priority_date": "2019-04-08",
+  "abstract": "Methods for manufacturing electrodes include applying a fluoropolymer film to a lithium-based host material, defluorinating the fluoropolymer film by heating to produce a lithium electrode having a solid electrolyte interface (SEI) layer including defluorinated fluoropolymers and at least about 5 wt. % LiF. The fluoropolymers can include one or more of fluorinated ethylenepropylene, perfluoroalkoxy alkanes, vinylidenefluoride, and copolymers of perfluoromethylvinylether and tetrafluoroethylene. The fluoropolymers can include one or more fluorinated monomers, including hexafluoropropylene, tetrafluoroethylene, ethylene-tetrafluoroethylene, perfluoroethers, and vinylidene fluoride. The \u00e2\u0080\u0094CF3 functional groups of the defluorinated fluoropolymers can be about 3 wt. % to about 10 wt. % of the SEI layer. The SEI layer can include about 30 wt. % to about 50 wt. % LiF. The method can include assembling a battery cell by disposing a battery separator between a cathode and the electrode, and disposing the battery separator, the cathode, and the electrode in an electrolyte.",
+  "claim1": "1. A method for manufacturing an electrode, the method comprising: providing an electrode comprising a current collector and a lithium-based host material applied thereto; applying a fluoropolymer film including one or more fluoropolymers to an exposed surface of the lithium-based host material; and defluorinating the fluoropolymer film by heating to produce a lithium electrode having a solid electrolyte interface (SEI) layer comprising defluorinated fluoropolymers and at least about 5 wt. % LiF, wherein the heating occurs below the melting point of the lithium-based host material.",
+  "cited_patents": [
+   {
+    "pub": "JPH10134819A",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "US6759164B2",
+    "examiner": false,
+    "title": "Use of heat-treated electrodes containing a polyamic acid-PVDF binder mixture"
+   },
+   {
+    "pub": "JP4516206B2",
+    "examiner": false,
+    "title": "Lithium battery gasket"
+   },
+   {
+    "pub": "US20110236567A1",
+    "examiner": false,
+    "title": "Method of forming electrode"
+   },
+   {
+    "pub": "KR20120086126A",
+    "examiner": false,
+    "title": "lithium battery with header coating layer"
+   },
+   {
+    "pub": "JP2013054743A",
+    "examiner": false,
+    "title": "System for providing internet access to automotive vehicle having multimedia device"
+   },
+   {
+    "pub": "EP2589684A1",
+    "examiner": false,
+    "title": "Electrodes, their use and electrochemical cell"
+   },
+   {
+    "pub": "KR20130053818A",
+    "examiner": false,
+    "title": "Lithium air battery apparatus"
+   },
+   {
+    "pub": "US20150056507A1",
+    "examiner": false,
+    "title": "Lithium-based battery electrodes"
+   },
+   {
+    "pub": "US20150056493A1",
+    "examiner": false,
+    "title": "Coated porous separators and coated electrodes for lithium batteries"
+   },
+   {
+    "pub": "US8974946B2",
+    "examiner": false,
+    "title": "Coating for separator or cathode of lithium\u00e2\u0080\u0094sulfur or silicon\u00e2\u0080\u0094sulfur battery"
+   },
+   {
+    "pub": "KR20150063620A",
+    "examiner": false,
+    "title": "Negative active material for rechargeable lithium battery, method of preparing the same, and rechargeable lithium battery including the same"
+   },
+   {
+    "pub": "US9123939B2",
+    "examiner": false,
+    "title": "Anodes including mesoporous hollow silicon particles and a method for synthesizing mesoporous hollow silicon particles"
+   },
+   {
+    "pub": "US9160036B2",
+    "examiner": false,
+    "title": "Electrolyte additives for lithium sulfur rechargeable batteries"
+   },
+   {
+    "pub": "US20150349307A1",
+    "examiner": false,
+    "title": "Method for preparing a coated lithium battery component"
+   },
+   {
+    "pub": "US9252411B2",
+    "examiner": false,
+    "title": "Multifunction battery separator"
+   },
+   {
+    "pub": "US9302914B2",
+    "examiner": false,
+    "title": "Methods for making hollow carbon materials and active materials for electrodes"
+   },
+   {
+    "pub": "US20160111721A1",
+    "examiner": false,
+    "title": "Voltage-responsive coating for lithium-sulfur battery"
+   },
+   {
+    "pub": "US9362552B2",
+    "examiner": false,
+    "title": "Lithium ion battery electrode materials and methods of making the same"
+   },
+   {
+    "pub": "US20160164060A1",
+    "examiner": false,
+    "title": "Coated separators for lithium batteries and related methods"
+   },
+   {
+    "pub": "US20160172706A1",
+    "examiner": false,
+    "title": "Electrolyte and electrode structure"
+   },
+   {
+    "pub": "US20160172710A1",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US9373829B2",
+    "examiner": false,
+    "title": "Porous interlayer for a lithium-sulfur battery"
+   },
+   {
+    "pub": "US20160204476A1",
+    "examiner": true,
+    "title": "Protective film, separator and secondary battery using the same"
+   },
+   {
+    "pub": "US9537144B2",
+    "examiner": false,
+    "title": "Single lithium ion conductor as binder in lithium-sulfur or silicon-sulfur battery"
+   },
+   {
+    "pub": "WO2017045573A1",
+    "examiner": false,
+    "title": "Activated carbon powders for hybrid supercapacitor-battery systems"
+   },
+   {
+    "pub": "US9647254B2",
+    "examiner": false,
+    "title": "Coated separator and one-step method for preparing the same"
+   },
+   {
+    "pub": "US9742028B2",
+    "examiner": false,
+    "title": "Flexible membranes and coated electrodes for lithium based batteries"
+   },
+   {
+    "pub": "US20170271678A1",
+    "examiner": false,
+    "title": "Primer Surface Coating For High-Performance Silicon-Based Electrodes"
+   },
+   {
+    "pub": "US9887429B2",
+    "examiner": false,
+    "title": "Laminated lithium battery"
+   },
+   {
+    "pub": "US9896763B2",
+    "examiner": false,
+    "title": "Particle reactor for atomic layer deposition (ALD) and chemical vapor deposition (CVD) processes"
+   },
+   {
+    "pub": "US9905847B2",
+    "examiner": false,
+    "title": "Forming electrode active materials"
+   },
+   {
+    "pub": "US9923189B2",
+    "examiner": false,
+    "title": "Electrophoretic deposition of an electrode for a lithium-based battery"
+   },
+   {
+    "pub": "US9929435B2",
+    "examiner": false,
+    "title": "Electrolyte structure for metal batteries"
+   },
+   {
+    "pub": "US9979008B2",
+    "examiner": false,
+    "title": "Methods for making a solid electrolyte interface layer on a surface of an electrode"
+   },
+   {
+    "pub": "US9985284B2",
+    "examiner": false,
+    "title": "Forming sulfur-based positive electrode active materials"
+   },
+   {
+    "pub": "WO2018164094A1",
+    "examiner": true,
+    "title": "Collector for electricity storage devices, method for producing same, and coating liquid used in production of same"
+   },
+   {
+    "pub": "US10084204B2",
+    "examiner": false,
+    "title": "Electrolyte solution and sulfur-based or selenium-based batteries including the electrolyte solution"
+   },
+   {
+    "pub": "US10128481B2",
+    "examiner": false,
+    "title": "Lithium-based battery separator and method for making the same"
+   },
+   {
+    "pub": "US10199643B2",
+    "examiner": false,
+    "title": "Negative electrode for lithium-based batteries"
+   },
+   {
+    "pub": "US20190067675A1",
+    "examiner": false,
+    "title": "Methods of applying self-forming artificial solid electrolyte interface (sei) layer to stabilize cycle stability of electrodes in lithium batteries"
+   },
+   {
+    "pub": "US10312501B2",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US10326166B2",
+    "examiner": false,
+    "title": "Gel electrolytes and precursors thereof"
+   },
+   {
+    "pub": "US10367201B2",
+    "examiner": false,
+    "title": "Negative electrode including a polymeric single-ion conductor coating"
+   },
+   {
+    "pub": "US10381170B2",
+    "examiner": false,
+    "title": "Microporous and hierarchical porous carbon"
+   },
+   {
+    "pub": "US10396360B2",
+    "examiner": false,
+    "title": "Polymerization process for forming polymeric ultrathin conformal coatings on electrode materials"
+   },
+   {
+    "pub": "US10431849B2",
+    "examiner": false,
+    "title": "High energy density alkali metal batteries incorporating solid electrolytes"
+   },
+   {
+    "pub": "US20190312254A1",
+    "examiner": false,
+    "title": "Protective coating for lithium-containing electrode and methods of making the same"
+   },
+   {
+    "pub": "US20190393549A1",
+    "examiner": false,
+    "title": "Sulfide and oxy-sulfide glass and glass-ceramic films for batteries incorporating metallic anodes"
+   },
+   {
+    "pub": "US10573879B2",
+    "examiner": false,
+    "title": "Electrolytes and methods for using the same"
+   },
+   {
+    "pub": "US10629941B2",
+    "examiner": false,
+    "title": "Making a pouch format cell and attaching a tab to an electrode"
+   },
+   {
+    "pub": "US10629949B2",
+    "examiner": false,
+    "title": "Passivation of sulfide, oxide, and oxysulfide glass electrolyte films for lithium metal batteries"
+   },
+   {
+    "pub": "US10734673B2",
+    "examiner": false,
+    "title": "Ionically-conductive reinforced glass ceramic separators/solid electrolytes"
+   },
+   {
+    "pub": "CN111799433A",
+    "examiner": false,
+    "title": "Method for manufacturing an electrode comprising a solid electrolyte interface layer based on fluoropolymers"
+   },
+   {
+    "pub": "CN1179432C",
+    "examiner": true,
+    "title": "Method for forming lithium metal anode protective layer of lithium battery"
+   },
+   {
+    "pub": "KR100522694B1",
+    "examiner": true,
+    "title": "Lithium-sulfur battery"
+   },
+   {
+    "pub": "CN104488126B",
+    "examiner": true,
+    "title": "Electrode for secondary battery component and the lithium secondary battery comprising it"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "Elena Markevich, Gregory Salitra, and Daron Aurbach, \" Fluoroethylene Carbonate as an Important Component for the Formation of an Effective Solid Electrolyte Interphase on Anodes and Cathodes for Advcanced Li-ion Batteries \", May 5, 2017, ACS Energy Letters 2017, 2, 1337-1345. (Year: 2017).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Fan, Xiulin et al., \" Highly Fluorinated Interphases Enable High-Voltage Li-Metal Batteries. \" Chem: Cell Press, vol. 4, No. 1, pp. 174-185 (2018).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "German Office Action for application No. 10 2019 115 448.0 dated Dec. 20, 2019, 5 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Soshi Shiraishi and Osamu Tanaike, \" Application of Carbon Materials Derived from Fluorocarbons in an Electrochemical Capacitor \", May 8, 2015, Advanced Fluoride-Based Materials for Energy Conversion, pp. 415-430. (Year: 2015).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Xue-Xiang Zhang, Xin-Bing Cheng, Xiang Chen, Chong Yan, and Qiang Zhang, \" Fluoroethylene Carbonate Additives to Render Uniform Li Deposits in Lithium Metal Batteries \", Advanced Functional Materials, 2017, 27, 1605989. (Year: 2017).",
+    "examiner": true,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN115101717A",
+   "CN115312770B",
+   "CN116825971B",
+   "KR102808085B1",
+   "KR102808101B1",
+   "KR102808771B1",
+   "US11217781B2",
+   "US11522221B2",
+   "US11600825B2",
+   "US11757082B2",
+   "US12770857B2",
+   "US20220344700A1",
+   "US20230088558A1",
+   "US20230109953A1",
+   "US20250132348A1",
+   "US20250233151A1",
+   "US20250286065A1"
+  ]
+ },
+ {
+  "pub": "US11799083B2",
+  "title": "Lithiation additive for a positive electrode",
+  "priority_date": "2021-08-26",
+  "abstract": "The present disclosure provides an electrochemical cell that cycles lithium ions. The electrochemical cell includes a positive electrode and a negative electrode. The positive electrode includes a positive electroactive material and a lithiation additive blended with the positive electroactive material. The lithiation additive includes a lithium-containing material and one or more metals. The lithium-containing material is represented by LiX, where X is hydrogen (H), oxygen (O), nitrogen (N), fluorine (F), phosphorous (P), or sulfur (S). The one or more metals are selected from the group consisting of: iron (Fe), copper (Cu), cobalt (Co), manganese (Mn), and combinations thereof. The negative electrode may include a volume-expanding negative electroactive material.",
+  "claim1": "1. A lithiation additive for a positive electrode, the lithiating additive comprising: a lithium-containing material comprising lithium fluoride (LiF); and iron (Fe) wherein the lithiation additive is configured for use with a positive electrode.",
+  "cited_patents": [
+   {
+    "pub": "US5871720A",
+    "examiner": false,
+    "title": "Cosmetic compositions with DBS and functionalized silicones"
+   },
+   {
+    "pub": "US6060184A",
+    "examiner": false,
+    "title": "Inorganic and organic nitrate additives for nonaqueous electrolyte in alkali metal electrochemical cells"
+   },
+   {
+    "pub": "US6451487B1",
+    "examiner": false,
+    "title": "Composite coating LiPO3"
+   },
+   {
+    "pub": "US20040018430A1",
+    "examiner": false,
+    "title": "Electrodes and related devices"
+   },
+   {
+    "pub": "US7018607B2",
+    "examiner": false,
+    "title": "Cathode material for lithium battery"
+   },
+   {
+    "pub": "US20070238023A1",
+    "examiner": false,
+    "title": "Lithium Titanate And Method Of Forming The Same"
+   },
+   {
+    "pub": "US7285260B2",
+    "examiner": false,
+    "title": "Synthesis method for carbon material based on LixM1-yM'(XO4)n"
+   },
+   {
+    "pub": "US20080131783A1",
+    "examiner": false,
+    "title": "Negative active material composition for a rechargeable lithium battery, a negative electrode for a rechargeable lithium battery, and a rechargeable lithium battery including same"
+   },
+   {
+    "pub": "US20080226987A1",
+    "examiner": false,
+    "title": "Lithium titanate and lithium cells and batteries including the same"
+   },
+   {
+    "pub": "US20080261116A1",
+    "examiner": false,
+    "title": "Method of depositing silicon on carbon materials and forming an anode for use in lithium ion batteries"
+   },
+   {
+    "pub": "US7491467B2",
+    "examiner": false,
+    "title": "Negative electrode for nonaqueous electrolyte secondary battery and nonaqueous electrolyte secondary battery using the same"
+   },
+   {
+    "pub": "US20090136415A1",
+    "examiner": false,
+    "title": "Lithium titanate and method of forming the same"
+   },
+   {
+    "pub": "US20090140742A1",
+    "examiner": false,
+    "title": "Method and system for determining a state of charge of a battery"
+   },
+   {
+    "pub": "US20090253042A1",
+    "examiner": false,
+    "title": "Method of preparing positive active material for rechargeable lithium battery, positive active material for rechargeable lithium battery prepared by same, and rechargeable lithium battery including positive active material"
+   },
+   {
+    "pub": "US20090325071A1",
+    "examiner": false,
+    "title": "Intercalation Electrode Based on Ordered Graphene Planes"
+   },
+   {
+    "pub": "US7651732B2",
+    "examiner": false,
+    "title": "Magnesium-titanium solid solution alloys"
+   },
+   {
+    "pub": "US20100079145A1",
+    "examiner": false,
+    "title": "System and method to determine the state of charge of a battery using magnetostriction to detect magnetic response of battery material"
+   },
+   {
+    "pub": "US7722994B2",
+    "examiner": false,
+    "title": "Lithium-ion battery non-aqueous electrolytes"
+   },
+   {
+    "pub": "US20100143790A1",
+    "examiner": false,
+    "title": "Nonaqueous electrolyte battery"
+   },
+   {
+    "pub": "US7736805B2",
+    "examiner": false,
+    "title": "Lithium hydride negative electrode for rechargeable lithium batteries"
+   },
+   {
+    "pub": "US20100272612A1",
+    "examiner": false,
+    "title": "Vapor Sensor Materials Having Polymer-Grafted Conductive Particles"
+   },
+   {
+    "pub": "US20110017528A1",
+    "examiner": false,
+    "title": "Lithium ion batteries with long cycling performance"
+   },
+   {
+    "pub": "US20110086249A1",
+    "examiner": false,
+    "title": "Liquid rechargeable lithium ion battery"
+   },
+   {
+    "pub": "US20110086294A1",
+    "examiner": false,
+    "title": "Electrodes including an embedded compressible or shape changing component"
+   },
+   {
+    "pub": "US20110091768A1",
+    "examiner": false,
+    "title": "Nonaqueous electrolytic solution for secondary battery and nonaqueous electrolyte secondary battery"
+   },
+   {
+    "pub": "US20110111308A1",
+    "examiner": false,
+    "title": "Electrolyte for a lithium ion battery"
+   },
+   {
+    "pub": "US20110121225A1",
+    "examiner": false,
+    "title": "Hybrid two- and three-component host-guest nanocomposites and method for manufacturing the same"
+   },
+   {
+    "pub": "US20110151333A1",
+    "examiner": false,
+    "title": "Lithium ion battery"
+   },
+   {
+    "pub": "US20110155962A1",
+    "examiner": false,
+    "title": "Electrically conductive polymers with enhanced conductivity"
+   },
+   {
+    "pub": "US20110165459A1",
+    "examiner": false,
+    "title": "Lithium ion battery"
+   },
+   {
+    "pub": "US20110189577A1",
+    "examiner": false,
+    "title": "Bipolar electrode/separator assembly, bipolar battery comprising the same and method of manufacturing the same"
+   },
+   {
+    "pub": "US20110200863A1",
+    "examiner": false,
+    "title": "Lithium-ion batteries with coated separators"
+   },
+   {
+    "pub": "US20110200781A1",
+    "examiner": false,
+    "title": "Fluid displacing transmission filler"
+   },
+   {
+    "pub": "US20110223490A1",
+    "examiner": false,
+    "title": "Nonaqueous electrolyte secondary battery"
+   },
+   {
+    "pub": "US20110224928A1",
+    "examiner": false,
+    "title": "Battery state estimator using multiple sampling rates"
+   },
+   {
+    "pub": "US20110250478A1",
+    "examiner": false,
+    "title": "Lithium-ion cell with an array of reference electrodes"
+   },
+   {
+    "pub": "US8101152B1",
+    "examiner": false,
+    "title": "Sonochemical synthesis of titanium-containing oxides"
+   },
+   {
+    "pub": "US20120086457A1",
+    "examiner": false,
+    "title": "Temperature compensation for magnetic determination method for the state of charge of a battery"
+   },
+   {
+    "pub": "US20120100403A1",
+    "examiner": false,
+    "title": "Electrolytic cell and method of estimating a state of charge thereof"
+   },
+   {
+    "pub": "US20120101674A1",
+    "examiner": false,
+    "title": "Method for determining a state of a rechargeable battery device in real time"
+   },
+   {
+    "pub": "US20120105068A1",
+    "examiner": false,
+    "title": "Method and apparatus for assessing battery state of health"
+   },
+   {
+    "pub": "US20120105069A1",
+    "examiner": false,
+    "title": "Method and apparatus for assessing battery state of health"
+   },
+   {
+    "pub": "US20120109503A1",
+    "examiner": false,
+    "title": "Li-ION BATTERY FOR VEHICLES WITH ENGINE START-STOP OPERATIONS"
+   },
+   {
+    "pub": "US20120121989A1",
+    "examiner": false,
+    "title": "Electrolytes for rechargeable batteries"
+   },
+   {
+    "pub": "US20120156568A1",
+    "examiner": false,
+    "title": "Battery separators with variable porosity"
+   },
+   {
+    "pub": "US20120156569A1",
+    "examiner": false,
+    "title": "Battery separators with variable porosity"
+   },
+   {
+    "pub": "US20120169297A1",
+    "examiner": false,
+    "title": "Secondary battery with a rapid charging capability"
+   },
+   {
+    "pub": "US20120208087A1",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "US8247116B2",
+    "examiner": false,
+    "title": "Electrode of lithium ion battery, method for making the same, and lithium ion battery using the same"
+   },
+   {
+    "pub": "US20120219852A1",
+    "examiner": false,
+    "title": "Negative electrode for a lithium ion battery"
+   },
+   {
+    "pub": "US20120229096A1",
+    "examiner": false,
+    "title": "Method of depositing silicon on carbon nanomaterials and forming an anode for use in lithium ion batteries"
+   },
+   {
+    "pub": "US20120227252A1",
+    "examiner": false,
+    "title": "Silicate cathode for use in lithium ion batteries"
+   },
+   {
+    "pub": "US20120231321A1",
+    "examiner": false,
+    "title": "Integral bi-layer separator-electrode construction for lithium-ion batteries"
+   },
+   {
+    "pub": "US20120231325A1",
+    "examiner": false,
+    "title": "Electrolyte for a lithium rechargeable battery, lithium rechargeable battery including the same, and method of manufacturing a lithium rechargeable battery"
+   },
+   {
+    "pub": "US20120244390A1",
+    "examiner": false,
+    "title": "Self healing lithium-ion battery negative electrodes, product including same, and methods of making and using same"
+   },
+   {
+    "pub": "US20120244418A1",
+    "examiner": false,
+    "title": "Liquid-metal negative electrode for lithium-ion batteries"
+   },
+   {
+    "pub": "US20120264017A1",
+    "examiner": false,
+    "title": "Encapsulated sulfur cathode for lithium ion battery"
+   },
+   {
+    "pub": "US8309644B1",
+    "examiner": false,
+    "title": "Methods of treating carbon fibers, fiber-reinforced resins, and methods of making the fiber-reinforced resins"
+   },
+   {
+    "pub": "US20120295155A1",
+    "examiner": false,
+    "title": "Silicon oxide based high capacity anode materials for lithium ion batteries"
+   },
+   {
+    "pub": "US20120301790A1",
+    "examiner": false,
+    "title": "Lithium ion secondary battery electrode and method of forming same"
+   },
+   {
+    "pub": "US20120308853A1",
+    "examiner": false,
+    "title": "Mitigation of mechanical degradation in lithium battery materials using biconcave electrode particles"
+   },
+   {
+    "pub": "US20120308872A1",
+    "examiner": false,
+    "title": "Separators for a lithium ion battery"
+   },
+   {
+    "pub": "US20120328927A1",
+    "examiner": false,
+    "title": "Electrochemical devices and rechargeable lithium ion batteries"
+   },
+   {
+    "pub": "US8394539B2",
+    "examiner": false,
+    "title": "Lithium salts of fluorinated borate esters for lithium-ion batteries"
+   },
+   {
+    "pub": "US20130071742A1",
+    "examiner": false,
+    "title": "Lithium ion batteries"
+   },
+   {
+    "pub": "US20130071736A1",
+    "examiner": false,
+    "title": "Phase separated silicon-tin composite as negative electrode material for lithium-ion batteries"
+   },
+   {
+    "pub": "US20130099159A1",
+    "examiner": false,
+    "title": "Production of metal or metalloid nanoparticles"
+   },
+   {
+    "pub": "US20130122374A1",
+    "examiner": false,
+    "title": "Lithium-ion battery electrodes with shape-memory-alloy current collecting substrates"
+   },
+   {
+    "pub": "US20130131200A1",
+    "examiner": false,
+    "title": "Making a lithium ion battery separator"
+   },
+   {
+    "pub": "US8455140B1",
+    "examiner": false,
+    "title": "Porous polymer separator layer having a non-uniform cross sectional thickness for use in a secondary liquid electrolyte battery"
+   },
+   {
+    "pub": "US8460591B2",
+    "examiner": false,
+    "title": "Porous membranes and methods of making the same"
+   },
+   {
+    "pub": "US8460829B1",
+    "examiner": false,
+    "title": "Porous polymer separator layer having a non-uniform cross-sectional thickness for use in a secondary liquid-electrolyte battery"
+   },
+   {
+    "pub": "US20130157125A1",
+    "examiner": false,
+    "title": "Reinforced battery electrodes"
+   },
+   {
+    "pub": "US8470898B2",
+    "examiner": false,
+    "title": "Methods of making lithium ion battery separators"
+   },
+   {
+    "pub": "US20130177808A1",
+    "examiner": false,
+    "title": "Anode protector of lithium-ion battery and method for fabricating the same"
+   },
+   {
+    "pub": "US20130175998A1",
+    "examiner": false,
+    "title": "Battery depower for automobile batteries"
+   },
+   {
+    "pub": "US20130177804A1",
+    "examiner": false,
+    "title": "Methods for making battery electrode systems"
+   },
+   {
+    "pub": "US20130183582A1",
+    "examiner": false,
+    "title": "Lithium ion battery"
+   },
+   {
+    "pub": "US20130189576A1",
+    "examiner": false,
+    "title": "Fade-resistant high capacity electrodes for a lithium-ion battery"
+   },
+   {
+    "pub": "US20130227252A1",
+    "examiner": false,
+    "title": "Add Instructions to Add Three Source Operands"
+   },
+   {
+    "pub": "US20130224602A1",
+    "examiner": false,
+    "title": "Electrode-separator integral segment for a lithium ion battery"
+   },
+   {
+    "pub": "US20130234674A1",
+    "examiner": false,
+    "title": "Lithium battery with silicon-based anode and silicate-based cathode"
+   },
+   {
+    "pub": "US20130284338A1",
+    "examiner": false,
+    "title": "Self assembly of graphene materials"
+   },
+   {
+    "pub": "US20130319599A1",
+    "examiner": false,
+    "title": "Non-woven polymer fiber mat for use in a lithium ion battery electrochemical cell"
+   },
+   {
+    "pub": "US20130323585A1",
+    "examiner": false,
+    "title": "Negative electrode for power storage device and power storage device"
+   },
+   {
+    "pub": "US20130323595A1",
+    "examiner": false,
+    "title": "Lithium ion battery electrode materials and methods of making the same"
+   },
+   {
+    "pub": "US20140023931A1",
+    "examiner": false,
+    "title": "Physically cross-linked gel electrolyte"
+   },
+   {
+    "pub": "US20140038024A1",
+    "examiner": false,
+    "title": "Composite separator for use in a lithium ion battery electrochemical cell"
+   },
+   {
+    "pub": "WO2014022986A1",
+    "examiner": false,
+    "title": "Composite cathode materials with controlled irreversible capacity loss for lithium ion batteries"
+   },
+   {
+    "pub": "US20140113197A1",
+    "examiner": false,
+    "title": "Coatings for lithium titanate to suppress gas generation in lithium-ion batteries and methods for making and use thereof"
+   },
+   {
+    "pub": "CN103943819A",
+    "examiner": false,
+    "title": "Ultrathin surface coating on negative electrodes to prevent transition metal deposition and methods for making and use thereof"
+   },
+   {
+    "pub": "US20140272526A1",
+    "examiner": false,
+    "title": "Porous separator for a lithium ion battery and a method of making the same"
+   },
+   {
+    "pub": "US20140265557A1",
+    "examiner": false,
+    "title": "Single-lithium ion conductor as binder in lithium-sulfur or silicon-sulfur battery"
+   },
+   {
+    "pub": "US20140272584A1",
+    "examiner": false,
+    "title": "Method for pre-lithiation of the negative electrode in lithium ion batteries"
+   },
+   {
+    "pub": "US20140272569A1",
+    "examiner": false,
+    "title": "Coating for separator or cathode of lithium-sulfur or silicon-sulfur battery"
+   },
+   {
+    "pub": "US20140272573A1",
+    "examiner": false,
+    "title": "Anodes including mesoporous hollow silicon particles and a method for synthesizing mesoporous hollow silicon particles"
+   },
+   {
+    "pub": "US20140272578A1",
+    "examiner": false,
+    "title": "Porous, amorphous lithium storage materials and a method for making the same"
+   },
+   {
+    "pub": "US20140272603A1",
+    "examiner": false,
+    "title": "Electrolyte additives for lithium sulfur rechargeable batteries"
+   },
+   {
+    "pub": "US20140272558A1",
+    "examiner": false,
+    "title": "Electrode for a lithium-based secondary electrochemical device and method of forming same"
+   },
+   {
+    "pub": "WO2014182281A1",
+    "examiner": false,
+    "title": "Voltage-responsive coating for lithium-sulfur battery"
+   },
+   {
+    "pub": "US20140375325A1",
+    "examiner": false,
+    "title": "Battery with reference electrode for voltage monitoring"
+   },
+   {
+    "pub": "US20150014890A1",
+    "examiner": false,
+    "title": "Surface coating method and method for improving electrochemical performance of an electrode for a lithium based battery"
+   },
+   {
+    "pub": "US20150056517A1",
+    "examiner": false,
+    "title": "Flexible membranes and coated electrodes for lithium based batteries"
+   },
+   {
+    "pub": "US20150056507A1",
+    "examiner": false,
+    "title": "Lithium-based battery electrodes"
+   },
+   {
+    "pub": "US20150056493A1",
+    "examiner": false,
+    "title": "Coated porous separators and coated electrodes for lithium batteries"
+   },
+   {
+    "pub": "US20150093628A1",
+    "examiner": false,
+    "title": "Lithium ion battery components with chelating agents having oriented permanent dipole moments"
+   },
+   {
+    "pub": "US20150093639A1",
+    "examiner": false,
+    "title": "Lithium ion battery electrodes"
+   },
+   {
+    "pub": "US20150093626A1",
+    "examiner": false,
+    "title": "Lithium ion battery separators and electrodes"
+   },
+   {
+    "pub": "US20150162583A1",
+    "examiner": false,
+    "title": "Coated separator and one-step method for preparing the same"
+   },
+   {
+    "pub": "US20150236343A1",
+    "examiner": false,
+    "title": "Coated electrodes for lithium batteries"
+   },
+   {
+    "pub": "US20150236324A1",
+    "examiner": false,
+    "title": "Lithium-based battery separator and method for making the same"
+   },
+   {
+    "pub": "WO2015126649A1",
+    "examiner": false,
+    "title": "Electrolytes and methods for using the same"
+   },
+   {
+    "pub": "US20150246816A1",
+    "examiner": false,
+    "title": "Methods for making hollow carbon materials and active materials for electrodes"
+   },
+   {
+    "pub": "US20150333318A1",
+    "examiner": false,
+    "title": "Negative electrode material for lithium-based batteries"
+   },
+   {
+    "pub": "US20150349307A1",
+    "examiner": false,
+    "title": "Method for preparing a coated lithium battery component"
+   },
+   {
+    "pub": "US20150348307A1",
+    "examiner": false,
+    "title": "Apparatus and method of traversing acceleration structure in ray tracing"
+   },
+   {
+    "pub": "US20160006024A1",
+    "examiner": false,
+    "title": "Negative electrode material for lithium-based batteries"
+   },
+   {
+    "pub": "US20160020453A1",
+    "examiner": false,
+    "title": "Methods for forming negative electrode active materials for lithium-based batteries"
+   },
+   {
+    "pub": "US20160020491A1",
+    "examiner": false,
+    "title": "Electrolyte solution and sulfur-based or selenium-based batteries including the electrolyte solution"
+   },
+   {
+    "pub": "US9252411B2",
+    "examiner": false,
+    "title": "Multifunction battery separator"
+   },
+   {
+    "pub": "US20160141598A1",
+    "examiner": false,
+    "title": "Methods for making a solid electrolyte interface layer on a surface of an electrode"
+   },
+   {
+    "pub": "US20160149206A1",
+    "examiner": false,
+    "title": "Methods for forming electrode materials for lithium-based batteries"
+   },
+   {
+    "pub": "US20160172711A1",
+    "examiner": false,
+    "title": "Electrolyte and lithium based batteries"
+   },
+   {
+    "pub": "US20160172706A1",
+    "examiner": false,
+    "title": "Electrolyte and electrode structure"
+   },
+   {
+    "pub": "US20160172710A1",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US20160172681A1",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US20160172665A1",
+    "examiner": false,
+    "title": "Negative electrode for lithium-based batteries"
+   },
+   {
+    "pub": "US9373829B2",
+    "examiner": false,
+    "title": "Porous interlayer for a lithium-sulfur battery"
+   },
+   {
+    "pub": "US20160211498A1",
+    "examiner": false,
+    "title": "Thin and flexible solid electrolyte for lithium-ion batteries"
+   },
+   {
+    "pub": "US20160254567A1",
+    "examiner": false,
+    "title": "Electrolyte structure for metal batteries"
+   },
+   {
+    "pub": "US9437871B2",
+    "examiner": false,
+    "title": "Sulfur based active material for a positive electrode"
+   },
+   {
+    "pub": "US20160365558A1",
+    "examiner": false,
+    "title": "Separator for lithium-based batteries"
+   },
+   {
+    "pub": "US20160372743A1",
+    "examiner": false,
+    "title": "Multi-layer polymer coated li anode for high density li metal battery"
+   },
+   {
+    "pub": "US9531004B2",
+    "examiner": false,
+    "title": "Multifunctional hybrid coatings for electrodes made by atomic layer deposition techniques"
+   },
+   {
+    "pub": "US20170077520A1",
+    "examiner": false,
+    "title": "Positive electrode including discrete aluminum oxide nanomaterials and method for forming aluminum oxide nanomaterials"
+   },
+   {
+    "pub": "WO2017045573A1",
+    "examiner": false,
+    "title": "Activated carbon powders for hybrid supercapacitor-battery systems"
+   },
+   {
+    "pub": "US20170141383A1",
+    "examiner": false,
+    "title": "Forming electrode active materials"
+   },
+   {
+    "pub": "US20170141382A1",
+    "examiner": false,
+    "title": "Forming sulfur-based positive electrode active materials"
+   },
+   {
+    "pub": "US20170155175A1",
+    "examiner": false,
+    "title": "Lithium ion battery with ion traps"
+   },
+   {
+    "pub": "US20170179482A1",
+    "examiner": false,
+    "title": "Battery life by controlling the voltage window of the negative electrode"
+   },
+   {
+    "pub": "US20170179469A1",
+    "examiner": false,
+    "title": "Lithium ion battery components"
+   },
+   {
+    "pub": "US20170214079A1",
+    "examiner": false,
+    "title": "Making a pouch format cell and attaching a tab to an electrode"
+   },
+   {
+    "pub": "US20170222210A1",
+    "examiner": false,
+    "title": "Electrophoretic deposition of an electrode for a lithium-based battery"
+   },
+   {
+    "pub": "US20170271678A1",
+    "examiner": false,
+    "title": "Primer Surface Coating For High-Performance Silicon-Based Electrodes"
+   },
+   {
+    "pub": "US20170288230A1",
+    "examiner": false,
+    "title": "Negative electrode including a polymeric single-ion conductor coating"
+   },
+   {
+    "pub": "US20170288209A1",
+    "examiner": false,
+    "title": "Lithium titanate structures for lithium ion batteries formed using element selective sputtering"
+   },
+   {
+    "pub": "US20170338490A1",
+    "examiner": false,
+    "title": "Polymerization process for forming polymeric ultrathin conformal coatings on electrode materials"
+   },
+   {
+    "pub": "US20180006342A1",
+    "examiner": false,
+    "title": "System and method for sensing battery cell swelling"
+   },
+   {
+    "pub": "JP2018018581A",
+    "examiner": true,
+    "title": "Lithium ion battery"
+   },
+   {
+    "pub": "US20180048022A1",
+    "examiner": false,
+    "title": "Gel electrolytes and precursors thereof"
+   },
+   {
+    "pub": "US9896763B2",
+    "examiner": false,
+    "title": "Particle reactor for atomic layer deposition (ALD) and chemical vapor deposition (CVD) processes"
+   },
+   {
+    "pub": "JP2018049848A",
+    "examiner": true,
+    "title": "Improved lithium manganese oxide compositions"
+   },
+   {
+    "pub": "US9937481B1",
+    "examiner": false,
+    "title": "Processing equipment for using organic vapor to remove water from electrode materials and cell cores"
+   },
+   {
+    "pub": "US20180108952A1",
+    "examiner": false,
+    "title": "Three-electrode test cell"
+   },
+   {
+    "pub": "US20180123124A1",
+    "examiner": false,
+    "title": "Negative electrode including silicon nanoparticles having a carbon coating thereon"
+   },
+   {
+    "pub": "US20180151887A1",
+    "examiner": false,
+    "title": "Coated lithium metal negative electrode"
+   },
+   {
+    "pub": "US20180198115A1",
+    "examiner": false,
+    "title": "Method for reducing residual water content in battery material"
+   },
+   {
+    "pub": "US20180287207A1",
+    "examiner": false,
+    "title": "Microporous and hierarchical porous carbon"
+   },
+   {
+    "pub": "US20180309165A1",
+    "examiner": false,
+    "title": "High energy density alkali metal batteries incorporating solid electrolytes"
+   },
+   {
+    "pub": "US20180309169A1",
+    "examiner": false,
+    "title": "Electrolyte system for silicon-containing electrodes"
+   },
+   {
+    "pub": "US20180309166A1",
+    "examiner": false,
+    "title": "Passivation of sulfide, oxide, and oxysulfide glass electrolyte films for lithium metal batteries"
+   },
+   {
+    "pub": "US20180358656A1",
+    "examiner": false,
+    "title": "Additive for non-aqueous electrolyte"
+   },
+   {
+    "pub": "US20180375148A1",
+    "examiner": false,
+    "title": "Ionically-conductive reinforced glass ceramic separators/solid electrolytes"
+   },
+   {
+    "pub": "US20190051926A1",
+    "examiner": false,
+    "title": "Negative electrode and lithium ion battery"
+   },
+   {
+    "pub": "US20190067675A1",
+    "examiner": false,
+    "title": "Methods of applying self-forming artificial solid electrolyte interface (sei) layer to stabilize cycle stability of electrodes in lithium batteries"
+   },
+   {
+    "pub": "US20190165410A1",
+    "examiner": false,
+    "title": "Removing residual water from lithium-based energy storage devices"
+   },
+   {
+    "pub": "JP2019212447A",
+    "examiner": true,
+    "title": "Positive electrode composite and manufacturing method thereof"
+   },
+   {
+    "pub": "US20200220172A1",
+    "examiner": false,
+    "title": "A rechargeable lithium-ion battery chemistry with fast charge capability and high energy density"
+   },
+   {
+    "pub": "US20200321617A1",
+    "examiner": false,
+    "title": "Electrodes including fluoropolymer-based solid electrolyte interface layers and batteries and vehicles utilizing the same"
+   },
+   {
+    "pub": "US20200350558A1",
+    "examiner": false,
+    "title": "Methods for fabricating electrodes comprising silicon-based host material and battery cells utilizing the same"
+   },
+   {
+    "pub": "US20200388824A1",
+    "examiner": false,
+    "title": "Silicon embedded copper anodes and battery cells incorporating the same"
+   },
+   {
+    "pub": "US20210020899A1",
+    "examiner": false,
+    "title": "Method and apparatus for pyrolyzing an electrode"
+   },
+   {
+    "pub": "US20210083264A1",
+    "examiner": false,
+    "title": "Methods for fabricating silicon-based electrodes comprising naturally occurring carbonaceous filaments and battery cells utilizing the same"
+   },
+   {
+    "pub": "US20210083294A1",
+    "examiner": false,
+    "title": "Electrode additives and coatings for minimizing cathode transition metal dissolution"
+   },
+   {
+    "pub": "US20210111407A1",
+    "examiner": false,
+    "title": "In-situ polymerization to protect lithium metal electrodes"
+   },
+   {
+    "pub": "US20210151787A1",
+    "examiner": false,
+    "title": "Methods for pre-lithiating lithium ion batteries"
+   },
+   {
+    "pub": "US20210159493A1",
+    "examiner": false,
+    "title": "Ceramic coating for lithium or sodium metal electrodes"
+   },
+   {
+    "pub": "US20210218057A1",
+    "examiner": false,
+    "title": "Mof based composite electrolyte for lithium metal batteries"
+   },
+   {
+    "pub": "US20220102756A1",
+    "examiner": false,
+    "title": "Methods for forming solid gel electrolyte membranes and batteries incorporating the same"
+   },
+   {
+    "pub": "US20220109151A1",
+    "examiner": false,
+    "title": "Over-lithiated cathode material"
+   },
+   {
+    "pub": "US20220123279A1",
+    "examiner": false,
+    "title": "Self-lithiating battery cells and methods for pre-lithiating the same"
+   },
+   {
+    "pub": "US20220376542A1",
+    "examiner": false,
+    "title": "Wireless charging control method, wireless charger and wireless charging system"
+   },
+   {
+    "pub": "US20230006201A1",
+    "examiner": false,
+    "title": "Over-lithiated cathode materials and methods of forming the same"
+   },
+   {
+    "pub": "CN110176641A",
+    "examiner": true,
+    "title": "A kind of nanometer of LiF/Fe/ graphite anode mends the preparation method and applications of lithium slurry"
+   },
+   {
+    "pub": "CN112542589B",
+    "examiner": true,
+    "title": "A kind of preparation method, product and application of positive electrode prelithiation material"
+   },
+   {
+    "pub": "CN112271279B",
+    "examiner": true,
+    "title": "Composite positive electrode material and its preparation method, application and lithium ion battery"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "Aurbach, Doron, et al., \" Design of electrolyte solutions for Li and Li-ion batteries: a review, \" Electrochimica Acta, vol. 50, pp. 247-254 (2004) (published online Aug. 3, 2004).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Bai, Ying, et al., \" Microstructure and electrochemical performances of LiF-coated spinel LiMn2O4, \" Transactions of Nonferrous Metals Society of China, vol. 17, pp. s892-s896 (2007).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Elena Markevich et al.; \" Fluoroethylene Carbonate as an Important Component for the Formation of an Effective Solid Electrolyte Interphase on Anodes and Cathode for Advanced Li-Ion Batteries \"; American Chemical Society Energy Letters 2017, 2; May 5, 2017; pp. 1337-1345.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Fortier, Mary E. et al., U.S. Appl. No. 17/062,358, filed Oct. 2, 2020 entitled \" Over-Lithiated Cathode Material, \" 36 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Franssila, Sami, Introduction to Microfabrication, Second Ed., p. 53 (2010).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Gaines, Linda, et al., \" Costs of Lithium-Ion Batteries for Vehicles, \" Argonne National Laboratory, Center for Transportation Research (May 2000).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "George, Steven M., \" Atomic Layer Deposition: An Overview, \" Chem. Rev., vol. 110, No. 1, pp. 111-131 (2010) (published online Nov. 30, 2009).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Goldstein, David N., et al., \" Al2O3 Atomic Layer Deposition with Trimethylaluminum and Ozone Studied by in Situ Transmission FTIR Spectroscopy and Quadrupole Mass Spectrometry, \" J. Phys. Chem. C, vol. 112, No. 49, pp. 19530-19539 (2008) (published online Nov. 13, 2008).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Huntsman Corporation, Jeffamine.RTM. ED-2003 Polyetheramine Technical Bulletin, Form 5197-0208 (2007) (2 pages).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Kajimoto et al, Lithium Ion Battery, Feb. 2018, See the Abstract. (Year: 2018).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Lee, D.J., Lee, H., Song, J., Ryou, M.- H., Lee, Y.M., Kim, H.-T., Park, J.-K.\u00e2\u0080\u0094Composite protective layer for Li metal anode in high-performance lithium-oxygen batteries, Electrochemistry Communications 40 (2014), pp. 45-48 (Year: 2014).",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Lee, Won-Jun, et al., \" A Comparative Study on the Si Precursors for the Atomic Layer Deposition of Silicon Nitride Thin Films, \" Journal of the Korean Physical Society, vol. 45, No. 5, pp. 1352-1355 (Nov. 2004).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Leskela, Markku, et al., \" Atomic layer deposition (ALD): from precursors to thin film structures, \" Thin Solid Films, vol. 409, pp. 138-146 (2002).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Nikkei Electronics, \" New Anode Material Could Boost Lithium Battery Performance by 30 Percent, \" available at http://www.greentechmedia.com/articles/read/new-anode-material-could-boos- t-lithium-battery-performance-by-30-percent (Nov. 2, 2010) (2 pages).",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Nose, Positive Electrode Composite and Manufacturing Method Thereof, Dec. 2019, See the Abstract. (Year: 2019).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Phillip et al, Improved Lithium Manganese Oxide Compositions, Mar. 2018, See the Abstract. (Year: 2018).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Qin, Yan, et al., \" Mechanism of LTO Gassing and potential solutions, \" Argonne National Laboratory Presentation, May 9-13, 2011 (18 pages).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Ramadass, Premanand, et al., \" Mathematical Modeling of SEI Formation in Li-Ion Cell Anodes, \" 202nd Meeting of The Electrochemical Society\u00e2\u0080\u0094Salt Lake City, UT, Oct. 20-25, 2002, (Abstract) (10 pages) (Oct. 23, 2002).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Soshi Shiraishi et al.; \" Electric Double Layer Capacitance of Highly Porous Carbon Derived from Lithium Metal and Polytetrafluoroethylene \"; Electrochemical and Solid-State Letters, 4(1); 2001; pp. A5-A8.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Vetter, J., et al., \" Ageing mechanisms in lithium-ion batteries, \" J. Power Sources, vol. 147, Nos. 1-2, pp. 269-281 (Sep. 9, 2005).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Wang, Lei et al., U.S. Appl. No. 17/363,985, filed Jun. 30, 2021 entitled \" Over-Lithiated Cathode Materials and Methods of Forming the Same, \" 47 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Xue-Qiang Zhang et al.; \" Fluoroethylene Carbonate Additives to Render uniform Li Deposits in Lithium Metal Batteries \"; Advanced Functional Materials 2017, 27, 1605989; 8 pages.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Yasuoka, H., Yoshida, M., Sugita, K., Ohdaira, K., Murata, H., Matsumura, H .\u00e2\u0080\u0094Fabrication of PTFE thin films by dual catalytic chemical vapor deposition method, Thin Solid Films 516 (2008), pp. 687-690 (Year: 2008).",
+    "examiner": false,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN123017888A",
+   "FR3163774A1"
+  ]
+ },
+ {
+  "pub": "US11955639B2",
+  "title": "Composite interlayer for lithium metal based solid state batteries and the method of making the same",
+  "priority_date": "2021-05-04",
+  "abstract": "A solid-state electrochemical cell that cycles lithium ions includes a solid-state electrolyte that defines a first major surface and an electrode that defines a second major surface. The solid-state electrochemical cell also includes an interfacial layer disposed between the first major surface of the solid-state electrolyte and the second major surface of the electrode. The interfacial layer may include an ion-conductor disposed in an organic matrix.",
+  "claim1": "1. A solid-state electrochemical cell that cycles lithium ions, the electrochemical cell comprising: a solid-state electrolyte defining a first major surface; an electrode defining a second major surface; and an interfacial layer disposed between the first major surface of the solid-state electrolyte and the second major surface of the electrode, the interfacial layer comprising an ion-conductor disposed in an organic matrix comprising an organophosphate, the ion-conductor selected from the group consisting of: LiNO 3 , Li 3 PO 4 , Li 3 P, Li 2 PO 2 N (UPON), Li 3 PS 4 , Li 3 ClO, LiF, Li 2 S, Li 3 N, ZnO, Al 2 O 3 , SnO 2 , Au, Si, Ge, Mg, Al, In, polyethylene oxide (PEO), polypropylene (PP), 1-butyl-3-methylimidazolium-bis(fluorosulfonyl)imide (BMIM-FSI), particulate graphite, acetylene black, carbon fibers, carbon nanotubes, graphene, and combinations thereof.",
+  "cited_patents": [
+   {
+    "pub": "US20010024757A1",
+    "examiner": true,
+    "title": "Organic electrolytic soultion and lithium secondary battery adopting the same"
+   },
+   {
+    "pub": "US20040058232A1",
+    "examiner": true,
+    "title": "Negative electrode for lithium battery and lithium battery comprising same"
+   },
+   {
+    "pub": "US20040126653A1",
+    "examiner": true,
+    "title": "Ionically conductive composites for protection of active metal anodes"
+   },
+   {
+    "pub": "US20090029263A1",
+    "examiner": true,
+    "title": "Aprotic polymer/molten salt ternary mixture solvent, method for the production and use thereof in electrochemical systems"
+   },
+   {
+    "pub": "US20120088163A1",
+    "examiner": true,
+    "title": "Lithium ion conductor, method of preparing the same, and lithium air battery including the lithium ion conductor"
+   },
+   {
+    "pub": "US20120094187A1",
+    "examiner": true,
+    "title": "Electrolyte for electrochemical device, method for preparing the electrolyte and electrochemical device including the electrolyte"
+   },
+   {
+    "pub": "US20140265557A1",
+    "examiner": false,
+    "title": "Single-lithium ion conductor as binder in lithium-sulfur or silicon-sulfur battery"
+   },
+   {
+    "pub": "WO2014182281A1",
+    "examiner": false,
+    "title": "Voltage-responsive coating for lithium-sulfur battery"
+   },
+   {
+    "pub": "US20150056507A1",
+    "examiner": false,
+    "title": "Lithium-based battery electrodes"
+   },
+   {
+    "pub": "US20150056493A1",
+    "examiner": false,
+    "title": "Coated porous separators and coated electrodes for lithium batteries"
+   },
+   {
+    "pub": "US8974946B2",
+    "examiner": false,
+    "title": "Coating for separator or cathode of lithium\u00e2\u0080\u0094sulfur or silicon\u00e2\u0080\u0094sulfur battery"
+   },
+   {
+    "pub": "US9123939B2",
+    "examiner": false,
+    "title": "Anodes including mesoporous hollow silicon particles and a method for synthesizing mesoporous hollow silicon particles"
+   },
+   {
+    "pub": "US9160036B2",
+    "examiner": false,
+    "title": "Electrolyte additives for lithium sulfur rechargeable batteries"
+   },
+   {
+    "pub": "US20150349307A1",
+    "examiner": false,
+    "title": "Method for preparing a coated lithium battery component"
+   },
+   {
+    "pub": "US9252411B2",
+    "examiner": false,
+    "title": "Multifunction battery separator"
+   },
+   {
+    "pub": "US9302914B2",
+    "examiner": false,
+    "title": "Methods for making hollow carbon materials and active materials for electrodes"
+   },
+   {
+    "pub": "US9362552B2",
+    "examiner": false,
+    "title": "Lithium ion battery electrode materials and methods of making the same"
+   },
+   {
+    "pub": "US20160172706A1",
+    "examiner": false,
+    "title": "Electrolyte and electrode structure"
+   },
+   {
+    "pub": "US20160172710A1",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US9373829B2",
+    "examiner": false,
+    "title": "Porous interlayer for a lithium-sulfur battery"
+   },
+   {
+    "pub": "US9437871B2",
+    "examiner": false,
+    "title": "Sulfur based active material for a positive electrode"
+   },
+   {
+    "pub": "WO2017045573A1",
+    "examiner": false,
+    "title": "Activated carbon powders for hybrid supercapacitor-battery systems"
+   },
+   {
+    "pub": "US9647254B2",
+    "examiner": false,
+    "title": "Coated separator and one-step method for preparing the same"
+   },
+   {
+    "pub": "US9742028B2",
+    "examiner": false,
+    "title": "Flexible membranes and coated electrodes for lithium based batteries"
+   },
+   {
+    "pub": "US20170271678A1",
+    "examiner": false,
+    "title": "Primer Surface Coating For High-Performance Silicon-Based Electrodes"
+   },
+   {
+    "pub": "US9896763B2",
+    "examiner": false,
+    "title": "Particle reactor for atomic layer deposition (ALD) and chemical vapor deposition (CVD) processes"
+   },
+   {
+    "pub": "US9905847B2",
+    "examiner": false,
+    "title": "Forming electrode active materials"
+   },
+   {
+    "pub": "US9923189B2",
+    "examiner": false,
+    "title": "Electrophoretic deposition of an electrode for a lithium-based battery"
+   },
+   {
+    "pub": "US9929435B2",
+    "examiner": false,
+    "title": "Electrolyte structure for metal batteries"
+   },
+   {
+    "pub": "US9979008B2",
+    "examiner": false,
+    "title": "Methods for making a solid electrolyte interface layer on a surface of an electrode"
+   },
+   {
+    "pub": "US9985284B2",
+    "examiner": false,
+    "title": "Forming sulfur-based positive electrode active materials"
+   },
+   {
+    "pub": "US10084204B2",
+    "examiner": false,
+    "title": "Electrolyte solution and sulfur-based or selenium-based batteries including the electrolyte solution"
+   },
+   {
+    "pub": "US20180301707A1",
+    "examiner": true,
+    "title": "Lithium Anode-Protecting Polymer Layer for a Lithium Metal Secondary Battery and Manufacturing Method"
+   },
+   {
+    "pub": "US10128481B2",
+    "examiner": false,
+    "title": "Lithium-based battery separator and method for making the same"
+   },
+   {
+    "pub": "US10199643B2",
+    "examiner": false,
+    "title": "Negative electrode for lithium-based batteries"
+   },
+   {
+    "pub": "JP6481989B1",
+    "examiner": true,
+    "title": "Lithium sulfur solid battery"
+   },
+   {
+    "pub": "US10312501B2",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US10326166B2",
+    "examiner": false,
+    "title": "Gel electrolytes and precursors thereof"
+   },
+   {
+    "pub": "US10367201B2",
+    "examiner": false,
+    "title": "Negative electrode including a polymeric single-ion conductor coating"
+   },
+   {
+    "pub": "US10381170B2",
+    "examiner": false,
+    "title": "Microporous and hierarchical porous carbon"
+   },
+   {
+    "pub": "US10396360B2",
+    "examiner": false,
+    "title": "Polymerization process for forming polymeric ultrathin conformal coatings on electrode materials"
+   },
+   {
+    "pub": "US10431849B2",
+    "examiner": false,
+    "title": "High energy density alkali metal batteries incorporating solid electrolytes"
+   },
+   {
+    "pub": "US20190372155A1",
+    "examiner": false,
+    "title": "Methods of manufacturing high-active-material-loading composite electrodes and all-solid-state batteries including composite electrodes"
+   },
+   {
+    "pub": "US20190393549A1",
+    "examiner": false,
+    "title": "Sulfide and oxy-sulfide glass and glass-ceramic films for batteries incorporating metallic anodes"
+   },
+   {
+    "pub": "US10573879B2",
+    "examiner": false,
+    "title": "Electrolytes and methods for using the same"
+   },
+   {
+    "pub": "US10629941B2",
+    "examiner": false,
+    "title": "Making a pouch format cell and attaching a tab to an electrode"
+   },
+   {
+    "pub": "US10629949B2",
+    "examiner": false,
+    "title": "Passivation of sulfide, oxide, and oxysulfide glass electrolyte films for lithium metal batteries"
+   },
+   {
+    "pub": "US10734673B2",
+    "examiner": false,
+    "title": "Ionically-conductive reinforced glass ceramic separators/solid electrolytes"
+   },
+   {
+    "pub": "TWI705601B",
+    "examiner": true,
+    "title": "Lithium ion conductive composition for all solid state lithium batteries, solid polymer electrolytes and all solid state lithium batteries"
+   },
+   {
+    "pub": "US20200395630A1",
+    "examiner": false,
+    "title": "Protective sacrificial coating to enhance stability of battery materials"
+   },
+   {
+    "pub": "US20210135230A1",
+    "examiner": false,
+    "title": "Liquid metal interfacial layers for solid electrolytes and methods thereof"
+   },
+   {
+    "pub": "US11094996B2",
+    "examiner": false,
+    "title": "Additive to ceramic ion conducting material to mitigate the resistive effect of surface carbonates and hydroxides"
+   },
+   {
+    "pub": "US11239459B2",
+    "examiner": false,
+    "title": "Low-expansion composite electrodes for all-solid-state batteries"
+   },
+   {
+    "pub": "CN115312840A",
+    "examiner": false,
+    "title": "Composite interlayer for lithium metal based solid state batteries and method of making same"
+   },
+   {
+    "pub": "KR102024893B1",
+    "examiner": true,
+    "title": "Solid electrolyte with ionic conducting coating layer, and lithium secondary battery comprising thereof"
+   },
+   {
+    "pub": "CN112042038B",
+    "examiner": true,
+    "title": "Non-aqueous electrolyte secondary battery"
+   },
+   {
+    "pub": "WO2020050896A1",
+    "examiner": true,
+    "title": "Lithium metal secondary battery containing a protected lithium anode"
+   },
+   {
+    "pub": "US11430994B2",
+    "examiner": true,
+    "title": "Protective coatings for lithium metal electrodes"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "Kim, S.H., Kim, J.Y., Kim, H.S., Cho, H.N.\u00e2\u0080\u0094Ionic conductivity of polymer electrolytes based on phosphate and polyether copolymers, Solid State Ionics 116 (1999), pp. 63-71 (Year: 1999).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Machine translation of JP6481989 B1, published on Mar. 13, 2019 (Year: 2019).",
+    "examiner": true,
+    "paper": false
+   },
+   {
+    "text": "Machine translation of TW 1705601 B1, published on Sep. 21, 2020 (Year: 2020).",
+    "examiner": true,
+    "paper": false
+   },
+   {
+    "text": "Pershina, S.V., Antonov, B.D., Farlenkov, A.S., Vovkotrub, E.G.\u00e2\u0080\u0094Glass-ceramics in Li1-xAlxGe2-x(PO4)3 system: The effect of Al2O3 addition on microstructure, structure and electrical properties, Journal of Alloys and Compounds, 835 (2020) (Year: 2020).",
+    "examiner": true,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN120581535B",
+   "US11955639B2",
+   "US12334539B2",
+   "US12640437B2",
+   "US12770879B2",
+   "US20230268548A1",
+   "WO2026178192A1"
+  ]
+ },
+ {
+  "pub": "US11984599B2",
+  "title": "Electrode components with laser induced surface modified current collectors and methods of making the same",
+  "priority_date": "2019-11-27",
+  "abstract": "An electrode component for an electrochemical cell is provided herein. The electrode component includes a current collector having a first surface, a metal oxide layer disposed on the first surface of the current collector, and a lithium-containing layer bonded to the first surface of the current collector. The metal oxide layer includes a plurality of features. A method for manufacturing such an electrode component is also provided herein. The method includes directing a laser beam toward the first surface of the current collector in the presence of oxygen to form the metal oxide layer on the first surface and applying the lithium-containing layer to the metal oxide layer thereby bonding the lithium-containing layer with the current collector.",
+  "claim1": "1. A method of manufacturing an electrode component for an electrochemical cell, the method comprising: directing a laser beam toward a first surface of a current collector comprising a metal in the presence of oxygen to form a metal oxide layer on the first surface, wherein the metal oxide layer is continuous and the metal oxide layer comprises a plurality of features; and applying a lithium-containing layer to the metal oxide layer, wherein the plurality of features is a plurality of mechanical interlock features which form a mechanical bond with the lithium-containing layer, wherein the plurality of mechanical interlock features comprise one or more features defining a triangular shaped region, a quadrilateral shaped region, a toroid shaped region, or a combination thereof and one or more valleys defining a triangular shaped region, a quadrilateral shaped region, a toroid shaped region, or a combination thereof.",
+  "cited_patents": [
+   {
+    "pub": "JPH11297331A",
+    "examiner": true,
+    "title": "Secondary battery and its current collector"
+   },
+   {
+    "pub": "US20050106465A1",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "AU2012236227A1",
+    "examiner": true,
+    "title": "Electrical, mechanical, computing, and/or other devices formed of extremely low resistance materials"
+   },
+   {
+    "pub": "US20140375325A1",
+    "examiner": false,
+    "title": "Battery with reference electrode for voltage monitoring"
+   },
+   {
+    "pub": "US20150056493A1",
+    "examiner": false,
+    "title": "Coated porous separators and coated electrodes for lithium batteries"
+   },
+   {
+    "pub": "US8974946B2",
+    "examiner": false,
+    "title": "Coating for separator or cathode of lithium\u00e2\u0080\u0094sulfur or silicon\u00e2\u0080\u0094sulfur battery"
+   },
+   {
+    "pub": "US9160036B2",
+    "examiner": false,
+    "title": "Electrolyte additives for lithium sulfur rechargeable batteries"
+   },
+   {
+    "pub": "US20150349307A1",
+    "examiner": false,
+    "title": "Method for preparing a coated lithium battery component"
+   },
+   {
+    "pub": "US9252411B2",
+    "examiner": false,
+    "title": "Multifunction battery separator"
+   },
+   {
+    "pub": "CN105428638A",
+    "examiner": false,
+    "title": "Lithium ion secondary battery and manufacturing method thereof"
+   },
+   {
+    "pub": "US20160172706A1",
+    "examiner": false,
+    "title": "Electrolyte and electrode structure"
+   },
+   {
+    "pub": "US20160172710A1",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US9373829B2",
+    "examiner": false,
+    "title": "Porous interlayer for a lithium-sulfur battery"
+   },
+   {
+    "pub": "US20160380259A1",
+    "examiner": true,
+    "title": "Metallic surface with karstified relief, forming same, and high surface area metallic electrochemical interface"
+   },
+   {
+    "pub": "US9647254B2",
+    "examiner": false,
+    "title": "Coated separator and one-step method for preparing the same"
+   },
+   {
+    "pub": "US20170162859A1",
+    "examiner": false,
+    "title": "Electrolytes and methods for using the same"
+   },
+   {
+    "pub": "US20170214079A1",
+    "examiner": false,
+    "title": "Making a pouch format cell and attaching a tab to an electrode"
+   },
+   {
+    "pub": "US9742028B2",
+    "examiner": false,
+    "title": "Flexible membranes and coated electrodes for lithium based batteries"
+   },
+   {
+    "pub": "US20170271678A1",
+    "examiner": false,
+    "title": "Primer Surface Coating For High-Performance Silicon-Based Electrodes"
+   },
+   {
+    "pub": "CN107221637A",
+    "examiner": true,
+    "title": "A kind of laser ablation oxidation in-situ preparation method of the integrated negative pole of lithium ion battery"
+   },
+   {
+    "pub": "CN107579204A",
+    "examiner": true,
+    "title": "Lithium metal negative electrode sheet, preparation method thereof, and lithium metal secondary battery"
+   },
+   {
+    "pub": "US20180062206A1",
+    "examiner": false,
+    "title": "Fluorinated ether as electrolyte co-solvent for lithium metal based anode"
+   },
+   {
+    "pub": "US20180073158A1",
+    "examiner": true,
+    "title": "Anodized substrates with dark laser markings"
+   },
+   {
+    "pub": "US9923189B2",
+    "examiner": false,
+    "title": "Electrophoretic deposition of an electrode for a lithium-based battery"
+   },
+   {
+    "pub": "US9929435B2",
+    "examiner": false,
+    "title": "Electrolyte structure for metal batteries"
+   },
+   {
+    "pub": "US20180108952A1",
+    "examiner": false,
+    "title": "Three-electrode test cell"
+   },
+   {
+    "pub": "US9979008B2",
+    "examiner": false,
+    "title": "Methods for making a solid electrolyte interface layer on a surface of an electrode"
+   },
+   {
+    "pub": "CN108447695A",
+    "examiner": false,
+    "title": "A kind of preparation method of folding paper substrate micro super capacitor"
+   },
+   {
+    "pub": "US10084204B2",
+    "examiner": false,
+    "title": "Electrolyte solution and sulfur-based or selenium-based batteries including the electrolyte solution"
+   },
+   {
+    "pub": "US20180309165A1",
+    "examiner": false,
+    "title": "High energy density alkali metal batteries incorporating solid electrolytes"
+   },
+   {
+    "pub": "US20180309166A1",
+    "examiner": false,
+    "title": "Passivation of sulfide, oxide, and oxysulfide glass electrolyte films for lithium metal batteries"
+   },
+   {
+    "pub": "US10128481B2",
+    "examiner": false,
+    "title": "Lithium-based battery separator and method for making the same"
+   },
+   {
+    "pub": "US20180375148A1",
+    "examiner": false,
+    "title": "Ionically-conductive reinforced glass ceramic separators/solid electrolytes"
+   },
+   {
+    "pub": "US10199643B2",
+    "examiner": false,
+    "title": "Negative electrode for lithium-based batteries"
+   },
+   {
+    "pub": "US20190044134A1",
+    "examiner": false,
+    "title": "Conformal coating of lithium anode via vapor deposition for rechargeable lithium ion batteries"
+   },
+   {
+    "pub": "US20190058210A1",
+    "examiner": false,
+    "title": "Lithium metal battery with hybrid electrolyte system"
+   },
+   {
+    "pub": "US20190058215A1",
+    "examiner": false,
+    "title": "Self-healing gel-type electrolyte composite"
+   },
+   {
+    "pub": "US20190058211A1",
+    "examiner": false,
+    "title": "Ether-based electrolyte system improving or supporting anodic stability of electrochemical cells having lithium-containing anodes"
+   },
+   {
+    "pub": "US20190058219A1",
+    "examiner": false,
+    "title": "Carbonate-based electrolyte system improving or supporting efficiency of electrochemical cells having lithium-containing anodes"
+   },
+   {
+    "pub": "US20190067744A1",
+    "examiner": false,
+    "title": "Method of manufacturing lithium ion battery cells"
+   },
+   {
+    "pub": "US20190067675A1",
+    "examiner": false,
+    "title": "Methods of applying self-forming artificial solid electrolyte interface (sei) layer to stabilize cycle stability of electrodes in lithium batteries"
+   },
+   {
+    "pub": "US20190089006A1",
+    "examiner": false,
+    "title": "Hybrid metal-organic framework separators for electrochemical cells"
+   },
+   {
+    "pub": "WO2019072811A1",
+    "examiner": true,
+    "title": "METHOD FOR PRODUCING A LAYER, ELECTRODE AND BATTERY CELL"
+   },
+   {
+    "pub": "CN109742323A",
+    "examiner": true,
+    "title": "A kind of compound lithium an- ode and preparation method thereof and battery"
+   },
+   {
+    "pub": "US10312501B2",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US10326166B2",
+    "examiner": false,
+    "title": "Gel electrolytes and precursors thereof"
+   },
+   {
+    "pub": "US20190193339A1",
+    "examiner": false,
+    "title": "Laser-induced micro-anchor structural and passivation layer for metal-polymeric composite joining and methods for manufacturing thereof"
+   },
+   {
+    "pub": "US20190207211A1",
+    "examiner": false,
+    "title": "Electrochemical cell and method of manufacturing"
+   },
+   {
+    "pub": "US20190207205A1",
+    "examiner": false,
+    "title": "Electrochemical cell and method of manufacturing"
+   },
+   {
+    "pub": "US20190207245A1",
+    "examiner": false,
+    "title": "Method of manufacturing an electrochemical cell"
+   },
+   {
+    "pub": "US20190207261A1",
+    "examiner": false,
+    "title": "Electrolyte system for lithium-chalcogen batteries"
+   },
+   {
+    "pub": "US20190207208A1",
+    "examiner": false,
+    "title": "Method of manufacturing an electrochemical cell"
+   },
+   {
+    "pub": "US20190225092A1",
+    "examiner": false,
+    "title": "Energy management system and method for vehicle with high power and high energy battery packs"
+   },
+   {
+    "pub": "US20190226859A1",
+    "examiner": false,
+    "title": "Vehicle with hybrid battery pack and human-machine interface and method of monitoring"
+   },
+   {
+    "pub": "US10367201B2",
+    "examiner": false,
+    "title": "Negative electrode including a polymeric single-ion conductor coating"
+   },
+   {
+    "pub": "US20190232251A1",
+    "examiner": false,
+    "title": "Metal organic framework (mof) structured object and method"
+   },
+   {
+    "pub": "US10396360B2",
+    "examiner": false,
+    "title": "Polymerization process for forming polymeric ultrathin conformal coatings on electrode materials"
+   },
+   {
+    "pub": "US10434894B2",
+    "examiner": false,
+    "title": "Vehicle battery pack assembly"
+   },
+   {
+    "pub": "US20190312255A1",
+    "examiner": false,
+    "title": "Method of manufacturing a lithium metal negative electrode"
+   },
+   {
+    "pub": "US20190319242A1",
+    "examiner": false,
+    "title": "Separator for lithium metal based batteries"
+   },
+   {
+    "pub": "US20190329353A1",
+    "examiner": false,
+    "title": "Method and system for manufacturing a lithium metal negative electrode"
+   },
+   {
+    "pub": "WO2019210596A1",
+    "examiner": true,
+    "title": "Modified current collector effectively suppressing uncontrollable dendrite growth for lithium metal battery, preparation method therefor and use thereof"
+   },
+   {
+    "pub": "US20200070269A1",
+    "examiner": false,
+    "title": "Laser-induced anti-corrosion micro-anchor structural layer for metal-polymeric composite joint and methods of manufacturing thereof"
+   },
+   {
+    "pub": "US20200099039A1",
+    "examiner": true,
+    "title": "Method for producing a substrate, which is coated with an alkali metal, by means of a promoter layer, and a coated substrate"
+   },
+   {
+    "pub": "US10797301B2",
+    "examiner": false,
+    "title": "Method of manufacturing an electrochemical cell"
+   },
+   {
+    "pub": "US20210101231A1",
+    "examiner": true,
+    "title": "Laser processing method for thin film structures"
+   },
+   {
+    "pub": "DE102020127847A1",
+    "examiner": false,
+    "title": "Electrode components with laser-induced, surface-modified current collectors and processes for their production"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "AU 2012236227 A1 (machine translation) (Year: 2013).",
+    "examiner": true,
+    "paper": false
+   },
+   {
+    "text": "First Office Action for Chinese Patent Application No. 202011361779.1 dated Sep. 28, 2023, with correspondence from China Patent Agent (H.K.) Ltd. summarizing Office Action; 13 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "JP11297331A (translation) (Year: 1999).",
+    "examiner": true,
+    "paper": false
+   },
+   {
+    "text": "Liang et al. (J. Mater. Chem. A, In situ preparation of a binder-free nano-cotton like CuO-Cu integrated anode on a current collector by laser ablation oxidation for long cycle life Li-ion batteries, 2017, 5,19781-19789) (Year: 2017).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Luan et al. (\" Plasma-Strengthened Lithiophilicity of Copper Oxide Nanosheet-Decorated Cu Foil for Stable Lithium Metal Anode \"), Adv. Sci. 2019, 6, 1901433 (Year: 2019).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Wang, Hongliang et al., U.S. Appl. No. 16/117,265, filed Aug. 30, 2018 entitled \" Laser-Induced Anti-Corrosion Micro-Anchor Structural Layer for Metal-Polymeric Composite Joint and Methods of Manufacturing Thereof, \" 63 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Y. Zheng, Z. An, P. Smyrek, H. J. Seifert, T. Kunze, V. Lang, A.-F. Lasagni, W. Pfleging, \" Direct laser interference patterning and ultrafast laser-induced micro/nano structuring of current collectors for lithium-ion batteries, \" 2016 (Year: 2016).",
+    "examiner": true,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "US11984599B2",
+   "US12719059B2",
+   "US20250087660A1",
+   "WO2024211580A2"
+  ]
+ },
+ {
+  "pub": "US12148897B2",
+  "title": "Electrochemical cell monitoring assembly",
+  "priority_date": "2021-01-28",
+  "abstract": "A monitoring assembly for an electrochemical cell of a secondary lithium battery includes a porous sensory structure and a transducer. The porous sensory structure includes a sensory layer disposed on a major surface of a porous separator and a buffer layer disposed between the sensory layer and a facing surface of a negative electrode layer. The buffer layer electrically isolates the sensory layer from the facing surface of the negative electrode layer. The sensory layer includes an electrically conductive material and is configured to produce a response to an input signal or to a physical stimulus received within the electrochemical cell. The transducer is configured to process the response produced by the sensory layer to generate an output signal indicative of a diagnostic condition within the electrochemical cell.",
+  "claim1": "1. A monitoring assembly for an electrochemical cell of a secondary lithium battery, the electrochemical cell comprising a positive electrode layer, a negative electrode layer, and a porous separator disposed between the positive electrode layer and the negative electrode layer, the assembly comprising: a porous sensory structure disposed between a major surface of the porous separator and a facing surface of the negative electrode layer, the porous sensory structure including: a sensory layer disposed on the major surface of the porous separator, the sensory layer including an electrically conductive material; a buffer layer disposed between the sensory layer and the facing surface of the negative electrode layer, the buffer layer being made of an electrically insulating material that electrically isolates the sensory layer from the facing surface of the negative electrode layer; and a transducer integrated into the sensory layer by patterning the electrically conductive material of the sensory layer into the shape of an antenna, the transducer being configured to produce an output signal in response to an electromagnetic input signal.",
+  "cited_patents": [
+   {
+    "pub": "US20070210752A1",
+    "examiner": true,
+    "title": "Battery module having simple-structure safety device"
+   },
+   {
+    "pub": "US20090104510A1",
+    "examiner": true,
+    "title": "Lithium rechargeable cell with reference electrode for state of health monitoring"
+   },
+   {
+    "pub": "US20110112781A1",
+    "examiner": true,
+    "title": "Method for estimating battery degradation in a vehicle battery pack"
+   },
+   {
+    "pub": "US20130004811A1",
+    "examiner": true,
+    "title": "Battery temperature sensor"
+   },
+   {
+    "pub": "US20130002260A1",
+    "examiner": true,
+    "title": "Monitoring system for an energy storage cell"
+   },
+   {
+    "pub": "US20140265557A1",
+    "examiner": false,
+    "title": "Single-lithium ion conductor as binder in lithium-sulfur or silicon-sulfur battery"
+   },
+   {
+    "pub": "US20150056507A1",
+    "examiner": false,
+    "title": "Lithium-based battery electrodes"
+   },
+   {
+    "pub": "US20150056493A1",
+    "examiner": false,
+    "title": "Coated porous separators and coated electrodes for lithium batteries"
+   },
+   {
+    "pub": "US8974946B2",
+    "examiner": false,
+    "title": "Coating for separator or cathode of lithium\u00e2\u0080\u0094sulfur or silicon\u00e2\u0080\u0094sulfur battery"
+   },
+   {
+    "pub": "US9123939B2",
+    "examiner": false,
+    "title": "Anodes including mesoporous hollow silicon particles and a method for synthesizing mesoporous hollow silicon particles"
+   },
+   {
+    "pub": "US9160036B2",
+    "examiner": false,
+    "title": "Electrolyte additives for lithium sulfur rechargeable batteries"
+   },
+   {
+    "pub": "US20150349307A1",
+    "examiner": false,
+    "title": "Method for preparing a coated lithium battery component"
+   },
+   {
+    "pub": "US9252411B2",
+    "examiner": false,
+    "title": "Multifunction battery separator"
+   },
+   {
+    "pub": "US9302914B2",
+    "examiner": false,
+    "title": "Methods for making hollow carbon materials and active materials for electrodes"
+   },
+   {
+    "pub": "US20160111721A1",
+    "examiner": false,
+    "title": "Voltage-responsive coating for lithium-sulfur battery"
+   },
+   {
+    "pub": "US9362552B2",
+    "examiner": false,
+    "title": "Lithium ion battery electrode materials and methods of making the same"
+   },
+   {
+    "pub": "US20160172706A1",
+    "examiner": false,
+    "title": "Electrolyte and electrode structure"
+   },
+   {
+    "pub": "US9373829B2",
+    "examiner": false,
+    "title": "Porous interlayer for a lithium-sulfur battery"
+   },
+   {
+    "pub": "US20160190856A1",
+    "examiner": true,
+    "title": "Battery pack with wireless charging and near field communication functions"
+   },
+   {
+    "pub": "US9437871B2",
+    "examiner": false,
+    "title": "Sulfur based active material for a positive electrode"
+   },
+   {
+    "pub": "US9647254B2",
+    "examiner": false,
+    "title": "Coated separator and one-step method for preparing the same"
+   },
+   {
+    "pub": "US20170162845A1",
+    "examiner": true,
+    "title": "Battery cell"
+   },
+   {
+    "pub": "US9742028B2",
+    "examiner": false,
+    "title": "Flexible membranes and coated electrodes for lithium based batteries"
+   },
+   {
+    "pub": "US20170271678A1",
+    "examiner": false,
+    "title": "Primer Surface Coating For High-Performance Silicon-Based Electrodes"
+   },
+   {
+    "pub": "US9896763B2",
+    "examiner": false,
+    "title": "Particle reactor for atomic layer deposition (ALD) and chemical vapor deposition (CVD) processes"
+   },
+   {
+    "pub": "US9905847B2",
+    "examiner": false,
+    "title": "Forming electrode active materials"
+   },
+   {
+    "pub": "US9923189B2",
+    "examiner": false,
+    "title": "Electrophoretic deposition of an electrode for a lithium-based battery"
+   },
+   {
+    "pub": "US9929435B2",
+    "examiner": false,
+    "title": "Electrolyte structure for metal batteries"
+   },
+   {
+    "pub": "US9979008B2",
+    "examiner": false,
+    "title": "Methods for making a solid electrolyte interface layer on a surface of an electrode"
+   },
+   {
+    "pub": "US9985284B2",
+    "examiner": false,
+    "title": "Forming sulfur-based positive electrode active materials"
+   },
+   {
+    "pub": "CN108352253A",
+    "examiner": false,
+    "title": "Activated carbon powder for hybrid super capacitor-battery system"
+   },
+   {
+    "pub": "US20180251919A1",
+    "examiner": false,
+    "title": "Three-dimensional lattice and method of making the same"
+   },
+   {
+    "pub": "US10084204B2",
+    "examiner": false,
+    "title": "Electrolyte solution and sulfur-based or selenium-based batteries including the electrolyte solution"
+   },
+   {
+    "pub": "US10128481B2",
+    "examiner": false,
+    "title": "Lithium-based battery separator and method for making the same"
+   },
+   {
+    "pub": "US10199643B2",
+    "examiner": false,
+    "title": "Negative electrode for lithium-based batteries"
+   },
+   {
+    "pub": "US10312501B2",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US10326166B2",
+    "examiner": false,
+    "title": "Gel electrolytes and precursors thereof"
+   },
+   {
+    "pub": "US20190190092A1",
+    "examiner": true,
+    "title": "Battery Cell Capable Of Measuring Inner Temperature Thereof"
+   },
+   {
+    "pub": "US20190207205A1",
+    "examiner": true,
+    "title": "Electrochemical cell and method of manufacturing"
+   },
+   {
+    "pub": "US10367201B2",
+    "examiner": false,
+    "title": "Negative electrode including a polymeric single-ion conductor coating"
+   },
+   {
+    "pub": "US10381170B2",
+    "examiner": false,
+    "title": "Microporous and hierarchical porous carbon"
+   },
+   {
+    "pub": "US10396360B2",
+    "examiner": false,
+    "title": "Polymerization process for forming polymeric ultrathin conformal coatings on electrode materials"
+   },
+   {
+    "pub": "US10431849B2",
+    "examiner": false,
+    "title": "High energy density alkali metal batteries incorporating solid electrolytes"
+   },
+   {
+    "pub": "US20190372155A1",
+    "examiner": false,
+    "title": "Methods of manufacturing high-active-material-loading composite electrodes and all-solid-state batteries including composite electrodes"
+   },
+   {
+    "pub": "US10573879B2",
+    "examiner": false,
+    "title": "Electrolytes and methods for using the same"
+   },
+   {
+    "pub": "US10629941B2",
+    "examiner": false,
+    "title": "Making a pouch format cell and attaching a tab to an electrode"
+   },
+   {
+    "pub": "US10629949B2",
+    "examiner": false,
+    "title": "Passivation of sulfide, oxide, and oxysulfide glass electrolyte films for lithium metal batteries"
+   },
+   {
+    "pub": "US10680281B2",
+    "examiner": false,
+    "title": "Sulfide and oxy-sulfide glass and glass-ceramic films for batteries incorporating metallic anodes"
+   },
+   {
+    "pub": "US10734673B2",
+    "examiner": false,
+    "title": "Ionically-conductive reinforced glass ceramic separators/solid electrolytes"
+   },
+   {
+    "pub": "US20210050619A1",
+    "examiner": false,
+    "title": "Lithium oxide co-modifier to enhance the air stability of sulfide and oxysulfide glass and glass-ceramic solid-state electrolytes"
+   },
+   {
+    "pub": "US11101501B2",
+    "examiner": false,
+    "title": "Electrolyte and negative electrode structure"
+   },
+   {
+    "pub": "US11239459B2",
+    "examiner": false,
+    "title": "Low-expansion composite electrodes for all-solid-state batteries"
+   },
+   {
+    "pub": "US20220181712A1",
+    "examiner": false,
+    "title": "Reference electrode assembly and method of manufacturing the same"
+   },
+   {
+    "pub": "DE102021130703A1",
+    "examiner": false,
+    "title": "MONITORING ARRANGEMENT FOR AN ELECTROCHEMICAL CELL"
+   },
+   {
+    "pub": "US20220255151A1",
+    "examiner": true,
+    "title": "Electrode assembly for evaluating performance of electrode and method for evaluating performing electrode"
+   },
+   {
+    "pub": "US20220407126A1",
+    "examiner": true,
+    "title": "Surface reforming of negative electrode layers"
+   },
+   {
+    "pub": "JP5438891B2",
+    "examiner": true,
+    "title": "Non-aqueous electrolyte secondary battery negative electrode material, non-aqueous electrolyte secondary battery negative electrode material manufacturing method, non-aqueous electrolyte secondary battery, and battery pack"
+   },
+   {
+    "pub": "CN107851851A",
+    "examiner": true,
+    "title": "The electrode assemblies and its manufacture method of lithium rechargeable battery"
+   },
+   {
+    "pub": "EP3327853A1",
+    "examiner": true,
+    "title": "Method and circuit arrangement for pre-indication of dendrite formation in an electrode assembly of a battery cell and battery cell"
+   },
+   {
+    "pub": "US10727545B1",
+    "examiner": true,
+    "title": "Methods of charging secondary lithium metal batteries to reactive dead lithium with redox shuttling additives and battery control systems incorporating the same"
+   },
+   {
+    "pub": "CN110098379B",
+    "examiner": true,
+    "title": "Lithium metal negative electrode, preparation method thereof and lithium battery using negative electrode"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "Circuit Globe, Resistive Transducer, Sep. 17, 2017 (Year: 2017).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Gayatri V. Dadheech, Mark W. Vergrugge, Alok Warey, Brian J. Koch, Jing Gao, \" Reference Electrode Assembly and Method of Manufacturing the Same \", U.S. Appl. No. 17/112,031, filed Dec. 4, 2020, 34 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Janghoon Park et al.; \" Roll-to-Roll Coating Technology and Its Applications: A Review \"; International Journal of Precision Engineering and Manufacturing, vol. 17, No. 4; Apr. 2016; pp. 537-550.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "Verizon, How Does Wireless Charging Work?, Jan. 23, 2021 (Year: 2021).",
+    "examiner": true,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN115332606B",
+   "CN117790953A",
+   "JP7439950B2",
+   "KR103011387B1",
+   "US12002932B2",
+   "US12148897B2",
+   "US12467900B2",
+   "US12785068B2",
+   "WO2026167565A2"
+  ]
+ },
+ {
+  "pub": "US12770857B2",
+  "title": "Formation of lithium fluoride rich protective electrode layers using roller and static pressing",
+  "priority_date": "2023-01-24",
+  "abstract": "A pressing machine includes pressing devices, actuators and a control module. At least one of the pressing devices includes a surface having a fluoropolymer material. At least one of the actuators is configured to adjust pressure of the pressing devices on one or more lithium foils, such that the surface presses against one of the one or more lithium foils to form a protective layer. The control module is configured to control the at least one of the actuators to adjust a parameter to control at least one of thickness of the protective layer and fluoride content of the protective layer.",
+  "claim1": "1 . A pressing machine comprising: a plurality of pressing devices, wherein at least one of the plurality of pressing devices comprises a surface having a fluoropolymer material; a plurality of actuators, wherein at least one of the plurality of actuators being configured to adjust pressure of the plurality of pressing devices on one or more lithium foils, such that the surface presses against one of the one or more lithium foils to form a protective layer; and a control module configured to i) select a thickness, ii) select a concentration level of fluoride, iii) control the at least one of the plurality of actuators to adjust a first parameter to control a thickness of the protective layer and fluoride content of the protective layer such that the protective layer, subsequent to the pressing by the plurality of pressing devices, has the selected thickness and the selected concentration level of fluoride, and iv) control the plurality of actuators to adjust a plurality of parameters such that the protective layer, subsequent to the pressing of the plurality of pressing devices, has 20-70 at % fluoride content, wherein the plurality of parameters comprise the first parameter to control the thickness of the protective layer and the fluoride content of the protective layer.",
+  "cited_patents": [
+   {
+    "pub": "KR100413796B1",
+    "examiner": true,
+    "title": "Method of manufacturing lithium metal anode protective layer for lithium battery"
+   },
+   {
+    "pub": "US6835492B2",
+    "examiner": true,
+    "title": "Method for forming lithium metal anode protective layer for lithium battery and lithium battery having such protective layer"
+   },
+   {
+    "pub": "DE102018121026A1",
+    "examiner": false,
+    "title": "METHOD FOR THE APPLICATION OF SELF-FORMING ARTIFICIAL FIXED ELECTROLYTE INTERFACIAL LAYER (SEI-LAYER) FOR STABILIZING THE CYCLE STABILITY OF ELECTRODES IN LITHIUM BATTERIES"
+   },
+   {
+    "pub": "US20190348668A1",
+    "examiner": true,
+    "title": "Lithium metal anode, fabrication method thererof, and lithium secondary battery comprising same anode"
+   },
+   {
+    "pub": "US11217781B2",
+    "examiner": false,
+    "title": "Methods for manufacturing electrodes including fluoropolymer-based solid electrolyte interface layers"
+   },
+   {
+    "pub": "US20230006211A1",
+    "examiner": true,
+    "title": "Method of preparing lithium metal electrode and lithium metal secondary battery"
+   },
+   {
+    "pub": "US20240120469A1",
+    "examiner": true,
+    "title": "Manufacturing of solid-state electrode laminate"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "English translate (KR100413796B1), retrieved date Jan. 20, 2026.",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "German Office Action from counterpart DE1020231216449, dated Mar. 6, 2026.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Jansta, Jir\u00c3\u00ad et al. \" Electrochemical Corrosion of Polytetrafluour-ethylene Contacting Lithium Amalgam \". Electrochimica Acta, 1973, vol. 18, pp. 673-674. Pergamon Press. Printed in Great Britain; 2 pages.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "English translate (KR100413796B1), retrieved date Jan. 20, 2026.",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "German Office Action from counterpart DE1020231216449, dated Mar. 6, 2026.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Jansta, Jir\u00c3\u00ad et al. \" Electrochemical Corrosion of Polytetrafluour-ethylene Contacting Lithium Amalgam \". Electrochimica Acta, 1973, vol. 18, pp. 673-674. Pergamon Press. Printed in Great Britain; 2 pages.",
+    "examiner": false,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN115769399B"
+  ]
+ },
+ {
+  "pub": "US12355104B2",
+  "title": "Multifunctional electrode separator assemblies with built-in reference electrodes and thermal enhancements",
+  "priority_date": "2022-03-08",
+  "abstract": "Presented are electrochemical devices with in-stack reference electrodes, methods for making/using such devices, and battery cells with stacked electrodes segregated by electrode separator assemblies including thermal barriers and built-in reference electrodes. An electrochemical device, such as a lithium-class secondary battery cell, includes an insulated and sealed housing with an ion-conducting electrolyte located inside the housing. A stack of working electrodes is also located inside the device housing, in electrochemical contact with the electrolyte. At least one electrode separator assembly is located inside the device housing, interposed between a neighboring pair of (anode and cathode) working electrodes. The electrode separator assembly includes a separator layer fabricated with an electrically insulating material that is sufficiently porous to transmit therethrough the ions of the electrolyte. An electrically conductive current collector (CC) layer, a thermally insulating thermal barrier (TB) layer, and an active electrode reference electrode (RE) layer are attached to the separator layer.",
+  "claim1": "1. An electrochemical device, comprising: a device housing; an electrolyte located inside the device housing and configured to conduct ions; an electrode stack located inside the device housing and including first and second working electrodes in electrochemical contact with the electrolyte; and an electrode separator assembly located inside the device housing and interposed between the first and second working electrodes, the electrode separator assembly including: first and second separator layers each including an electrically insulating material and having a porous structure that transmits therethrough the ions of the electrolyte; a current collector (CC) layer attached to the first and second separator layers and including an electrically conductive material, wherein the CC layer is located between the first and second separator layers and thereby isolated from the first and second working electrodes; a reference electrode (RE) layer attached to the first and second separator layers, abutting the CC layer, and including an active electrode material, wherein the RE layer is located between the first and second separator layers and thereby isolated from the first and second working electrodes; and a thermal barrier (TB) layer intermixed with the RE layer, located between the first and second separator layers, and including a thermally insulating material, the intermixed TB and RE layers forming a combined TB/RE layer sandwiched between and mounted directly to the CC layer and the second separator layer.",
+  "cited_patents": [
+   {
+    "pub": "US6275004B1",
+    "examiner": false,
+    "title": "System for battery module balancing via variable voltage DC-DC converter in a hybrid-electric powertrain"
+   },
+   {
+    "pub": "US20030151868A1",
+    "examiner": false,
+    "title": "Over-voltage secondary battery protector and system using same"
+   },
+   {
+    "pub": "US7507498B2",
+    "examiner": false,
+    "title": "Secondary battery module having piezo sensor"
+   },
+   {
+    "pub": "US7851085B2",
+    "examiner": false,
+    "title": "Alloy compositions for lithium ion batteries"
+   },
+   {
+    "pub": "US20110215767A1",
+    "examiner": false,
+    "title": "Battery pack"
+   },
+   {
+    "pub": "US20110248675A1",
+    "examiner": false,
+    "title": "Battery voltage balance apparatus and battery charge apparatus"
+   },
+   {
+    "pub": "US20120206296A1",
+    "examiner": false,
+    "title": "Self-charging power controlled system for locating animals by gps"
+   },
+   {
+    "pub": "US20130119935A1",
+    "examiner": false,
+    "title": "Multiplexer and switch-based electrochemical cell monitor and management system and method"
+   },
+   {
+    "pub": "US8565949B2",
+    "examiner": false,
+    "title": "Method of controlling a hybrid powertrain to ensure battery power and torque reserve for an engine start and hybrid powertrain with control system"
+   },
+   {
+    "pub": "US8586222B2",
+    "examiner": false,
+    "title": "Lithium-ion cell with an array of reference electrodes"
+   },
+   {
+    "pub": "US20140152232A1",
+    "examiner": false,
+    "title": "Systems and methods for balancing a vehicle battery system"
+   },
+   {
+    "pub": "US9028565B2",
+    "examiner": false,
+    "title": "Composite separator for use in a lithium ion battery electrochemical cell"
+   },
+   {
+    "pub": "US9142980B2",
+    "examiner": false,
+    "title": "Apparatus and method for controlling charge capacity balancing operation of secondary battery cell"
+   },
+   {
+    "pub": "US9142830B2",
+    "examiner": false,
+    "title": "Phase separated silicon-tin composite as negative electrode material for lithium-ion batteries"
+   },
+   {
+    "pub": "US9281514B2",
+    "examiner": false,
+    "title": "Batteries prepared by spinning"
+   },
+   {
+    "pub": "US9379418B2",
+    "examiner": false,
+    "title": "Battery with reference electrode for voltage monitoring"
+   },
+   {
+    "pub": "US9660462B2",
+    "examiner": false,
+    "title": "Method and apparatus for managing battery"
+   },
+   {
+    "pub": "US9923189B2",
+    "examiner": false,
+    "title": "Electrophoretic deposition of an electrode for a lithium-based battery"
+   },
+   {
+    "pub": "US10062898B2",
+    "examiner": false,
+    "title": "Surface coating method and method for improving electrochemical performance of an electrode for a lithium based battery"
+   },
+   {
+    "pub": "US10199643B2",
+    "examiner": false,
+    "title": "Negative electrode for lithium-based batteries"
+   },
+   {
+    "pub": "US10367201B2",
+    "examiner": false,
+    "title": "Negative electrode including a polymeric single-ion conductor coating"
+   },
+   {
+    "pub": "US10388959B2",
+    "examiner": false,
+    "title": "PEO-PVA based binder for lithium-sulfur batteries"
+   },
+   {
+    "pub": "US20190280334A1",
+    "examiner": false,
+    "title": "Novel battery systems based on two-additive electrolyte systems including 1,2,6-oxodithiane-2,2,6,6-tetraoxide"
+   },
+   {
+    "pub": "US20190280333A1",
+    "examiner": false,
+    "title": "Novel battery systems based on two-additive electrolyte systems including 2-furanone, and method of formation process of same"
+   },
+   {
+    "pub": "US10424784B2",
+    "examiner": false,
+    "title": "Negative electrode including silicon nanoparticles having a carbon coating thereon"
+   },
+   {
+    "pub": "US10435773B2",
+    "examiner": false,
+    "title": "Rapidly solidified high-temperature aluminum iron silicon alloys"
+   },
+   {
+    "pub": "US20190312312A1",
+    "examiner": true,
+    "title": "Secondary energy storage element having a reference electrode"
+   },
+   {
+    "pub": "US10446884B2",
+    "examiner": false,
+    "title": "Three-electrode test cell"
+   },
+   {
+    "pub": "US10511049B2",
+    "examiner": false,
+    "title": "Electrolyte system including alkali metal bis(fluorosulfonyl)imide and dimethyoxyethane for improving anodic stability of electrochemical cells"
+   },
+   {
+    "pub": "US20190393546A1",
+    "examiner": false,
+    "title": "Dioxazolones and nitrile sulfites as electrolyte additives for lithium-ion batteries"
+   },
+   {
+    "pub": "US10566652B2",
+    "examiner": false,
+    "title": "Lithium metal battery with hybrid electrolyte system"
+   },
+   {
+    "pub": "US10573879B2",
+    "examiner": false,
+    "title": "Electrolytes and methods for using the same"
+   },
+   {
+    "pub": "US10593988B2",
+    "examiner": false,
+    "title": "Electrochemical cell for lithium-based batteries"
+   },
+   {
+    "pub": "US10629941B2",
+    "examiner": false,
+    "title": "Making a pouch format cell and attaching a tab to an electrode"
+   },
+   {
+    "pub": "US10637048B2",
+    "examiner": false,
+    "title": "Silicon anode materials"
+   },
+   {
+    "pub": "US10673046B2",
+    "examiner": false,
+    "title": "Separator for lithium metal based batteries"
+   },
+   {
+    "pub": "US20210091369A1",
+    "examiner": false,
+    "title": "Reference electrode assemblies including thin, porous current collectors and methods of manufacturing thin, porous current collectors"
+   },
+   {
+    "pub": "US20210091424A1",
+    "examiner": false,
+    "title": "Thin-film reference electrodes, electrochemical devices including thin-film reference electrodes, and methods of making thin-film reference electrodes"
+   },
+   {
+    "pub": "US20210218006A1",
+    "examiner": false,
+    "title": "Electrode assembly and method of making the same"
+   },
+   {
+    "pub": "US20210273229A1",
+    "examiner": false,
+    "title": "Composite reference electrode substrate and methods relating thereto"
+   },
+   {
+    "pub": "US10418622B2",
+    "examiner": true,
+    "title": "Battery state estimation control logic and architectures for electric storage systems"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "Ahn et al. (\" Hybrid separator containing reactive, nanostructured alumina promoting in-situ gel electrolyte formation for lithium-ion batteries with good cycling stability and enhanced safety \", J. Power Sources 472, 228519, Oct. 1, 2020). (Year: 2020).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Chu et al. (\" Testing Lithium-Ion Battery with the Internal Reference Electrode: An Insight into the Blocking Effect \", J. Electrochem. Soc. 165(14), A3240, Oct. 17, 2018) (Year: 2018).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Handbook of Batteries, Linden et al., ed., ISBN 0-07-135978-8, p. 35.29, Aug. 30, 2001 (Year: 2001).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Shi et al. (\" Effect of a thin ceramic-coating layer on thermal and electrochemical properties of polyethylene separator for lithium-ion batteries \", J. Power Sources 270, pp. 547-553, Dec. 15, 2014) (Year: 2014).",
+    "examiner": true,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "US12467900B2"
+  ]
+ },
+ {
+  "pub": "US12412901B2",
+  "title": "Interfacial bonding layer for an anode-free solid-state-battery",
+  "priority_date": "2019-07-29",
+  "abstract": "An anode-free solid-state battery may include a cathode layer; an anode current collector layer; and a separator layer between the cathode layer and the anode current collector layer. The battery can further include an anti-dendrite layer located between the separator layer and the anode current collector layer. The battery further includes an interfacial bonding layer located between the anti-dendrite layer and the anode current collector layer. The interfacial bonding layer increases an amount of electrical connectivity between the anode current collector layer. A first amount of adhesion between the interfacial bonding layer and the anode current collector layer can be greater than a second amount of adhesion between the anti-dendrite layer and the interfacial bonding layer.",
+  "claim1": "1. An anode-free solid-state battery, comprising: a cathode layer comprising lithium ions; an anode current collector layer comprising copper; a lithium-gel separator layer between the cathode layer and the anode current collector layer, wherein the lithium-gel separator layer comprises: a scaffolding material having spaces within the scaffolding material; and a lithium gel formed from a liquid electrolyte filled in the spaces and comprising a salt, a solvent, and a cross-linked polymer of a polymer additive and a cross-linker additive;",
+  "cited_patents": [
+   {
+    "pub": "US5538814A",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "JPH11283673A",
+    "examiner": false,
+    "title": "Polymer solid electrolyte battery and method of manufacturing the same"
+   },
+   {
+    "pub": "US20010041294A1",
+    "examiner": true,
+    "title": "Plating metal negative electrodes under protective coatings"
+   },
+   {
+    "pub": "KR20020057570A",
+    "examiner": false,
+    "title": "Lithium secondary battery and preparing method thereof"
+   },
+   {
+    "pub": "JP2003203677A",
+    "examiner": true,
+    "title": "Non-aqueous electrolyte secondary battery and method of manufacturing the same"
+   },
+   {
+    "pub": "JP2005142156A",
+    "examiner": false,
+    "title": "Negative electrode for lithium metal secondary battery, method for producing the same, and lithium metal secondary battery including the same"
+   },
+   {
+    "pub": "US20060019168A1",
+    "examiner": true,
+    "title": "Corrosion protection using protected electron collector"
+   },
+   {
+    "pub": "US20060063072A1",
+    "examiner": true,
+    "title": "Corrosion protection using carbon coated electron collector for lithium-ion battery with molten salt electrolyte"
+   },
+   {
+    "pub": "WO2006052082A1",
+    "examiner": false,
+    "title": "Method for manufacturing gelled polymer cell having cross-linked interface and lithium secondary cell obtained by using the method"
+   },
+   {
+    "pub": "CN101036251A",
+    "examiner": false,
+    "title": "Improved lithium battery and method of forming the same"
+   },
+   {
+    "pub": "US20080118826A1",
+    "examiner": true,
+    "title": "Lithium-Ion Battery And Method For Its Manufacture"
+   },
+   {
+    "pub": "US20080241685A1",
+    "examiner": true,
+    "title": "Anode and lithium-ion secondary battery"
+   },
+   {
+    "pub": "US20110287325A1",
+    "examiner": false,
+    "title": "Method for preparing an electrochemical cell having a gel electrolyte"
+   },
+   {
+    "pub": "US20120135308A1",
+    "examiner": true,
+    "title": "Binder for lithium ion rechargeable battery cells"
+   },
+   {
+    "pub": "WO2012074089A1",
+    "examiner": true,
+    "title": "Ionic gelling agent, gel, process for production of gel, and crosslinking agent"
+   },
+   {
+    "pub": "US20130017441A1",
+    "examiner": true,
+    "title": "Plating technique for electrode"
+   },
+   {
+    "pub": "CN103703587A",
+    "examiner": false,
+    "title": "Rechargeable alkali metal and alkaline earth electrodes with controlled dendrite growth and methods of making and using same"
+   },
+   {
+    "pub": "KR20140082043A",
+    "examiner": false,
+    "title": "Gel polymer electrolyte and secondary battery comprising the same"
+   },
+   {
+    "pub": "US20140255796A1",
+    "examiner": true,
+    "title": "Non-Aqueous Secondary Battery"
+   },
+   {
+    "pub": "US20140329130A1",
+    "examiner": true,
+    "title": "Lithium secondary battery separator and method of manufacturing same"
+   },
+   {
+    "pub": "US20150236322A1",
+    "examiner": false,
+    "title": "Electrode protection using electrolyte-inhibiting ion conductor"
+   },
+   {
+    "pub": "US20150243997A1",
+    "examiner": true,
+    "title": "Negative electrode for secondary battery and secondary battery including the negative electrode"
+   },
+   {
+    "pub": "US20150325838A1",
+    "examiner": false,
+    "title": "Lithium secondary battery and vehicle with the same"
+   },
+   {
+    "pub": "US20150349338A1",
+    "examiner": true,
+    "title": "Antimony-Based Anode on Aluminum Current Collector"
+   },
+   {
+    "pub": "US20160087305A1",
+    "examiner": false,
+    "title": "Secondary battery"
+   },
+   {
+    "pub": "JP2016091634A",
+    "examiner": false,
+    "title": "Electric storage device and method for manufacturing electric storage device"
+   },
+   {
+    "pub": "US20160329567A1",
+    "examiner": false,
+    "title": "Negative electrode for lithium battery and lithium battery comprising the same"
+   },
+   {
+    "pub": "US20160344010A1",
+    "examiner": true,
+    "title": "Carbon matrix-and carbon matrix composite-based dendrite-Intercepting layer for alkali metal secondary battery"
+   },
+   {
+    "pub": "US20170011486A1",
+    "examiner": false,
+    "title": "Watermarking and scalability techniques for a virtual desktop planning tool"
+   },
+   {
+    "pub": "US9564656B1",
+    "examiner": true,
+    "title": "Process for producing alkali metal or alkali-ion batteries having high volumetric and gravimetric energy densities"
+   },
+   {
+    "pub": "US20170077486A1",
+    "examiner": false,
+    "title": "Nonaqueous secondary battery"
+   },
+   {
+    "pub": "US20170179520A1",
+    "examiner": false,
+    "title": "Secondary battery"
+   },
+   {
+    "pub": "US20170214090A1",
+    "examiner": true,
+    "title": "Nonaqueous electrolytic solution and lithium ion secondary battery"
+   },
+   {
+    "pub": "US20170301951A1",
+    "examiner": false,
+    "title": "Pressurized Lithium Metal Polymer Battery"
+   },
+   {
+    "pub": "US20170301957A1",
+    "examiner": false,
+    "title": "Energy storage device having an interlayer between electrode and electrolyte layer"
+   },
+   {
+    "pub": "US20170338465A1",
+    "examiner": false,
+    "title": "Pulse plating of lithium material in electrochemical devices"
+   },
+   {
+    "pub": "US20180309093A1",
+    "examiner": true,
+    "title": "Electrochemical Cell Having Thin Metal Foil Packaging And A Method For Making Same"
+   },
+   {
+    "pub": "CN109065814A",
+    "examiner": false,
+    "title": "Conductive composite diaphragm suitable for appositional pattern slurry battery"
+   },
+   {
+    "pub": "WO2019004699A1",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "KR20190001556A",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "US20190058210A1",
+    "examiner": false,
+    "title": "Lithium metal battery with hybrid electrolyte system"
+   },
+   {
+    "pub": "WO2019132449A1",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "KR20190079534A",
+    "examiner": false,
+    "title": "Lithium secondary battery"
+   },
+   {
+    "pub": "US20190214685A1",
+    "examiner": false,
+    "title": "Membrane-electrode assembly for lithium battery, method of manufacturing the same, and lithium battery including the same"
+   },
+   {
+    "pub": "US20200052350A1",
+    "examiner": true,
+    "title": "Method of improving power density and fast-chargeability of a lithium secondary battery"
+   },
+   {
+    "pub": "US20200220142A1",
+    "examiner": false,
+    "title": "Systems and Methods to Control Lithium Plating"
+   },
+   {
+    "pub": "US11271253B2",
+    "examiner": false,
+    "title": "Cylindrical anode-free solid state battery having a pseudo-solid lithium gel layer"
+   },
+   {
+    "pub": "US12125975B2",
+    "examiner": false,
+    "title": "Phase-change electrolyte separator for a solid-state battery"
+   },
+   {
+    "pub": "WO2019045399A2",
+    "examiner": true,
+    "title": "Lithium secondary battery"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "Application No. EP20754526.0 , Office Action, Mailed On Sep. 10, 2024, 9 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "International Search Report and Written Opinion mailed Nov. 11, 2020 in related application No. PCT/US2020/043811, all pgs.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "International Search Report and Written Opinion mailed Nov. 4, 2020 in related application No. PCT/US2020/043406 all pgs.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "International Search Report and Written Opinion mailed Oct. 28, 2020 in related application No. PCT/US2020/043409, all pgs.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "International Search Report and Written Opinion mailed Oct. 30, 2020 in related application No. PCT/US2020/043809, all pgs.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "JP 2003203677 A translation (Year: 2003).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Of Zhang, Sheng S., Xiulin Fan, and Chunsheng Wang. \" A tin-plated copper substrate for efficient cycling of lithium metal in an anode-free rechargeable lithium battery. \" Electrochimica Acta 258 (2017): 1201-1207. (Year: 2017).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684 , Final Office Action, Mailed On Aug. 30, 2023, 25 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684 , Final Office Action, Mailed On Sep. 19, 2022, 17 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684 , Non-Final Office Action, Mailed On Feb. 8, 2023, 21 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684 , Non-Final Office Action, Mailed On Mar. 18, 2022, 19 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684 , Notice of Allowance, Mailed On Mar. 4, 2024, 13 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684, filed Jul. 29, 2019, Advisory Action Before the Filing of an Appeal Brief mailed Dec. 12, 2023, all pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,684, filed Jul. 29, 2019, Notice of Allowance mailed Jun. 21, 2024, all pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,693 , Final Office Action, Mailed On Dec. 5, 2022, 15 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,693 , Final Office Action, Mailed On Sep. 19, 2024, 20 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,693 , Non-Final Office Action, Mailed On Mar. 7, 2024, 22 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,693 , Non-Final Office Action, Mailed On May 12, 2023, 19 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,693, filed Jul. 29, 2019, Final Office Action mailed Dec. 13, 2023, all pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "U.S. Appl. No. 16/524,700 , Non-Final Office Action, Mailed On Apr. 30, 2021, 11 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "WO2012074089A1 translation (Year: 2012).",
+    "examiner": true,
+    "paper": false
+   },
+   {
+    "text": "Zhang Sheng, et al.: \" A Tin-Plated Copper Substrate for Efficient Cycling of Lithium Metal in an Aanode-Free Rechargeable Lithium Battery \", Electrochimica Acta, Elsevier, Amsterdam, NL, vol. 258, Nov. 26, 2017 (Nov. 26, 2017), pp. 1201-1207, XP085311003, ISSN: 0013-4686, DOI: 10.1016/J.ELECTACTA.2017.11.175.",
+    "examiner": false,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN116565138A",
+   "CN117239213A",
+   "DE102024002921A1",
+   "JP2026089559A",
+   "JP7353333B2",
+   "KR102557568B1",
+   "KR102869526B1",
+   "KR103043627B1",
+   "KR20240095866A",
+   "US11824159B2"
+  ]
+ },
+ {
+  "pub": "US12126044B2",
+  "title": "Separators for electrochemical cells and electrochemical cells including the same",
+  "priority_date": "2021-05-10",
+  "abstract": "A separator for a lithium-containing electrochemical cell is provided herein. The separator includes a porous substrate having a first side and an opposing second side and a coating layer disposed adjacent to at least the first side of the porous substrate. The coating layer includes three-dimensionally (3D) ordered porous ceramic particles. An electrochemical cell including such a separator is also provided herein. The electrochemical cell may or may not include a negative electrode.",
+  "claim1": "1. A separator for a lithium-containing electrochemical cell comprising: a porous substrate having a first side and an opposing second side; and a coating layer disposed adjacent to at least the first side of the porous substrate, wherein the coating layer comprises three-dimensionally (3D) ordered porous ceramic particles, wherein the 3D ordered porous ceramic particles comprise monodispersed particles having pores which are aligned to form channels having a 3D continuous structure and the 3D ordered porous ceramic particles are completely ceramic, wherein the coating layer does not include a binder.",
+  "cited_patents": [
+   {
+    "pub": "US20070122716A1",
+    "examiner": true,
+    "title": "Organic/inorganic composite porous membrane and electrochemical device using the same"
+   },
+   {
+    "pub": "KR20090108317A",
+    "examiner": false,
+    "title": "Lithium Secondary Battery and Manufacturing Method Thereof"
+   },
+   {
+    "pub": "US20110200863A1",
+    "examiner": true,
+    "title": "Lithium-ion batteries with coated separators"
+   },
+   {
+    "pub": "US20140322586A1",
+    "examiner": true,
+    "title": "Separator for secondary battery comprising dual porous coating layer of inorganic particles with different surface characteristics, secondary battery comprising the same, and method of manufacturing the separator"
+   },
+   {
+    "pub": "US20190127234A1",
+    "examiner": true,
+    "title": "Formation of high quality titania, alumina and other metal oxide templated materials through coassembly"
+   },
+   {
+    "pub": "US20190319242A1",
+    "examiner": false,
+    "title": "Separator for lithium metal based batteries"
+   },
+   {
+    "pub": "US20200403204A1",
+    "examiner": false,
+    "title": "Ceramic-coated separators for lithium-containing electrochemical cells and methods of making the same"
+   },
+   {
+    "pub": "DE102022107901A1",
+    "examiner": false,
+    "title": "SEPARATORS FOR ELECTROCHEMICAL CELLS AND ELECTROCHEMICAL CELLS COMPRISING SUCH SEPARATORS"
+   },
+   {
+    "pub": "US20220376357A1",
+    "examiner": false,
+    "title": "Inorganic materials for composite separator in electrochemical cells"
+   }
+  ],
+  "cited_npl": [
+   {
+    "text": "\" Advances and issues in developing salt-concentrated battery electrolytes, \" Yuki Yamada et al., Nature Energy vol. 4, pp. 269-280, pub'd Mar. 11, 2019 (Abstract Only).",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "\" Copper: Korea's KCFT begins mass production of 4-micron copper foil for EV batteries, \" Oct. 14, 2019; https://roskill.com/news/copper-koreas-kcft-begins-mass-production-of-4-micron-copper-foil-for-ev-batteries/.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "\" High rate and stable cycling of lithium metal anode, \" Jiangfeng Qian et al., Nature Communications; pub'd Feb. 20, 2015, http://www.nature.com/naturecommunications.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "\" Review\u00e2\u0080\u0094Practical Challenges Hindering the Development of Solid State Li Ion Batteries, \" Kian Kerman et al., Journal of The Electrochemical Society, 164 (7) A1731-A1744; pub'd Jun. 9, 2017.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "\" Three Dimensionally Ordered Microstructure of Polycrystalline Zirconia Ceramics with Micro-Porosity, \" Myung Chul Chang, Journal of the Korean Ceramic Society, vol. 53, No. 1, pp. 50-55, 2016.",
+    "examiner": false,
+    "paper": true
+   },
+   {
+    "text": "First Office Action for Chinese Patent Application No. 202210506581.0 issued on Jun. 25, 2023, with correspondence from China Patent Agent (H.K.) Ltd. summarizing Office Action; 11 pages.",
+    "examiner": false,
+    "paper": false
+   },
+   {
+    "text": "Jiang, Xiaoyu, et al. \" Novel ceramic-grafted separator with highly thermal stability for safe lithium-ion batteries. \" ACS Applied Materials & Interfaces 9.31 (2017): 25970-25975. (Year: 2017).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Kim, Jung-Hwan, et al. \" Inverse opal-inspired, nanoscaffold battery separators: A new membrane opportunity for high-performance energy storage systems. \" Nano letters 14.8 (2014): 4438-4448. (Year: 2014).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Shuvo, Mohammad Arif Ishtiaque, et al. \" Nanowire-graphene hybrids for lithium-ion-battery. \" Behavior and Mechanics of Multifunctional Materials and Composites 2013. vol. 8689. SPIE, 2013. (Year: 2013).",
+    "examiner": true,
+    "paper": true
+   },
+   {
+    "text": "Xie, Yong, et al. \" Enhancement on the wettability of lithium battery separator toward nonaqueous electrolytes. \" Journal of Membrane Science 503 (2016): 25-30. (Year: 2016).",
+    "examiner": true,
+    "paper": true
+   }
+  ],
+  "cited_by": [
+   "CN121149601B",
+   "US12126044B2"
+  ]
+ }
+]

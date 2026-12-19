@@ -1,0 +1,71 @@
+{
+ "summary": {
+  "patents_run": 3,
+  "failed": 0,
+  "mean_paper_recall@20": 0.222,
+  "mean_full_recall@20": 0.065,
+  "total_cost_usd": 0.457
+ },
+ "results": [
+  {
+   "pub": "US11217781B2",
+   "title": "Methods for manufacturing electrodes including fluoropolymer-based solid electrolyte interface layers",
+   "priority_date": "2019-04-08",
+   "examiner_papers": 3,
+   "found_papers": 1,
+   "examiner_patents": 5,
+   "found_patents": 0,
+   "paper_recall": 0.333,
+   "full_recall": 0.125,
+   "found_paper_citations": [
+    "Xue-Xiang Zhang, Xin-Bing Cheng, Xiang Chen, Chong Yan, and Qiang Zhang, \" Fluoroethylene Carbonate Additives to Render Uniform Li Deposits in Lithium Metal Batteries \", Advanced Functional Materials, 2017, 27, 1605989. (Year: 2017)."
+   ],
+   "missed_paper_citations": [
+    "Elena Markevich, Gregory Salitra, and Daron Aurbach, \" Fluoroethylene Carbonate as an Important Component for the Formation of an Effective Solid Electrolyte Interphase on Anodes and Cathodes for Advcanced Li-ion Batteries \", May 5, 2017, ACS Energy Letters 2017, 2, 1337-1345. (Year: 2017).",
+    "Soshi Shiraishi and Osamu Tanaike, \" Application of Carbon Materials Derived from Fluorocarbons in an Electrochemical Capacitor \", May 8, 2015, Advanced Fluoride-Based Materials for Energy Conversion, pp. 415-430. (Year: 2015)."
+   ],
+   "cost_usd": 0.1343,
+   "corpus": 413
+  },
+  {
+   "pub": "US11984599B2",
+   "title": "Electrode components with laser induced surface modified current collectors and methods of making the same",
+   "priority_date": "2019-11-27",
+   "examiner_papers": 3,
+   "found_papers": 1,
+   "examiner_patents": 11,
+   "found_patents": 0,
+   "paper_recall": 0.333,
+   "full_recall": 0.071,
+   "found_paper_citations": [
+    "Luan et al. (\" Plasma-Strengthened Lithiophilicity of Copper Oxide Nanosheet-Decorated Cu Foil for Stable Lithium Metal Anode \"), Adv. Sci. 2019, 6, 1901433 (Year: 2019)."
+   ],
+   "missed_paper_citations": [
+    "Liang et al. (J. Mater. Chem. A, In situ preparation of a binder-free nano-cotton like CuO-Cu integrated anode on a current collector by laser ablation oxidation for long cycle life Li-ion batteries, 2017, 5,19781-19789) (Year: 2017).",
+    "Y. Zheng, Z. An, P. Smyrek, H. J. Seifert, T. Kunze, V. Lang, A.-F. Lasagni, W. Pfleging, \" Direct laser interference patterning and ultrafast laser-induced micro/nano structuring of current collectors for lithium-ion batteries, \" 2016 (Year: 2016)."
+   ],
+   "cost_usd": 0.1532,
+   "corpus": 502
+  },
+  {
+   "pub": "US12126044B2",
+   "title": "Separators for electrochemical cells and electrochemical cells including the same",
+   "priority_date": "2021-05-10",
+   "examiner_papers": 4,
+   "found_papers": 0,
+   "examiner_patents": 4,
+   "found_patents": 0,
+   "paper_recall": 0.0,
+   "full_recall": 0.0,
+   "found_paper_citations": [],
+   "missed_paper_citations": [
+    "Jiang, Xiaoyu, et al. \" Novel ceramic-grafted separator with highly thermal stability for safe lithium-ion batteries. \" ACS Applied Materials & Interfaces 9.31 (2017): 25970-25975. (Year: 2017).",
+    "Kim, Jung-Hwan, et al. \" Inverse opal-inspired, nanoscaffold battery separators: A new membrane opportunity for high-performance energy storage systems. \" Nano letters 14.8 (2014): 4438-4448. (Year: 2014).",
+    "Shuvo, Mohammad Arif Ishtiaque, et al. \" Nanowire-graphene hybrids for lithium-ion-battery. \" Behavior and Mechanics of Multifunctional Materials and Composites 2013. vol. 8689. SPIE, 2013. (Year: 2013).",
+    "Xie, Yong, et al. \" Enhancement on the wettability of lithium battery separator toward nonaqueous electrolytes. \" Journal of Membrane Science 503 (2016): 25-30. (Year: 2016)."
+   ],
+   "cost_usd": 0.1693,
+   "corpus": 409
+  }
+ ]
+}
