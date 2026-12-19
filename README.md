@@ -22,7 +22,7 @@ Then ask Claude: *"Has this been done before? <your idea>"* or *"Run a prior-art
 **What you need:**
 - **Claude Code and Python 3.9+.** On first use the skill sets up its own Python environment in `~/.inventcheck/venv`.
 - **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers, about 3 minutes and $0.20–0.40 of usage per check.
-- **Optional keys** go in `~/.inventcheck/.env`. See [Keys](#keys-env) and `.env.example`.
+- **Optional keys** go in `~/.inventcheck/.env`. See [Which keys do I need?](#which-keys-do-i-need) and `.env.example`.
   - A free `OPENALEX_API_KEY` is strongly recommended. Without it, OpenAlex allows about 100 searches a day per IP, and a full check uses about 60.
   - `LENS_API_KEY` turns on Indian patent search.
 
@@ -37,7 +37,33 @@ scripts/inventcheck purge my-idea                            # delete every file
 ```
 Reports are written to `~/.inventcheck/clients/<name>/runs/<run>/report.html` (and `report.md` and `data/`).
 
-## Keys (`.env`)
+## Which keys do I need?
+
+Put keys in `~/.inventcheck/.env` (copy `.env.example`). Never commit that file or paste keys into a chat. Run `scripts/inventcheck doctor` to see what is set up.
+
+### By kind of analysis
+| What you want to check | Keys needed | What you get without the optional ones |
+|---|---|---|
+| **Quick try-out** (one idea, papers only) | **None.** Uses your Claude Code login. | Works. Add `--quick`: about 27 searches, which fits OpenAlex's free no-key allowance (about 100 searches a day per IP). |
+| **Full paper / literature check** (ML, CS, physics, biology: fields that publish mainly in journals and arXiv) | `OPENALEX_API_KEY` (free) | Without it, a full check (about 60 searches) runs only about 1.5 times a day, and the run stops with a clear message when the allowance is used up. |
+| **Indian patent check** (before filing in India, or checking an idea against Indian patents) | `OPENALEX_API_KEY` + `LENS_API_KEY` | Without the Lens key, patents are skipped and the report covers papers only. |
+| **Patent-heavy fields** (batteries, materials, devices, mechanical, chemistry) | `OPENALEX_API_KEY` + `LENS_API_KEY` | Without Lens, paper-only coverage is thin in these fields. In our benchmark of 80 battery patents, only 5% of what examiners cited were papers. |
+| **Several checks a day, or a service for other people** | `OPENALEX_API_KEY` + `LENS_API_KEY` + one LLM API key (`ANTHROPIC_API_KEY` recommended) | Your `claude` login works, but it counts against your plan and can expire mid-run. For confidential client inventions, use an API key on a zero-data-retention agreement. |
+| **Use a different LLM** (cost or preference) | `OPENAI_API_KEY`, `GEMINI_API_KEY` or `GROQ_API_KEY` | Default is Claude: Opus orchestrator, Haiku workers. |
+
+### Where to get each key
+| Key | Get it from | Cost | Notes |
+|---|---|---|---|
+| `OPENALEX_API_KEY` | openalex.org (create an account, then API key) | Free | Paper search. Strongly recommended for any real use. |
+| `LENS_API_KEY` | lens.org (create an account, then request Patent API access) | Free for non-commercial use, paid plan for commercial | Indian patents only (jurisdiction IN). Approval can take a few days. |
+| `ANTHROPIC_API_KEY` | console.anthropic.com | Pay per use | Optional: without it, your Claude Code login is used |
+| `OPENAI_API_KEY` | platform.openai.com | Pay per use | Optional alternative LLM |
+| `GEMINI_API_KEY` | aistudio.google.com | Free tier, then pay per use | Optional alternative LLM |
+| `GROQ_API_KEY` | console.groq.com | Free tier, then pay per use | Optional alternative LLM, fast but smaller models |
+
+**Not needed:** USPTO, EPO or IP India keys. Patent search is India-only, through Lens. IP India's own search (InPASS) has no API.
+
+### All variables
 | Variable | For | Notes |
 |---|---|---|
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` / `GROQ_API_KEY` | LLM agents | Set one. With none set, the signed-in `claude` CLI is used. |
