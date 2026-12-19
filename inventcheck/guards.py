@@ -7,6 +7,7 @@ SC-2: every quote is a substring of the doc text.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 MAX_QUERY_WORDS = 12
 MAX_COPIED_RUN = 6  # CF-2: 6+ consecutive disclosure words is a leak
@@ -17,7 +18,7 @@ def _words(s: str) -> list[str]:
 
 
 def _norm(s: str) -> str:
-    s = s.lower()
+    s = unicodedata.normalize("NFKC", s).lower()  # PDF ligatures (ﬁ -> fi) etc.
     s = re.sub(r"[\u2010-\u2015]", "-", s)
     s = re.sub(r"[\u2018\u2019]", "'", s)
     s = re.sub(r"[\u201c\u201d]", '"', s)

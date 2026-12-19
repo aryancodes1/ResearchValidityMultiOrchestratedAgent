@@ -72,6 +72,10 @@ def main(argv=None):
     c.add_argument("--run-id", help="default: timestamp")
     c.add_argument("--provider", choices=["anthropic", "openai", "gemini", "groq"])
     c.add_argument("--quick", action="store_true", help="fewer searches (fits the no-key OpenAlex allowance)")
+    c.add_argument("--workers", type=int, help="agents run at the same time (default 8; raise if your provider's rate limits allow)")
+    c.add_argument("--max-rounds", type=int, help="search rounds the orchestrator may run (default 4)")
+    c.add_argument("--seed-corpus", help="start from a previous run's data/corpus.json")
+    c.add_argument("--offline", action="store_true", help="no new searches (use with --seed-corpus)")
     p = sub.add_parser("purge", help="delete every file of a client (CF-5)")
     p.add_argument("client_id")
     sub.add_parser("doctor", help="show which keys and providers are set up")
@@ -111,7 +115,15 @@ def main(argv=None):
     if a.provider:
         cfg["llm_provider"] = a.provider
     if a.quick:
-        cfg.update(max_queries=20, max_hunter_queries=7)
+        cfg.update(initial_queries=15, max_queries=30, max_rounds=3, max_deep_reads=8)
+    if a.max_rounds:
+        cfg["max_rounds"] = a.max_rounds
+    if a.workers:
+        cfg["max_workers"] = max(1, min(a.workers, 32))
+    if a.seed_corpus:
+        cfg["seed_corpus"] = _resolve(a.seed_corpus)
+    if a.offline:
+        cfg["offline"] = True
     from .harvest import HarvestError
     from .llm import LLMError
     try:

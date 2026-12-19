@@ -228,10 +228,21 @@ Let `P` = papers in a cell, `F` = patent families in a cell, `R` = row total and
 
 **In:** Modes A and B; OpenAlex + PatentsView (US); local embeddings; all agents AG-1…AG-9; WS-1, WS-2, WS-4 (WS-3 and WS-5 are computed but not verified); `map.html` + `report.md`; CLI.
 
-**Later:** EP/WO patents, a PDF report, a client web portal, scheduled re-runs that diff the landscape, full-text PDFs (beyond abstracts), non-English sources.
+**Later:** EP/WO patents, a PDF report, a client web portal, scheduled re-runs that diff the landscape, non-English sources.
 
 ## 14. Decisions needed from you
 
 1. First test topic for AT-1 (the default is solid-state battery electrolytes).
 2. Is US-only patent data OK for the MVP? (EP adds an EPO OPS key and about a week of work.)
 3. Mode B checkpoint: should the client approve the element list before searching (slower, more accurate), or should it run straight through?
+
+
+## v0.3: agentic search loop (Mode B)
+| ID | Requirement |
+|---|---|
+| AL-1 | Every harvested document is read by an agent (AG-4 Screener, title + abstract, 25 per call, all in parallel). No document is dropped by a similarity score before an agent has read it. |
+| AL-2 | Element Mappers (AG-6) read every document the screeners linked to their feature, 15 per call. |
+| AL-3 | Deep Readers (AG-8) read the full text of the closest open-access papers (arXiv, OpenAlex OA links; PDF text only, never executed), up to `max_deep_reads` (15) a run. Quotes are checked against the full text. |
+| AL-4 | After each round the orchestrator (AG-1) decides: new queries for weak features, citation trails (references + citing works before the priority date), hunters with an angle, full texts to read, or stop. |
+| AL-5 | Stop when two rounds in a row find fewer than `min_new_relevant` (3) relevant documents, when an auditor-confirmed document shows every essential feature, when the orchestrator stops, or at the round, query, full-text, time or budget limit. The reason is in the report. |
+| AL-6 | All CF/SC/IB code checks still apply to every agent output in the loop. `max_workers` (CLI `--workers`, default 8, max 32) sets how many agents run at once. |

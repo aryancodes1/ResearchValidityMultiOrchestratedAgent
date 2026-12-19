@@ -108,7 +108,8 @@ def main():
         cfg = {"client_id": f"bench-{p['pub']}", "run_id": a.tag, "disclosure": disc,
                "priority_date": p["priority_date"], "from_year": 1990, "per_query": 25, "max_corpus": 500,
                "candidates_per_element": 15, "citation_sample": 6, "max_workers": 8, "budget_usd": 3,
-               "max_minutes": 15, "max_queries": a.max_queries, "max_hunter_queries": a.max_hunter_queries}
+               "max_minutes": 15, "initial_queries": a.max_queries,
+               "max_queries": a.max_queries + a.max_hunter_queries}
         try:
             run_mode_b(cfg, ROOT)
         except Exception as e:

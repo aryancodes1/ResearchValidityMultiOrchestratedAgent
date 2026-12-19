@@ -1,4 +1,10 @@
-"""Mode B: invention check. Stages: plan -> harvest -> map -> hunt -> risk -> check -> report."""
+"""Mode B: invention check, run as an agent loop.
+
+plan -> initial search -> rounds of [screen every new document (agents read all of them) -> map
+features -> deep-read full texts -> orchestrator decides: more queries / follow citation trails /
+send hunters / deep-read / stop] -> final audit -> risk (code) -> report.
+Code enforces the limits (rounds, queries, full texts, budget, time) and every evidence check.
+"""
 from __future__ import annotations
 
 import itertools
@@ -16,7 +22,9 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from . import agents as A
 from .guards import check_hits, filter_queries
-from .harvest import Cache, HarvestError, dedupe, doc_text, openalex_search, lens_india_search
+from .fulltext import fetch_fulltext
+from .harvest import (Cache, HarvestError, dedupe, doc_text, lens_india_search, openalex_by_ids,
+                      openalex_cited_by, openalex_search)
 from .llm import LLM, LLMError
 
 RANK = {"disclosed": 2, "partial": 1, "not_found": 0}
@@ -37,6 +45,18 @@ class Run:
         self.use_ruflo = cfg.get("ruflo_memory", False) and shutil.which("ruflo")
         with open(cfg["disclosure"]) as f:
             self.disclosure = f.read()
+        self.offline = bool(cfg.get("offline"))
+        self.search_dead = False                   # set when the search API stops answering
+        self.pool: dict[str, dict] = {}            # every document found, by id
+        self.screened: dict[str, dict] = {}        # doc_id -> {"relevance", "element_ids"}
+        self.mapped: set[tuple[str, str]] = set()  # (element_id, doc_id) already shown to a mapper
+        self.fulltext: dict[str, str] = {}         # doc_id -> full text read by a Deep Reader
+        self.ft_tried: dict[str, str] = {}         # doc_id -> note
+        self.chart: dict[str, list] = {}
+        self.queries_used: list[str] = []
+        self.rejected: list[dict] = []
+        self.pending_deep: list[str] = []
+        self.loop = {"rounds": 0, "followed": [], "hunters": [], "stop_reason": "", "per_round": []}
 
     # ---- memory hand-off (SW-2) ------------------------------------------
     def put(self, key: str, value) -> None:
@@ -90,7 +110,7 @@ class Run:
         plan = plan or {**split, **(qs or {}), "notes": "orchestrator review failed; worker plan used"}
         plan["topic"] = split["topic"]
         all_q = plan["topic_queries"] + [q for eq in plan["element_queries"] for q in eq["queries"]]
-        ok, rejected = filter_queries(all_q, self.disclosure, limit=self.cfg.get("max_queries", 40))  # CF-1, CF-2
+        ok, rejected = filter_queries(all_q, self.disclosure, limit=self.cfg.get("initial_queries", 40))  # CF-1, CF-2
         plan["approved_queries"], plan["rejected_queries"] = ok, rejected
         self.put("plan", plan)
         self.put("elements", plan["elements"])
@@ -100,7 +120,11 @@ class Run:
                  f"{len(rejected) - leaks} over the query limit")
         return plan
 
-    def harvest(self, queries: list[str]) -> list[dict]:
+    def harvest(self, queries: list[str], strict: bool = True) -> list[dict]:
+        if self.offline or self.search_dead or not queries:
+            if self.offline and queries:
+                self._gap_once("offline mode: no new searches were run")
+            return []
         before = self.cfg.get("priority_date")
         failed = []
 
@@ -126,11 +150,45 @@ class Run:
                              f"(first error: {failed[0][1][:160]})")
             self.say(f"  !! {len(failed)}/{len(queries)} searches failed: {failed[0][1][:120]}")
             if len(failed) > len(queries) / 2:
-                raise HarvestError("more than half the searches failed; stopping instead of "
-                                   "writing a report on a thin corpus")
+                if strict:
+                    raise HarvestError("more than half the searches failed; stopping instead of "
+                                       "writing a report on a thin corpus")
+                self.search_dead = True
+                self.say("  !! search API stopped answering; continuing with what was found")
         return dedupe(docs)
 
+    def _gap_once(self, msg: str) -> None:
+        if msg not in self.gaps:
+            self.gaps.append(msg)
+
+    def add_docs(self, docs: list[dict], found_by: str) -> int:
+        cap = self.cfg.get("max_corpus", 1000)
+        new = 0
+        for d in docs:
+            if d["doc_id"] in self.pool:
+                continue
+            if len(self.pool) >= cap:
+                self._gap_once(f"document cap reached ({cap}); later finds were not read")
+                break
+            d.setdefault("found_by", found_by)
+            self.pool[d["doc_id"]] = d
+            new += 1
+        return new
+
+    def run_queries(self, queries: list[str], found_by: str, strict: bool = False) -> int:
+        if self.offline or self.search_dead:
+            if queries:
+                self._gap_once("some searches the agents asked for were not run (search offline or unavailable)")
+            return 0
+        left = self.cfg.get("max_queries", 80) - len(self.queries_used)
+        ok, rej = filter_queries([q for q in queries if q not in self.queries_used], self.disclosure,
+                                 limit=max(left, 0))
+        self.rejected += rej
+        self.queries_used += ok
+        return self.add_docs(self.harvest(ok, strict=strict), found_by)
+
     def rank(self, docs: list[dict], query: str, k: int) -> list[dict]:
+        """Text-similarity ranking. Used only by the benchmark to fill its top-20 list."""
         texts = [doc_text(d) for d in docs]
         vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
         m = vec.fit_transform(texts + [query])
@@ -138,82 +196,295 @@ class Run:
         order = sims.argsort()[::-1][:k]
         return [docs[i] for i in order if sims[i] > 0]
 
-    def map_elements(self, docs: list[dict]) -> dict:
+    # ---- agents read every document ---------------------------------------
+    def screen(self) -> int:
+        """AG-4: every document not yet read is read by a Screener (title + abstract), 25 per call."""
+        todo = [d for d in self.pool.values() if d["doc_id"] not in self.screened]
+        if not todo:
+            return 0
         els = self.plan_["elements"]
-        by_id = {d["doc_id"]: d for d in docs}
-        k = self.cfg.get("candidates_per_element", 15)
+        valid = {e["element_id"] for e in els}
+        batches = [todo[i:i + 25] for i in range(0, len(todo), 25)]
+        self.say(f"AG-4 Screeners (Haiku x{len(batches)}): reading all {len(todo)} new documents")
 
-        def one(e):
-            cands = self.rank(docs, e["text"] + " " + self.plan_["topic"], k)
-            allowed = {d["doc_id"]: doc_text(d) for d in cands}
-            out = self.agent("AG-6", f"mapper-{e['element_id']}", A.MAPPER_SYS, A.mapper_prompt(e, cands),
-                             A.MAPPER_SCHEMA, validate=lambda o: check_hits(o["hits"], allowed))
-            hits = [h for h in (out or {}).get("hits", []) if h["match"] != "not_found"]
-            self.put(f"elements/{e['element_id']}/hits", hits)
-            return e["element_id"], hits
+        def one(i):
+            batch = batches[i]
+            ids = [d["doc_id"] for d in batch]
 
-        self.say(f"AG-6 Element Mappers (Haiku x{len(els)}): in parallel")
+            def validate(o):
+                got = [x["doc_id"] for x in o["docs"]]
+                errs = [f"missing doc {x}: return one entry for every document" for x in ids if x not in got]
+                errs += [f"unknown doc {x}" for x in got if x not in ids]
+                errs += [f"unknown element {e}" for x in o["docs"] for e in x["element_ids"] if e not in valid]
+                return errs
+            out = self.agent("AG-4", f"screener-{i + 1}", A.SCREENER_SYS, A.screener_prompt(els, batch),
+                             A.SCREENER_SCHEMA, validate=validate)
+            return batch, (out or {}).get("docs", [])
+
+        relevant = 0
         with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
-            chart = dict(ex.map(one, els))
-        return chart
+            for batch, res in ex.map(one, range(len(batches))):
+                got = {x["doc_id"]: x for x in res}
+                for d in batch:
+                    x = got.get(d["doc_id"])
+                    if x is None:  # screener failed twice: be safe, let mappers see it
+                        x = {"relevance": "medium", "element_ids": sorted(valid), "unread": True}
+                    self.screened[d["doc_id"]] = x
+                    relevant += x["relevance"] in ("high", "medium")
+        self.put(f"screen/round{self.loop['rounds']}", {k: self.screened[k] for k in (d["doc_id"] for d in todo)})
+        return relevant
 
-    def hunt(self, docs: list[dict], chart: dict) -> tuple[dict, list[dict]]:
-        els, topic = self.plan_["elements"], self.plan_["topic"]
-        used = self.plan_["approved_queries"]
+    def merge(self, eid: str, hit: dict, source: str) -> bool:
+        lst = self.chart.setdefault(eid, [])
+        h = {k: hit[k] for k in ("doc_id", "match", "quote", "difference")}
+        h["source"] = source
+        if self.pool[h["doc_id"]].get("found_by", "").startswith("hunter"):
+            h["by"] = "hunter"
+        for i, x in enumerate(lst):
+            if x["doc_id"] == h["doc_id"]:
+                if RANK[h["match"]] > RANK[x["match"]] or (RANK[h["match"]] == RANK[x["match"]]
+                                                           and source == "full text"):
+                    lst[i] = h
+                    return True
+                return False
+        lst.append(h)
+        lst.sort(key=lambda z: -RANK[z["match"]])
+        return True
 
-        def get_queries(hid):
-            out = self.agent("AG-7", f"hunter-{hid}-queries", A.HUNTER_SYS,
-                             A.hunter_query_prompt(A.HUNTER_ANGLES[hid], topic, els, used), A.HUNTER_Q_SCHEMA)
-            return hid, (out or {}).get("queries", [])
+    def map_new(self) -> int:
+        """AG-6: each feature's mapper reads every document the screeners linked to it (15 per call)."""
+        jobs = []
+        for e in self.plan_["elements"]:
+            eid = e["element_id"]
+            cands = [d for d, x in self.screened.items()
+                     if x["relevance"] in ("high", "medium") and eid in x["element_ids"] and (eid, d) not in self.mapped]
+            cands.sort(key=lambda d: self.screened[d]["relevance"] != "high")
+            for i in range(0, len(cands), 15):
+                jobs.append((e, [self.pool[d] for d in cands[i:i + 15]]))
+        if not jobs:
+            return 0
+        self.say(f"AG-6 Element Mappers (Haiku x{len(jobs)}): checking candidates feature by feature")
 
-        self.say("AG-7 Prior-Art Hunters (Haiku x2): new search angles")
-        with ThreadPoolExecutor(2) as ex:
-            hq = dict(ex.map(get_queries, A.HUNTER_ANGLES))
-        new_q, rejected = filter_queries([q for qs in hq.values() for q in qs if q not in used],
-                                         self.disclosure, limit=self.cfg.get("max_hunter_queries", 20))
-        self.plan_["hunter_queries"], self.plan_["hunter_rejected"] = new_q, rejected
-        known = {d["doc_id"] for d in docs}
-        fresh = [d for d in self.harvest(new_q) if d["doc_id"] not in known]
-        self.say(f"  -> {len(new_q)} hunter queries, {len(fresh)} new documents")
-        pool = dedupe(docs + fresh)
-        whole = " ".join(e["text"] for e in els if e["essential"]) + " " + topic
-        # judge the new docs plus any doc in the pool most similar to the whole invention
-        top = self.rank(pool, whole, 24)
-        halves = [top[:12], top[12:]]
+        def one(job):
+            e, docs = job
+            allowed = {d["doc_id"]: doc_text(d) for d in docs}
+            out = self.agent("AG-6", f"mapper-{e['element_id']}", A.MAPPER_SYS, A.mapper_prompt(e, docs),
+                             A.MAPPER_SCHEMA, validate=lambda o: check_hits(o["hits"], allowed))
+            for d in docs:
+                self.mapped.add((e["element_id"], d["doc_id"]))
+            return e["element_id"], [h for h in (out or {}).get("hits", []) if h["match"] != "not_found"]
 
-        def judge(i):
-            batch = halves[i]
-            if not batch:
-                return []
-            allowed = {d["doc_id"]: doc_text(d) for d in batch}
-            valid_els = {e["element_id"] for e in els}
-            out = self.agent("AG-7", f"hunter-H{i + 1}-judge", A.HUNTER_SYS, A.judge_prompt(els, batch),
-                             A.JUDGE_SCHEMA,
-                             validate=lambda o: check_hits(o["hits"], allowed) +
-                             [f"unknown element {h['element_id']}" for h in o["hits"]
-                              if h["element_id"] not in valid_els])
-            return [h for h in (out or {}).get("hits", []) if h["match"] != "not_found"]
-
-        with ThreadPoolExecutor(2) as ex:
-            found = [h for hs in ex.map(judge, range(2)) for h in hs]
         added = 0
-        for h in found:
-            lst = chart.setdefault(h["element_id"], [])
-            if not any(x["doc_id"] == h["doc_id"] for x in lst):
-                lst.append({k: h[k] for k in ("doc_id", "match", "quote", "difference")} | {"by": "hunter"})
-                added += 1
-        for eid in chart:
-            chart[eid].sort(key=lambda h: -RANK[h["match"]])
-        self.put("hunt", {"queries": hq, "hits": found, "added": added})
-        self.say(f"  -> hunters added {added} element matches")
-        return chart, pool
+        with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
+            for eid, hits in ex.map(one, jobs):
+                added += sum(self.merge(eid, h, "abstract") for h in hits)
+        return added
+
+    def auto_deep_candidates(self) -> list[str]:
+        ess = {e["element_id"] for e in self.plan_["elements"] if e["essential"]}
+        score: dict[str, int] = {}
+        for eid, hits in self.chart.items():
+            for h in hits:
+                score[h["doc_id"]] = score.get(h["doc_id"], 0) + (2 if eid in ess else 1) * RANK[h["match"]]
+        return [d for d in sorted(score, key=lambda d: -score[d])
+                if d not in self.ft_tried and self.pool[d].get("pdf_url")]
+
+    def deep_read(self, doc_ids: list[str]) -> int:
+        """AG-8: fetch open-access full texts and have a Deep Reader read each whole paper."""
+        cap = self.cfg.get("max_deep_reads", 15)
+        doc_ids = [d for d in dict.fromkeys(doc_ids) if d in self.pool and d not in self.ft_tried]
+        doc_ids = doc_ids[: max(cap - len(self.ft_tried), 0)]
+        if not doc_ids:
+            return 0
+        root = self.cache.root
+
+        def fetch(d):
+            if self.offline and not self.pool[d].get("pdf_url"):
+                return d, None, "offline"
+            text, note = fetch_fulltext(root, self.pool[d])
+            return d, text, note
+
+        with ThreadPoolExecutor(4) as ex:
+            got = list(ex.map(fetch, doc_ids))
+        readable = [(d, t) for d, t, n in got if t]
+        for d, t, n in got:
+            self.ft_tried[d] = n
+        if not readable:
+            return 0
+        self.say(f"AG-8 Deep Readers (Haiku x{len(readable)}): reading full texts")
+        els = self.plan_["elements"]
+        valid = {e["element_id"] for e in els}
+
+        def one(item):
+            d, text = item
+            doc = self.pool[d]
+            allowed = {d: f"{doc['title']}. {doc['abstract']} {text}"}
+
+            def validate(o):
+                hits = [{**h, "doc_id": d} for h in o["hits"]]
+                return check_hits(hits, allowed) + [f"unknown element {h['element_id']}" for h in o["hits"]
+                                                    if h["element_id"] not in valid]
+            out = self.agent("AG-8", f"deep-reader-{d}", A.DEEP_SYS, A.deep_prompt(els, doc, text), A.DEEP_SCHEMA,
+                             validate=validate)
+            return d, text, out
+
+        n = 0
+        with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
+            for d, text, out in ex.map(one, readable):
+                if not out:
+                    continue
+                self.fulltext[d] = text
+                self.pool[d]["fulltext_summary"] = out["summary"]
+                for h in out["hits"]:
+                    if h["match"] != "not_found":
+                        self.merge(h["element_id"], {**h, "doc_id": d}, "full text")
+                n += 1
+        self.put(f"deepread/round{self.loop['rounds']}", {d: self.ft_tried[d] for d in doc_ids})
+        return n
+
+    def follow(self, doc_ids: list[str]) -> int:
+        """Citation trails: pull in what a close paper cites and what cites it (before the priority date)."""
+        if self.offline or self.search_dead:
+            if doc_ids:
+                self._gap_once("citation trails were not followed (search offline or unavailable)")
+            return 0
+        before, new = self.cfg.get("priority_date"), 0
+        for d in [x for x in doc_ids if x in self.pool and x.startswith("oa:")][:6]:
+            if d in self.loop["followed"]:
+                continue
+            self.loop["followed"].append(d)
+            try:
+                refs = self.pool[d].get("refs") or []
+                docs = openalex_by_ids(self.cache, refs[:50], before) if refs else []
+                docs += openalex_cited_by(self.cache, d[3:], before, 25)
+            except HarvestError as e:
+                self._gap_once(f"citation trail failed: {str(e)[:150]}")
+                self.search_dead = "budget" in str(e).lower() or "429" in str(e)
+                break
+            new += self.add_docs(docs, f"citations of {d}")
+        return new
+
+    def hunters(self, specs: list[dict]) -> int:
+        els, topic = self.plan_["elements"], self.plan_["topic"]
+        specs = specs[: self.cfg.get("max_hunters_per_round", 3)]
+        if not specs:
+            return 0
+        self.say(f"AG-7 Prior-Art Hunters (Haiku x{len(specs)}): new angles")
+
+        def one(i):
+            sp = specs[i]
+            focus = [e for e in els if e["element_id"] in sp["element_ids"]] or els
+            out = self.agent("AG-7", f"hunter-r{self.loop['rounds']}-{i + 1}", A.HUNTER_SYS,
+                             A.hunter_query_prompt(sp["angle"], topic, focus, self.queries_used[-60:]),
+                             A.HUNTER_Q_SCHEMA)
+            return sp, (out or {}).get("queries", [])
+
+        new = 0
+        with ThreadPoolExecutor(3) as ex:
+            for sp, qs in ex.map(one, range(len(specs))):
+                self.loop["hunters"].append({"round": self.loop["rounds"], "angle": sp["angle"], "queries": qs})
+                new += self.run_queries(qs, f"hunter: {sp['angle'][:60]}")
+        return new
+
+    def status(self, new_relevant: int) -> dict:
+        els = self.plan_["elements"]
+        per = []
+        for e in els:
+            hits = self.chart.get(e["element_id"], [])
+            per.append({
+                "element_id": e["element_id"], "essential": e["essential"], "text": e["text"],
+                "best_match": hits[0]["match"] if hits else "none",
+                "matches": len(hits),
+                "candidates_read": sum(1 for x in self.screened.values() if e["element_id"] in x["element_ids"]),
+                "closest": [{"doc_id": h["doc_id"], "match": h["match"], "title": self.pool[h["doc_id"]]["title"][:90],
+                             "year": self.pool[h["doc_id"]].get("year"), "evidence_from": h["source"],
+                             "full_text_available": bool(self.pool[h["doc_id"]].get("pdf_url")),
+                             "full_text_read": h["doc_id"] in self.fulltext,
+                             "citations_followed": h["doc_id"] in self.loop["followed"]} for h in hits[:4]],
+            })
+        return {
+            "round": self.loop["rounds"], "rounds_left": self.cfg.get("max_rounds", 4) - self.loop["rounds"],
+            "documents_read_so_far": len(self.screened),
+            "new_relevant_documents_this_round": new_relevant,
+            "queries_used": len(self.queries_used), "queries_left": self.cfg.get("max_queries", 80) - len(self.queries_used),
+            "full_texts_read": len(self.fulltext), "full_text_reads_left": self.cfg.get("max_deep_reads", 15) - len(self.ft_tried),
+            "search_available": not (self.offline or self.search_dead),
+            "current_novelty_risk": novelty_risk(els, self.chart)["level"],
+            "features": per,
+        }
+
+    def confirm_high(self, risk: dict) -> bool:
+        """Early stop only if the auditor confirms the single document that drives a High rating."""
+        d = risk["docs"][0]
+        ess = [e for e in self.plan_["elements"] if e["essential"]]
+        items = []
+        for i, e in enumerate(ess):
+            h = next(x for x in self.chart[e["element_id"]] if x["doc_id"] == d)
+            items.append({"check_id": f"H{i}", "doc_id": d, "match": h["match"], "quote": h["quote"],
+                          "element_text": e["text"], "doc_text": self.text_of(d)})
+        out = self.agent("AG-9", "confirm-high", A.CHECK_SYS, A.check_prompt(items), A.CHECK_SCHEMA)
+        return bool(out) and all(c["supported"] for c in out["checks"]) and len(out["checks"]) == len(items)
+
+    def text_of(self, d: str) -> str:
+        doc = self.pool[d]
+        return f"{doc['title']}. {doc['abstract']} {self.fulltext.get(d, '')}".strip()
+
+    def loop_rounds(self) -> None:
+        stale = 0
+        while True:
+            self.loop["rounds"] += 1
+            r = self.loop["rounds"]
+            self.say(f"--- Round {r}: {len(self.pool)} documents in the pool")
+            relevant = self.screen()
+            added = self.map_new()
+            auto = self.auto_deep_candidates()[: self.cfg.get("deep_reads_per_round", 5)]
+            read = self.deep_read(list(self.pending_deep) + auto)
+            self.pending_deep = []
+            risk = novelty_risk(self.plan_["elements"], self.chart)
+            self.loop["per_round"].append({"round": r, "pool": len(self.pool), "new_relevant": relevant,
+                                           "matches_added": added, "full_texts_read": read, "risk": risk["level"]})
+            self.say(f"  -> {relevant} relevant new documents, {added} new matches, {read} full texts read, "
+                     f"risk so far: {risk['level']}")
+            stale = stale + 1 if relevant < self.cfg.get("min_new_relevant", 3) else 0
+            if risk["level"] == "High" and self.confirm_high(risk):
+                self.loop["stop_reason"] = f"one document shows every essential feature ({risk['docs'][0]}), confirmed by the auditor"
+                break
+            if r >= self.cfg.get("max_rounds", 4):
+                self.loop["stop_reason"] = "round limit reached"
+                break
+            if stale >= 2:
+                self.loop["stop_reason"] = "saturated: two rounds in a row found almost nothing new"
+                break
+            if time.time() > self.deadline - 240:
+                self.loop["stop_reason"] = "time limit approaching"
+                break
+            self.say("AG-1 Orchestrator (Opus): deciding the next round")
+            dec = self.agent("AG-1", f"round-{r}", A.ORCH_SYS,
+                             A.round_prompt(self.plan_["topic"], self.plan_["elements"], self.status(relevant)),
+                             A.ROUND_SCHEMA)
+            if not dec:
+                self.loop["stop_reason"] = "orchestrator failed to decide"
+                break
+            self.put(f"round/{r}", dec)
+            if dec["stop"]:
+                self.loop["stop_reason"] = f"orchestrator: {dec['reason']}"
+                break
+            new = self.run_queries([q["query"] for q in dec["queries"]], f"round {r} query")
+            new += self.follow(dec["follow_citations"])
+            new += self.hunters(dec["hunters"])
+            self.pending_deep = [d for d in dec["deep_read"] if d in self.pool]
+            self.say(f"  -> plan: {len(dec['queries'])} queries, {len(dec['follow_citations'])} citation trails, "
+                     f"{len(dec['hunters'])} hunters, {len(self.pending_deep)} full texts; {new} new documents")
+            if new == 0 and not self.pending_deep:
+                self.loop["stop_reason"] = "nothing new to read"
+                break
 
     def check_citations(self, chart: dict, docs: dict) -> dict:
         """AG-9. Audits EVERY match on an essential element (they decide the risk) plus a sample of
         the rest. Matches the auditor rejects are removed from the chart before risk is computed."""
         els = {e["element_id"]: e for e in self.plan_["elements"]}
         items = [{"check_id": f"C{i}", "element_id": eid, "doc_id": h["doc_id"], "match": h["match"],
-                  "quote": h["quote"], "element_text": els[eid]["text"], "doc_text": doc_text(docs[h["doc_id"]])}
+                  "quote": h["quote"], "element_text": els[eid]["text"], "doc_text": self.text_of(h["doc_id"])}
                  for i, (eid, h) in enumerate((eid, h) for eid, hs in chart.items() for h in hs)]
         core = [it for it in items if els[it["element_id"]]["essential"]]
         rest = [it for it in items if not els[it["element_id"]]["essential"]]
@@ -276,17 +547,32 @@ def novelty_risk(elements: list[dict], chart: dict) -> dict:
             "docs": [], "uncovered_essential": missing}
 
 
+def _seed(path: str) -> list[dict]:
+    docs = json.load(open(path))
+    for d in docs:
+        d.pop("fulltext_summary", None)
+        m = re.search(r"10\.48550/arxiv\.(\S+)$", (d.get("doi") or "").lower())
+        if not d.get("pdf_url") and m:
+            d["pdf_url"] = f"https://export.arxiv.org/pdf/{m.group(1)}"
+    return docs
+
+
 def run_mode_b(cfg: dict, root: str) -> str:
     from .render import render
     r = Run(cfg, root)
     t0 = time.time()
     plan = r.plan()
-    r.say(f"Harvest: {len(plan['approved_queries'])} OpenAlex queries (papers before {cfg.get('priority_date')})")
-    docs = r.harvest(plan["approved_queries"])[: cfg.get("max_corpus", 500)]
-    r.say(f"  -> {len(docs)} unique papers")
-    chart = r.map_elements(docs)
-    chart, pool = r.hunt(docs, chart)
-    by_id = {d["doc_id"]: d for d in pool}
+    r.rejected += plan["rejected_queries"]
+    if cfg.get("seed_corpus"):
+        n = r.add_docs(_seed(cfg["seed_corpus"]), "seed corpus")
+        r.say(f"Seed corpus: {n} documents from {cfg['seed_corpus']}")
+    if not cfg.get("offline"):
+        r.say(f"Initial search: {len(plan['approved_queries'])} queries (before {cfg.get('priority_date')})")
+        n = r.run_queries(plan["approved_queries"], "initial search", strict=not cfg.get("seed_corpus"))
+        r.say(f"  -> {n} new documents")
+    r.loop_rounds()
+    r.say(f"Stopped after {r.loop['rounds']} round(s): {r.loop['stop_reason']}")
+    chart, by_id = r.chart, r.pool
     cite = r.check_citations(chart, by_id)
     r.say(f"  -> {cite['supported']}/{cite['checked']} supported; {cite.get('removed', 0)} removed from the chart")
     risk = novelty_risk(plan["elements"], chart)
@@ -294,7 +580,7 @@ def run_mode_b(cfg: dict, root: str) -> str:
     r.say("AG-1 Orchestrator (Opus): writing summary and claim-room directions")
     rep = r.agent("AG-1", "report", A.ORCH_SYS,
                   A.report_prompt(plan["topic"], plan["elements"], chart, risk, by_id), A.REPORT_SCHEMA)
-    if rep:  # OUT-6 style check: cited IDs must exist
+    if rep:  # cited IDs must exist
         cited = set(re.findall(r"\[((?:oa|in):[^\]\s]+)\]", json.dumps(rep)))
         bad = cited - set(by_id)
         if bad:
@@ -302,11 +588,15 @@ def run_mode_b(cfg: dict, root: str) -> str:
             for b in bad:
                 rep["summary"] = rep["summary"].replace(f"[{b}]", "")
     r.put("report", rep)
-    rej = plan["rejected_queries"] + plan.get("hunter_rejected", [])
-    stats = {"docs": len(pool), "queries": len(plan["approved_queries"]) + len(plan.get("hunter_queries", [])),
-             "blocked_queries": sum(x["reason"] != "over per-run query limit" for x in rej),
-             "capped_queries": sum(x["reason"] == "over per-run query limit" for x in rej),
-             "network_calls": r.cache.network_calls, "minutes": round((time.time() - t0) / 60, 1)}
+    plan["hunters"] = r.loop["hunters"]
+    stats = {"docs": len(by_id), "queries": len(r.queries_used),
+             "blocked_queries": sum(x["reason"] != "over per-run query limit" for x in r.rejected),
+             "capped_queries": sum(x["reason"] == "over per-run query limit" for x in r.rejected),
+             "network_calls": r.cache.network_calls, "minutes": round((time.time() - t0) / 60, 1),
+             "read_by_agents": len(r.screened),
+             "unread": sum(1 for x in r.screened.values() if x.get("unread")),
+             "fulltexts_read": len(r.fulltext), "fulltexts_tried": len(r.ft_tried),
+             "fulltext_notes": r.ft_tried, "loop": r.loop}
     out = render(r, plan, chart, by_id, risk, cite, rep, stats)
     r.say(f"Done in {stats['minutes']} min, ${r.llm.spent:.2f}. Report: {out}")
     return out

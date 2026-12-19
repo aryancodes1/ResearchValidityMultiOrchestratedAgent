@@ -21,7 +21,7 @@ Then ask Claude: *"Has this been done before? <your idea>"* or *"Run a prior-art
 
 **What you need:**
 - **Claude Code and Python 3.9+.** On first use the skill sets up its own Python environment in `~/.inventcheck/venv`.
-- **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers, about 3 minutes and $0.20–0.40 of usage per check.
+- **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers, about 5–10 minutes and $0.50–1.50 of usage per check (agents read every document found).
 - **Optional keys** go in `~/.inventcheck/.env`. See [Which keys do I need?](#which-keys-do-i-need) and `.env.example`.
   - A free `OPENALEX_API_KEY` is strongly recommended. Without it, OpenAlex allows about 100 searches a day per IP, and a full check uses about 60.
   - `LENS_API_KEY` turns on Indian patent search.
@@ -31,7 +31,7 @@ Your ideas and reports stay on your machine in `~/.inventcheck/` (or `$INVENTCHE
 ## Use from the command line
 ```bash
 scripts/inventcheck doctor                                   # which keys and providers are set up
-scripts/inventcheck check --disclosure my-idea.md --priority-date 2026-12-19 [--quick] [--provider groq]
+scripts/inventcheck check --disclosure my-idea.md --priority-date 2026-12-19 [--quick] [--provider groq] [--workers 16]
 scripts/inventcheck check --config runs/demo.yaml            # fictional demo invention
 scripts/inventcheck purge my-idea                            # delete every file of that project
 ```
@@ -94,14 +94,32 @@ Put keys in `~/.inventcheck/.env` (copy `.env.example`). Never commit that file 
 - **Status: untested against the live API.** It was written from docs.api.lens.org, and the response parsing is tested on a sample. Run it once with a real key and check `data/corpus.json`.
 
 ## Agents
+The check runs as a **loop led by the orchestrator**. Agents read every document the search finds: no document is dropped by a text-similarity score before an agent has read it.
+
 | Agent | Tier | Job |
 |---|---|---|
-| AG-1 Orchestrator | strong | Reviews the plan, writes the summary and claim-room directions |
-| AG-2 Query Strategist | fast | Writes search queries |
+| AG-1 Orchestrator | strong | Reviews the plan. After each round it reads the evidence so far and decides the next one: new searches for weak features, citation trails to follow, full texts to read, hunters to send, or stop. Writes the summary and claim-room directions. |
+| AG-2 Query Strategist | fast | Writes the first round of search queries |
 | AG-3 Element Splitter | fast | Splits the invention into features (2–4 essential) |
-| AG-6 Element Mapper ×N | fast | Finds the closest documents per feature, with verbatim quotes |
-| AG-7 Prior-Art Hunter ×2 | fast | Adversarial re-search from new angles |
-| AG-9 Citation Checker ×N | fast | Audits every essential-feature match, plus a sample of the rest, and removes unsupported matches |
+| AG-4 Screener ×N | fast | Reads **every** document found (title and abstract), 25 per call, and tags which features each one relates to |
+| AG-6 Element Mapper ×N | fast | For each feature, reads every document the screeners linked to it and picks the closest ones, with verbatim quotes |
+| AG-7 Prior-Art Hunter ×N | fast | Sent by the orchestrator with an angle (other fields, older terms, one document combining features). Writes new searches. |
+| AG-8 Deep Reader ×N | fast | Reads the **full text** of the closest papers (open-access PDFs, arXiv) and maps every feature against the whole paper |
+| AG-9 Citation Checker ×N | fast | Audits every essential-feature match (against the full text when read), plus a sample of the rest, and removes unsupported matches |
+
+**One round:**
+```
+new documents → Screeners read all of them → Mappers read the candidates for each feature
+→ Deep Readers read full texts of the closest → Orchestrator decides: more queries / follow citations
+  (what a close paper cites and what cites it) / send hunters / read more full texts / stop
+```
+**When it stops** (whichever comes first):
+- two rounds in a row find fewer than 3 new relevant documents (the search is saturated)
+- one document shows every essential feature, and the auditor confirms it (risk is clearly High)
+- the orchestrator decides more searching won't help
+- the round, query, full-text, time or budget limit is reached (`max_rounds` 4, `max_queries` 80, `max_deep_reads` 15)
+
+The report says how many documents agents read, how many full texts, how many rounds and citation trails, and why the search stopped. Matches found in a full text are marked **FULL TEXT**.
 
 Code-enforced checks:
 - **Model rule (SYS-1):** each agent runs only on its tier's model.
@@ -121,7 +139,8 @@ python3 -m bench.run --limit 9                  # run on each claim 1, score rec
 - **Field finding (80 battery patents):** only 5.1% of examiner citations are papers.
 
 ## Limits
-- Abstracts only, not full texts.
+- Full texts are read only for open-access papers (arXiv and OpenAlex's open-access links), and only the closest ones (up to 15 a run). Paywalled papers and patents are judged on title and abstract. Indian patents are searched over their claims, but agents read only the title and abstract.
+- Every document is read by an agent, so a run with 600 documents makes about 25 screener calls. Agent reading costs more than the old keyword ranking did.
 - Indian patents only. No other patent office is searched, by design.
 - No Mode A grid, no `resume`, and no element checkpoint yet.
 - Hand-offs are stored as JSON under `clients/<id>/runs/<run>/memory/` and mirrored to ruflo memory when `ruflo_memory: true`.

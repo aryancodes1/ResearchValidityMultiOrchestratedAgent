@@ -25,7 +25,7 @@ On first use the launcher creates a private virtualenv in the data home (`~/.inv
   - Low: otherwise.
 - **Report:** the orchestrator writes a summary and up to 5 "where you may still have room" directions. Outputs are `report.md`, `report.html`, data JSON files and a run log.
 
-A run takes about 3 minutes. With the default setup, the agents run through the user's own `claude` login (`claude -p`, no tools), and that usage counts against their Claude plan, about $0.20–0.40 a run.
+A run takes about 5–10 minutes. Agents read every document the search finds, and the full text of the closest open-access papers, in rounds led by the orchestrator. With the default setup, the agents run through the user's own `claude` login (`claude -p`, no tools), and that usage counts against their Claude plan, about $0.50–1.50 a run.
 
 ## Workflow
 
@@ -43,7 +43,7 @@ A run takes about 3 minutes. With the default setup, the agents run through the 
    - If `OPENALEX_API_KEY` is not set, add `--quick`. Without a key, OpenAlex allows about 100 searches a day per IP, and a full run uses about 60. Suggest the free key from openalex.org.
    - If `LENS_API_KEY` is not set, say that Indian patents will be skipped.
 
-4. **Run it.** Allow up to 10 minutes:
+4. **Run it.** Allow up to 20 minutes (`--workers 16` runs more agents at once if the provider's rate limits allow):
    ```bash
    "<plugin-root>/scripts/inventcheck" check --disclosure ~/.inventcheck/inputs/<short-name>.md \
        --priority-date YYYY-MM-DD --client <short-name> [--quick] [--provider openai|gemini|groq]
@@ -57,7 +57,7 @@ A run takes about 3 minutes. With the default setup, the agents run through the 
      - the closest documents, with links
      - which features look new
      - the "room" directions
-     - the run's limits: abstracts only, Indian patents only, and reduced searches if `--quick`
+     - the run's limits: full texts only for open-access papers (see how many were read in the Method section), Indian patents only, and reduced searches if `--quick`
    - Offer to open `report.html`.
 
 6. **Delete on request.** `"<plugin-root>/scripts/inventcheck" purge <client>` deletes every file for that client.

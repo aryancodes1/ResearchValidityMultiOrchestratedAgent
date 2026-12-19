@@ -79,10 +79,46 @@ def openalex_search(cache: Cache, query: str, before_date: str | None, from_year
         "search": query,
         "filter": ",".join(filters),
         "per_page": per_query,
-        "select": "id,doi,title,publication_year,publication_date,abstract_inverted_index,"
-                  "primary_location,authorships,cited_by_count",
+        "select": OA_SELECT,
     }
-    data = cache.get("https://api.openalex.org/works", params)
+    return _oa_docs(cache.get("https://api.openalex.org/works", params))
+
+
+OA_SELECT = ("id,doi,title,publication_year,publication_date,abstract_inverted_index,primary_location,"
+             "authorships,cited_by_count,referenced_works,best_oa_location,open_access")
+
+
+def openalex_by_ids(cache: Cache, work_ids: list[str], before_date: str | None) -> list[dict]:
+    """Fetch specific works (e.g. a paper's reference list). Max 50 ids per call."""
+    out = []
+    for i in range(0, len(work_ids), 50):
+        ids = "|".join(w.rsplit("/", 1)[-1] for w in work_ids[i:i + 50])
+        f = f"openalex_id:{ids}" + (f",to_publication_date:{before_date}" if before_date else "")
+        out += _oa_docs(cache.get("https://api.openalex.org/works",
+                                  {"filter": f, "per_page": 50, "select": OA_SELECT}))
+    return out
+
+
+def openalex_cited_by(cache: Cache, work_id: str, before_date: str | None, n: int = 25) -> list[dict]:
+    """Works that cite this work (published before the priority date), most cited first."""
+    f = f"cites:{work_id.rsplit('/', 1)[-1]}" + (f",to_publication_date:{before_date}" if before_date else "")
+    return _oa_docs(cache.get("https://api.openalex.org/works", {
+        "filter": f, "per_page": n, "sort": "cited_by_count:desc", "select": OA_SELECT}))
+
+
+def _pdf_url(w: dict) -> str | None:
+    doi = (w.get("doi") or "").lower()
+    m = re.search(r"10\.48550/arxiv\.(\S+)$", doi)
+    if m:
+        return f"https://export.arxiv.org/pdf/{m.group(1)}"
+    loc = w.get("best_oa_location") or {}
+    url = loc.get("pdf_url") or (w.get("open_access") or {}).get("oa_url")
+    if url and "arxiv.org/abs/" in url:
+        return url.replace("arxiv.org/abs/", "export.arxiv.org/pdf/")
+    return url
+
+
+def _oa_docs(data: dict) -> list[dict]:
     out = []
     for w in data.get("results", []):
         abstract = _abstract(w.get("abstract_inverted_index"))
@@ -105,6 +141,8 @@ def openalex_search(cache: Cache, query: str, before_date: str | None, from_year
             "cited_by": w.get("cited_by_count", 0),
             "doi": w.get("doi"),
             "url": w.get("doi") or w["id"],
+            "refs": [r.rsplit("/", 1)[-1] for r in (w.get("referenced_works") or [])],
+            "pdf_url": _pdf_url(w),
         })
     return out
 

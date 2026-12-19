@@ -33,7 +33,8 @@ def render(run, plan, chart, docs, risk, cite, rep, stats) -> str:
     els = plan["elements"]
     os.makedirs(os.path.join(run.dir, "data"), exist_ok=True)
     for name, obj in {"elements": els, "chart": chart, "risk": risk, "citecheck": cite,
-                      "plan": plan, "corpus": list(docs.values())}.items():
+                      "plan": plan, "loop": stats.get("loop", {}),
+                      "corpus": [{k: v for k, v in d.items() if k != "refs"} for d in docs.values()]}.items():
         with open(os.path.join(run.dir, "data", f"{name}.json"), "w") as f:
             json.dump(obj, f, indent=1)
     summ = run.llm.summary()
@@ -70,7 +71,7 @@ def _md(run, plan, els, chart, docs, risk, cite, rep, stats, summ):
             d = docs[h["doc_id"]]
             L += [f"- **{e['element_id']} · {LABEL[h['match']]}** · [{d['title']}]({d['url']}) ({d.get('year')}, "
                   f"{', '.join(d['institutions'][:2]) or d.get('venue') or 'n/a'})",
-                  f"  > \"{h['quote']}\"", f"  Lacks: {h['difference']}"]
+                  f"  > \"{h['quote']}\" ({h.get('source', 'abstract')})", f"  Lacks: {h['difference']}"]
     L += ["", "## Where you may still have room (for discussion with counsel)", ""]
     for c in (rep or {}).get("claim_room", []):
         L.append(f"- **{c['direction']}** ({', '.join(c['elements'])}): {_cite_md(c['why'], docs)}")
@@ -79,6 +80,11 @@ def _md(run, plan, els, chart, docs, risk, cite, rep, stats, summ):
           f"{sum(d['kind'] == 'patent' for d in docs.values())} Indian patents from Lens), {stats['queries']} queries, "
           f"{stats['blocked_queries']} blocked by the confidentiality check, "
           f"{stats.get('capped_queries', 0)} over the query limit",
+          f"- Read by agents: {stats.get('read_by_agents', 0)} documents (title + abstract, every one), "
+          f"full texts read: {stats.get('fulltexts_read', 0)} of {stats.get('fulltexts_tried', 0)} attempted",
+          f"- Search loop: {stats.get('loop', {}).get('rounds', 0)} round(s), "
+          f"{len(stats.get('loop', {}).get('followed', []))} citation trails followed, "
+          f"{len(stats.get('loop', {}).get('hunters', []))} hunters; stopped: {stats.get('loop', {}).get('stop_reason', '')}",
           f"- Citation audit: {cite['supported']}/{cite['checked']} matches supported "
           f"(all essential-element matches plus a sample); {cite.get('removed', 0)} unsupported matches removed",
           f"- LLM provider: {summ['provider']} ({summ['backend']})",
@@ -113,9 +119,10 @@ text-transform:uppercase;letter-spacing:.04em}td.el{width:30%}.ess{font-size:11p
 border-left:2px solid var(--line);padding-left:8px;margin:4px 0}.lack{font-size:12px;color:var(--mute)}
 a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}a.cite{font-size:12px;
 background:#eef2ff;padding:1px 5px;border-radius:4px}ul{padding-left:18px}li{margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat b{display:block;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat b{display:block;font-size:20px}
 .stat span{font-size:12px;color:var(--mute)}.small{font-size:13px;color:var(--mute)}
 .hunter{font-size:10px;font-weight:700;color:#7c3aed;margin-left:4px}
+.ft{font-size:10px;font-weight:700;color:#0f766e;margin-left:4px}
 """
 
 
@@ -129,7 +136,8 @@ def _html(run, plan, els, chart, docs, risk, cite, rep, stats, summ):
         hs = chart.get(e["element_id"], [])
         hits = "".join(
             f'<div class="hit"><span class="chip {h["match"]}">{LABEL[h["match"]]}</span>'
-            f'{"<span class=hunter>HUNTER</span>" if h.get("by") == "hunter" else ""} '
+            f'{"<span class=hunter>HUNTER</span>" if h.get("by") == "hunter" else ""}'
+            f'{"<span class=ft>FULL TEXT</span>" if h.get("source") == "full text" else ""} '
             f'<a href="{e_(docs[h["doc_id"]]["url"])}" target="_blank">{e_(docs[h["doc_id"]]["title"])}</a> '
             f'<span class="small">({docs[h["doc_id"]].get("year")}'
             f'{", " + e_(docs[h["doc_id"]]["institutions"][0]) if docs[h["doc_id"]]["institutions"] else ""})</span>'
@@ -159,11 +167,14 @@ def _html(run, plan, els, chart, docs, risk, cite, rep, stats, summ):
 <h2>Where you may still have room <span class="small">for discussion with counsel</span></h2>
 <div class="card"><ul>{room or '<li>none</li>'}</ul></div>
 <h2>Method and quality</h2><div class="card"><div class="grid">
-<div class="stat"><b>{stats['docs']}</b><span>documents searched ({sum(d['kind'] == 'patent' for d in docs.values())} Indian patents)</span></div>
+<div class="stat"><b>{stats.get('read_by_agents', stats['docs'])}</b><span>documents read by agents ({sum(d['kind'] == 'patent' for d in docs.values())} Indian patents)</span></div>
+<div class="stat"><b>{stats.get('fulltexts_read', 0)}</b><span>full papers read</span></div>
+<div class="stat"><b>{stats.get('loop', {}).get('rounds', 0)}</b><span>search rounds · {len(stats.get('loop', {}).get('followed', []))} citation trails</span></div>
 <div class="stat"><b>{stats['queries']}</b><span>queries ({stats['blocked_queries']} blocked by leak check)</span></div>
 <div class="stat"><b>{rate}</b><span>matches confirmed by audit ({cite.get('removed', 0)} removed)</span></div>
 <div class="stat"><b>{stats['minutes']} min</b><span>{summ['total_calls']} agent calls, {summ['failed_calls']} failed</span></div>
-</div><ul class="small" style="margin-top:14px">{agents}</ul>
+</div><div class="small" style="margin-top:10px"><b>Why the search stopped:</b> {e_(stats.get('loop', {}).get('stop_reason', ''))}</div>
+<ul class="small" style="margin-top:14px">{agents}</ul>
 <div class="small"><b>Gaps in this run</b></div><ul class="small">{gaps}</ul></div>
 <p class="small" style="margin-top:28px">{e_(DISCLAIMER)}</p>
 </main></body></html>"""
