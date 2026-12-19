@@ -9,7 +9,7 @@
       "description": "Prior-art swarm: checks a research idea or invention against papers worldwide and Indian patents, with quoted evidence and a computed novelty-risk rating.",
       "version": "0.1.0",
       "category": "research",
-      "homepage": "https://github.com/aryancodes1/ResearchValiditySwarmAgent"
+      "homepage": "https://github.com/aryancodes1/ResearchValidityMultiOrchestratedAgent"
     }
   ]
 }

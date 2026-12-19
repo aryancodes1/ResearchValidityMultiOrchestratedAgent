@@ -1,4 +1,4 @@
-# ResearchValiditySwarmAgent
+# ResearchValidityMultiOrchestratedAgent
 
 **Has my idea been done before?** This is a Claude Code plugin and skill. A swarm of AI agents checks a research idea, invention or paper draft against published **papers** worldwide (OpenAlex) and **Indian patents** (Lens.org). It returns:
 - a novelty-risk rating, computed by code
@@ -10,11 +10,11 @@
 ## Install as a Claude Code skill
 In Claude Code (2.1.275 or later):
 ```
-/plugin install research-validity --marketplace aryancodes1/ResearchValiditySwarmAgent
+/plugin install research-validity --marketplace aryancodes1/ResearchValidityMultiOrchestratedAgent
 ```
 On older versions:
 ```
-/plugin marketplace add aryancodes1/ResearchValiditySwarmAgent
+/plugin marketplace add aryancodes1/ResearchValidityMultiOrchestratedAgent
 /plugin install research-validity@research-validity-swarm
 ```
 Then ask Claude: *"Has this been done before? <your idea>"* or *"Run a prior-art check on this invention for India."*
