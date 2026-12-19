@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Launcher: creates a private virtualenv in the data home on first use, then runs inventcheck.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HOME_DIR="${INVENTCHECK_HOME:-$HOME/.inventcheck}"
+VENV="$HOME_DIR/venv"
+PY="${PYTHON:-python3}"
+mkdir -p "$HOME_DIR"
+"$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' \
+  || { echo "inventcheck needs Python 3.9+ (found: $("$PY" --version 2>&1))" >&2; exit 1; }
+REQ_HASH="$(cksum "$ROOT/requirements.txt" | cut -d' ' -f1)"
+if [ ! -x "$VENV/bin/python" ] || [ "$(cat "$VENV/.req-hash" 2>/dev/null)" != "$REQ_HASH" ]; then
+  echo "inventcheck: setting up Python dependencies in $VENV (first run only)..." >&2
+  "$PY" -m venv "$VENV"
+  "$VENV/bin/python" -m pip install -q --upgrade pip >&2
+  "$VENV/bin/python" -m pip install -q -r "$ROOT/requirements.txt" >&2
+  echo "$REQ_HASH" > "$VENV/.req-hash"
+fi
+# Import the package from this plugin's own folder, never from the current directory.
+export PYTHONSAFEPATH=1 INVENTCHECK_ROOT="$ROOT"
+exec "$VENV/bin/python" -c 'import os, sys; sys.path.insert(0, os.environ["INVENTCHECK_ROOT"]); from inventcheck.cli import main; sys.exit(main())' "$@"

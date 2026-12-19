@@ -1,0 +1,15 @@
+{
+  "name": "research-validity-swarm",
+  "owner": { "name": "aryancodes1", "url": "https://github.com/aryancodes1" },
+  "description": "Research validity and prior-art tools for Claude Code.",
+  "plugins": [
+    {
+      "name": "research-validity",
+      "source": "./",
+      "description": "Prior-art swarm: checks a research idea or invention against papers worldwide and Indian patents, with quoted evidence and a computed novelty-risk rating.",
+      "version": "0.1.0",
+      "category": "research",
+      "homepage": "https://github.com/aryancodes1/ResearchValiditySwarmAgent"
+    }
+  ]
+}

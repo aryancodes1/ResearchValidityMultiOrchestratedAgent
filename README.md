@@ -1,26 +1,41 @@
-# ResearchValiditySwarmAgent (inventcheck)
+# ResearchValiditySwarmAgent
 
-A prior-art swarm that checks a confidential invention or research idea against published **papers** worldwide (OpenAlex) and **Indian patents** (Lens.org, jurisdiction IN only). A strong orchestrator model and fast worker models split the idea into features, search, map evidence with verbatim quotes, attack its novelty, audit the matches, and write a report:
+**Has my idea been done before?** This is a Claude Code plugin and skill. A swarm of AI agents checks a research idea, invention or paper draft against published **papers** worldwide (OpenAlex) and **Indian patents** (Lens.org). It returns:
 - a novelty-risk rating, computed by code
-- a feature-by-feature prior-art chart
+- a feature-by-feature prior-art chart with verbatim quotes
 - "where you may still have room" directions
 
-See `REQUIREMENTS.md` for the spec. This is Mode B (invention check). Mode A (topic landscape) is not built yet.
+> A research aid, not legal advice. Take the report to a registered patent agent or attorney before you file.
 
-> A research aid, not legal advice. Every report carries a fixed disclaimer.
-
-## Setup
-```bash
-pip install -r requirements.txt
-cp .env.example .env        # then fill in your keys
+## Install as a Claude Code skill
+In Claude Code (2.1.275 or later):
 ```
-
-## Run
-```bash
-python3 -m inventcheck check --config runs/demo.yaml   # report: clients/demo/runs/test1/report.html
-python3 -m inventcheck purge demo                      # delete every file of a client
+/plugin install research-validity --marketplace aryancodes1/ResearchValiditySwarmAgent
 ```
-Write your own invention as a Markdown file and copy `runs/demo.yaml` for each run. The `.gitignore` excludes `clients/` and every `runs/*.yaml` except the demo, so client inventions and reports are never committed.
+On older versions:
+```
+/plugin marketplace add aryancodes1/ResearchValiditySwarmAgent
+/plugin install research-validity@research-validity-swarm
+```
+Then ask Claude: *"Has this been done before? <your idea>"* or *"Run a prior-art check on this invention for India."*
+
+**What you need:**
+- **Claude Code and Python 3.9+.** On first use the skill sets up its own Python environment in `~/.inventcheck/venv`.
+- **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers, about 3 minutes and $0.20–0.40 of usage per check.
+- **Optional keys** go in `~/.inventcheck/.env`. See [Keys](#keys-env) and `.env.example`.
+  - A free `OPENALEX_API_KEY` is strongly recommended. Without it, OpenAlex allows about 100 searches a day per IP, and a full check uses about 60.
+  - `LENS_API_KEY` turns on Indian patent search.
+
+Your ideas and reports stay on your machine in `~/.inventcheck/` (or `$INVENTCHECK_HOME`). Search APIs receive only short generated queries, never your text: code blocks any query that copies 6 or more words from it. `inventcheck purge <name>` deletes a project's files.
+
+## Use from the command line
+```bash
+scripts/inventcheck doctor                                   # which keys and providers are set up
+scripts/inventcheck check --disclosure my-idea.md --priority-date 2026-12-19 [--quick] [--provider groq]
+scripts/inventcheck check --config runs/demo.yaml            # fictional demo invention
+scripts/inventcheck purge my-idea                            # delete every file of that project
+```
+Reports are written to `~/.inventcheck/clients/<name>/runs/<run>/report.html` (and `report.md` and `data/`).
 
 ## Keys (`.env`)
 | Variable | For | Notes |
@@ -84,3 +99,5 @@ python3 -m bench.run --limit 9                  # run on each claim 1, score rec
 - Indian patents only. No other patent office is searched, by design.
 - No Mode A grid, no `resume`, and no element checkpoint yet.
 - Hand-offs are stored as JSON under `clients/<id>/runs/<run>/memory/` and mirrored to ruflo memory when `ruflo_memory: true`.
+- Built for Claude Code. The claude.ai web app is not supported yet: the engine needs local Python and outbound network access to the search APIs.
+- `ruflo_memory: true` mirrors agent hand-offs into ruflo memory, but only if ruflo is installed. It is off by default.

@@ -1,0 +1,34 @@
+{
+  "name": "research-validity",
+  "version": "0.1.0",
+  "description": "Prior-art swarm: checks a research idea or invention against published papers worldwide and Indian patents, with quoted evidence, an adversarial novelty search, an evidence audit and a computed novelty-risk rating.",
+  "author": {
+    "name": "aryancodes1",
+    "url": "https://github.com/aryancodes1"
+  },
+  "homepage": "https://github.com/aryancodes1/ResearchValiditySwarmAgent",
+  "repository": "https://github.com/aryancodes1/ResearchValiditySwarmAgent",
+  "license": "MIT",
+  "keywords": [
+    "prior-art",
+    "novelty",
+    "patent",
+    "india",
+    "research",
+    "literature-search",
+    "agents",
+    "swarm"
+  ],
+  "network": {
+    "hosts": [
+      "api.openalex.org",
+      "api.lens.org",
+      "api.anthropic.com",
+      "api.openai.com",
+      "generativelanguage.googleapis.com",
+      "api.groq.com",
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  }
+}
