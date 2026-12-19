@@ -7,6 +7,72 @@
 
 > A research aid, not legal advice. Take the report to a registered patent agent or attorney before you file.
 
+## How it works
+
+### What happens when you ask Claude
+1. **You describe the idea.** Paste it, point Claude at a file, or describe it in chat. Claude saves it as a disclosure in `~/.inventcheck/inputs/` and asks for a **priority date**: the date by which prior art counts (today, or your filing date). Only documents published before that date are used.
+2. **Claude runs the engine.** The skill calls `scripts/inventcheck check`, a local Python program. The program starts the agents, calls the search APIs, applies the rules and writes the report. Claude (the session you're talking to) doesn't do the searching itself.
+3. **Claude reads the report back to you.** It opens two or three of the closest papers to check the report, explains the risk rating and lists where you may still have room. It doesn't treat a Low rating as proof that the idea is new.
+
+### Inside the engine: plan → search loop → audit → verdict
+
+**1. Plan: split the idea into features**
+- The *Element Splitter* breaks the idea into features, for example "E1: a reward from cosine similarity between solution embeddings". It marks the **2–4 essential** ones: the core of the idea, the features that make it new if anything does. Code rejects a split with fewer than 2 or more than 4 essential features.
+- The *Query Strategist* writes short keyword searches for each feature. The *Orchestrator* (the strong model) reviews the features and queries and can rewrite them.
+- **Confidentiality check (code):** any query that copies 6 or more consecutive words from your text is blocked. The search APIs see only short generated queries, never your text.
+
+**2. Search loop: read everything, then decide what to do next**
+
+The first searches go to OpenAlex (papers) and Lens (Indian patents, if you have a key). Then rounds run until the search stops finding new things:
+
+| Step | Who | What happens |
+|---|---|---|
+| Screen | *Screeners*, many in parallel | **Every** new document is read (title and abstract), 25 per agent. Each is tagged with the features it relates to, or marked irrelevant. Code doesn't drop any document before an agent has read it. |
+| Map | one or more *Mappers* per feature | Each Mapper reads every document tagged with its feature. It returns the closest matches, each **disclosed** (clearly shows the feature) or **partial** (close, but missing a key part), with a verbatim quote and what the document lacks. |
+| Read in full | *Deep Readers* | The closest papers that are open access (arXiv, open-access PDFs) are downloaded, and the whole paper is read against every feature. A full text can upgrade or add matches, which show as **FULL TEXT** in the report. |
+| Decide | *Orchestrator* | Reads a summary of the evidence: which features are strong, weak or missing, and what has been read. It chooses the next round's actions: new searches for weak features, **citation trails** (what a close paper cites and what cites it), **hunters** with an angle (other fields, older terms, one document combining features), more full texts, or stop. |
+
+**It stops when** two rounds in a row find almost nothing new, when one document shows every essential feature (the citation checker must confirm it first), when the orchestrator decides more searching won't help, or at a limit: rounds, queries, full texts, time or budget. The report gives the reason.
+
+Every agent's answer is checked by code before it's used:
+- Each document ID must be one the agent was given, so it can't invent a paper.
+- Each quote must appear word for word in that document.
+
+A failed answer is sent back once with the exact errors. If it fails again, the gap is listed in the report.
+
+**3. Audit: second opinion on the evidence**
+- *Citation Checkers* review **every match on an essential feature**, plus a sample of the others. Each one sees the claim, the quote and the text around the quote, and answers whether the quote really supports the claim.
+- Matches they reject are **removed before the rating is computed**, so weak evidence can't raise your risk. The report shows the count, for example "31/35 supported; 4 removed".
+
+**4. Verdict: the rating is computed by code, not written by an AI**
+| Rating | Rule |
+|---|---|
+| **High** | One document **discloses** every essential feature. |
+| **Medium** | Up to 3 documents **together** cover every essential feature, as disclosed or partial. The idea may be an obvious combination of them. |
+| **Low** | No set of 3 or fewer documents covers every essential feature. The report lists the essential features nothing was found for. |
+
+Then the Orchestrator writes the summary and the "where you may still have room" directions. It may cite only documents in the evidence chart, and code removes any other citation.
+
+### What the report contains
+`report.html` (also `report.md`, plus the raw data in `data/`):
+- **Risk badge** and the rule that produced it
+- **Summary** with a citation link on every claim
+- **Prior-art chart:** a grid of features × closest documents, showing the match level in each cell
+- **Evidence:** for each feature, the closest documents with a verbatim quote, what each one lacks, and badges (HUNTER, FULL TEXT)
+- **Where you may still have room:** features or combinations with weak or no prior art
+- **Method:** documents read, full texts read, rounds, citation trails, queries run, audit result, agents used, cost, and why the search stopped
+- **Gaps in this run:** failed searches, failed agents, limits reached
+- A fixed **disclaimer**: not legal advice
+
+### Example
+The idea "cosine-similarity rewards for GRPO training of small language models on maths":
+- **Read:** agents read all 500 papers found and the full text of 13.
+- **Search:** the search ran 2 rounds, then the orchestrator stopped it because nothing new was turning up.
+- **Audit:** 31 of 35 matches were upheld.
+- **Rating:** **Medium**. The closest paper (arXiv 2509.13081) already uses an embedding-similarity reward with GRPO. Two more papers combine a similarity reward with binary correctness.
+- **Room:** no paper was found that anneals the weight between the two rewards.
+- **Time and cost:** 4.8 minutes, $0.57.
+
 ## Install as a Claude Code skill
 In Claude Code (2.1.275 or later):
 ```
@@ -93,8 +159,7 @@ Put keys in `~/.inventcheck/.env` (copy `.env.example`). Never commit that file 
 - **Why not IP India directly:** its own search (InPASS) has no API and is behind a CAPTCHA, so it is not used.
 - **Status: untested against the live API.** It was written from docs.api.lens.org, and the response parsing is tested on a sample. Run it once with a real key and check `data/corpus.json`.
 
-## Agents
-The check runs as a **loop led by the orchestrator**. Agents read every document the search finds: no document is dropped by a text-similarity score before an agent has read it.
+## Agents (reference)
 
 | Agent | Tier | Job |
 |---|---|---|
@@ -107,19 +172,7 @@ The check runs as a **loop led by the orchestrator**. Agents read every document
 | AG-8 Deep Reader ×N | fast | Reads the **full text** of the closest papers (open-access PDFs, arXiv) and maps every feature against the whole paper |
 | AG-9 Citation Checker ×N | fast | Audits every essential-feature match (against the full text when read), plus a sample of the rest, and removes unsupported matches |
 
-**One round:**
-```
-new documents → Screeners read all of them → Mappers read the candidates for each feature
-→ Deep Readers read full texts of the closest → Orchestrator decides: more queries / follow citations
-  (what a close paper cites and what cites it) / send hunters / read more full texts / stop
-```
-**When it stops** (whichever comes first):
-- two rounds in a row find fewer than 3 new relevant documents (the search is saturated)
-- one document shows every essential feature, and the auditor confirms it (risk is clearly High)
-- the orchestrator decides more searching won't help
-- the round, query, full-text, time or budget limit is reached (`max_rounds` 4, `max_queries` 80, `max_deep_reads` 15)
-
-The report says how many documents agents read, how many full texts, how many rounds and citation trails, and why the search stopped. Matches found in a full text are marked **FULL TEXT**.
+See [How it works](#how-it-works) for the loop and when it stops.
 
 Code-enforced checks:
 - **Model rule (SYS-1):** each agent runs only on its tier's model.
@@ -143,6 +196,6 @@ python3 -m bench.run --limit 9                  # run on each claim 1, score rec
 - Every document is read by an agent, so a run with 600 documents makes about 25 screener calls. Agent reading costs more than the old keyword ranking did.
 - Indian patents only. No other patent office is searched, by design.
 - No Mode A grid, no `resume`, and no element checkpoint yet.
-- Hand-offs are stored as JSON under `clients/<id>/runs/<run>/memory/` and mirrored to ruflo memory when `ruflo_memory: true`.
+- Hand-offs between agents are stored as JSON under `clients/<id>/runs/<run>/memory/`.
 - Built for Claude Code. The claude.ai web app is not supported yet: the engine needs local Python and outbound network access to the search APIs.
 - `ruflo_memory: true` mirrors agent hand-offs into ruflo memory, but only if ruflo is installed. It is off by default.
