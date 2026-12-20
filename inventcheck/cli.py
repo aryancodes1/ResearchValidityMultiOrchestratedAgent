@@ -72,7 +72,7 @@ def main(argv=None):
     c.add_argument("--run-id", help="default: timestamp")
     c.add_argument("--provider", choices=["anthropic", "openai", "gemini", "groq"])
     c.add_argument("--quick", action="store_true", help="fewer searches (fits the no-key OpenAlex allowance)")
-    c.add_argument("--workers", type=int, help="agents run at the same time (default 8; raise if your provider's rate limits allow)")
+    c.add_argument("--workers", type=int, help="agents run at the same time (default 6; raise if your provider's rate limits allow)")
     c.add_argument("--max-rounds", type=int, help="search rounds the orchestrator may run (default 4)")
     c.add_argument("--seed-corpus", help="start from a previous run's data/corpus.json")
     c.add_argument("--offline", action="store_true", help="no new searches (use with --seed-corpus)")

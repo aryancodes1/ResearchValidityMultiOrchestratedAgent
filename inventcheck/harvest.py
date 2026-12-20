@@ -60,6 +60,27 @@ class Cache:
         return data
 
 
+def openalex_preflight() -> None:
+    """One uncached request before any agent runs, so a used-up allowance costs nothing.
+    Raises HarvestError if OpenAlex refuses or reports no allowance left."""
+    params = {"search": "research", "per_page": 1, "select": "id"}
+    key = os.environ.get("OPENALEX_API_KEY")
+    if key:
+        params["api_key"] = key
+    try:
+        r = requests.get("https://api.openalex.org/works", params=params, headers={"User-Agent": UA}, timeout=30)
+    except requests.RequestException as e:
+        raise HarvestError(f"cannot reach api.openalex.org: {type(e).__name__}") from None
+    if r.status_code != 200:
+        raise HarvestError(f"https://api.openalex.org/works -> HTTP {r.status_code}: {r.text[:200]}")
+    left = r.headers.get("x-ratelimit-remaining-usd")
+    try:
+        if left is not None and float(left) <= 0:
+            raise HarvestError("OpenAlex: today's free allowance is used up (HTTP 429 'Insufficient budget' would follow)")
+    except ValueError:
+        pass
+
+
 def _abstract(inv: dict | None) -> str:
     if not inv:
         return ""

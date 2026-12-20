@@ -90,9 +90,12 @@ On older versions:
 ```
 Then ask Claude: *"Has this been done before? <your idea>"* or *"Run a prior-art check on this invention for India."*
 
+**Updates:** `/plugin marketplace update research-validity-swarm`, then `/plugin update research-validity@research-validity-swarm` (or turn on auto-update for the marketplace in `/plugin`). Keep your keys in `~/.inventcheck/.env`, never in the plugin folder: that folder is replaced on every update.
+
 **What you need:**
-- **Claude Code, [uv](https://docs.astral.sh/uv/) and Python 3.10+.** The engine runs with `uv run --frozen` from the committed `uv.lock`, so every package version is pinned.
-- **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers, about 5–10 minutes and $0.50–1.50 of usage per check (agents read every document found).
+- **Claude Code, and [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or Python 3.10+.** With uv, the engine runs from the committed `uv.lock` and uv fetches a suitable Python itself. Without uv, the launcher sets up a private environment in `~/.inventcheck/venv` on first run, with the same pinned package versions. macOS's built-in Python (3.9) is too old, so Mac users should install uv.
+- **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers. A check takes 5–15 minutes and makes about 80–120 model calls (a few on Opus), roughly $0.50–1.50 of usage. Claude runs it in the background, so you can keep working. On a Pro plan a check can hit your usage limit partway through; an API key for any provider avoids that.
+- **Some memory:** 6 agents run at once (each a `claude` process of a few hundred MB). Lower it with `--workers 3` on a small laptop.
 - **Optional keys** go in `~/.inventcheck/.env`. See [Which keys do I need?](#which-keys-do-i-need) and `.env.example`.
   - A free `OPENALEX_API_KEY` is strongly recommended. Without it, OpenAlex allows about 100 searches a day per IP, and a full check uses about 60.
   - `LENS_API_KEY` turns on Indian patent search.
@@ -101,7 +104,7 @@ Your ideas and reports stay on your machine in `~/.inventcheck/` (or `$INVENTCHE
 
 ## What this plugin runs, sends and stores
 **Runs on your machine**
-- `scripts/inventcheck`, a bash launcher that starts the Python engine with `uv run --frozen` from the committed `uv.lock`. uv downloads only those pinned packages, from PyPI (`pypi.org`, `files.pythonhosted.org`), into its own cache.
+- `scripts/inventcheck`, a bash launcher that starts the Python engine. With uv, it runs from the committed `uv.lock`: uv downloads only those pinned packages from PyPI (`pypi.org`, `files.pythonhosted.org`) into its own cache, plus a Python build if you have no suitable one. Without uv, it makes `~/.inventcheck/venv` and pip-installs the same pinned versions from PyPI.
 - With no LLM API key set, the agents run through your own `claude` CLI login as `claude -p` calls with all tools turned off, no MCP servers and no session saved.
 - Optional: `ruflo memory` (only if installed and `ruflo_memory: true`) to mirror agent hand-offs locally.
 
@@ -120,7 +123,7 @@ Your ideas and reports stay on your machine in `~/.inventcheck/` (or `$INVENTCHE
 ## Use from the command line
 ```bash
 scripts/inventcheck doctor                                   # which keys and providers are set up
-scripts/inventcheck check --disclosure my-idea.md --priority-date 2026-12-19 [--quick] [--provider groq] [--workers 16]
+scripts/inventcheck check --disclosure my-idea.md --priority-date 2026-12-19 [--quick] [--provider groq] [--workers 3-32, default 6]
 scripts/inventcheck check --config runs/demo.yaml            # fictional demo invention
 scripts/inventcheck purge my-idea                            # delete every file of that project
 ```

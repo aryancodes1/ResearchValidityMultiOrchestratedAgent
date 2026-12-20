@@ -223,7 +223,7 @@ class Run:
             return batch, (out or {}).get("docs", [])
 
         relevant = 0
-        with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
+        with ThreadPoolExecutor(self.cfg.get("max_workers", 6)) as ex:
             for batch, res in ex.map(one, range(len(batches))):
                 got = {x["doc_id"]: x for x in res}
                 for d in batch:
@@ -276,7 +276,7 @@ class Run:
             return e["element_id"], [h for h in (out or {}).get("hits", []) if h["match"] != "not_found"]
 
         added = 0
-        with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
+        with ThreadPoolExecutor(self.cfg.get("max_workers", 6)) as ex:
             for eid, hits in ex.map(one, jobs):
                 added += sum(self.merge(eid, h, "abstract") for h in hits)
         return added
@@ -339,7 +339,7 @@ class Run:
             return d, text, out
 
         n = 0
-        with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
+        with ThreadPoolExecutor(self.cfg.get("max_workers", 6)) as ex:
             for d, text, out in ex.map(one, readable):
                 if not out:
                     continue
@@ -512,7 +512,7 @@ class Run:
                              A.CHECK_SCHEMA)
             return (out or {}).get("checks", [])
 
-        with ThreadPoolExecutor(self.cfg.get("max_workers", 8)) as ex:
+        with ThreadPoolExecutor(self.cfg.get("max_workers", 6)) as ex:
             checks = {c["check_id"]: c for cs in ex.map(one, range(len(batches))) for c in cs}
         sup = [s for s in sample if checks.get(s["check_id"], {}).get("supported")]
         fails = [{"doc_id": s["doc_id"], "element_id": s["element_id"], "element": s["element_text"],
@@ -570,6 +570,9 @@ def _seed(path: str) -> list[dict]:
 
 def run_mode_b(cfg: dict, root: str) -> str:
     from .render import render
+    if not cfg.get("offline"):
+        from .harvest import openalex_preflight
+        openalex_preflight()
     r = Run(cfg, root)
     t0 = time.time()
     plan = r.plan()

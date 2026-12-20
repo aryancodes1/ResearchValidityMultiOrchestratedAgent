@@ -1,6 +1,6 @@
 {
   "name": "research-validity",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Has my idea been done before? An agent swarm reads every paper it finds (OpenAlex, open-access full texts) and, optionally, Indian patents (Lens), then reports the closest prior art with verbatim quotes, the objections a peer reviewer is likely to raise with concrete fixes, and a novelty-risk rating computed by code.",
   "author": {
     "name": "aryancodes1",

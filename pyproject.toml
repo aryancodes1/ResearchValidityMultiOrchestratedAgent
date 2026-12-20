@@ -1,6 +1,6 @@
 [project]
 name = "research-validity"
-version = "0.2.0"
+version = "0.3.0"
 description = "Engine for the research-validity Claude Code plugin: prior-art and novelty checks by an agent swarm"
 requires-python = ">=3.10"
 dependencies = [

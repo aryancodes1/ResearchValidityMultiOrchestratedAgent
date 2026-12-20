@@ -1,15 +1,39 @@
 #!/usr/bin/env bash
-# Launcher. Runs the engine with uv from the committed uv.lock (exact, pinned packages);
-# nothing is installed outside uv's own cache, and nothing is fetched beyond those pinned wheels.
+# Launcher for the research-validity engine. Works from any folder.
+#  - With uv (preferred): runs from the committed uv.lock, so every package is pinned; uv fetches
+#    a suitable Python itself if this machine doesn't have 3.10+.
+#  - Without uv: makes a private virtualenv in the data home and pip-installs the same pinned
+#    versions (needs Python 3.10+ as python3).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if ! command -v uv >/dev/null 2>&1; then
-  echo "inventcheck needs uv (https://docs.astral.sh/uv/) and Python 3.10 or later." >&2
-  echo "Install uv, then run this again." >&2
+HOME_DIR="${INVENTCHECK_HOME:-$HOME/.inventcheck}"
+export INVENTCHECK_CWD="$PWD"   # relative paths are read from where the user ran us
+
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --quiet --directory "$ROOT" --project "$ROOT" --frozen --isolated --no-dev --no-build \
+    python -m inventcheck "$@"
+fi
+
+PY=""
+for c in "${PYTHON:-}" python3.14 python3.13 python3.12 python3.11 python3.10 python3; do
+  [ -n "$c" ] && command -v "$c" >/dev/null 2>&1 || continue
+  if "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; then PY="$c"; break; fi
+done
+if [ -z "$PY" ]; then
+  echo "inventcheck needs uv (recommended: https://docs.astral.sh/uv/getting-started/installation/)" >&2
+  echo "or Python 3.10+ on the PATH. Install either one, then run this again." >&2
   exit 1
 fi
-# uv starts in the plugin folder; remember where the user ran us so relative paths still work.
-export INVENTCHECK_CWD="$PWD"
-exec uv run --directory "$ROOT" --project "$ROOT" \
-  --frozen --isolated --no-dev --no-build --no-config --no-python-downloads \
-  python -m inventcheck "$@"
+VENV="$HOME_DIR/venv"
+# Same pinned versions as uv.lock.
+PKGS="requests==2.32.5 pyyaml==6.0.3 jsonschema==4.25.1 pypdf==6.1.1"
+mkdir -p "$HOME_DIR"
+if [ ! -x "$VENV/bin/python" ] || [ "$(cat "$VENV/.pkgs" 2>/dev/null)" != "$PKGS" ]; then
+  echo "inventcheck: setting up a private Python environment in $VENV (first run only)..." >&2
+  "$PY" -m venv "$VENV"
+  "$VENV/bin/python" -m pip install -q --disable-pip-version-check $PKGS >&2
+  echo "$PKGS" > "$VENV/.pkgs"
+fi
+export INVENTCHECK_ROOT="$ROOT"
+cd "$ROOT"
+exec "$VENV/bin/python" -m inventcheck "$@"
