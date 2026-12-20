@@ -578,15 +578,24 @@ def run_mode_b(cfg: dict, root: str) -> str:
     risk = novelty_risk(plan["elements"], chart)
     r.say(f"Novelty risk (code): {risk['level']}")
     r.say("AG-1 Orchestrator (Opus): writing summary and claim-room directions")
+    in_chart = {h["doc_id"] for hs in chart.values() for h in hs}
+    valid_els = {e["element_id"] for e in plan["elements"]}
+
+    def check_report(o):
+        errs = []
+        for i, it in enumerate(o["issues"]):
+            errs += [f"issue {i + 1}: {d} is not in the chart" for d in it["docs"] if d not in in_chart]
+            errs += [f"issue {i + 1}: unknown feature {e}" for e in it["elements"] if e not in valid_els]
+        return errs
     rep = r.agent("AG-1", "report", A.ORCH_SYS,
-                  A.report_prompt(plan["topic"], plan["elements"], chart, risk, by_id), A.REPORT_SCHEMA)
+                  A.report_prompt(plan["topic"], plan["elements"], chart, risk, by_id), A.REPORT_SCHEMA,
+                  validate=check_report)
     if rep:  # cited IDs must exist
         cited = set(re.findall(r"\[((?:oa|in):[^\]\s]+)\]", json.dumps(rep)))
         bad = cited - set(by_id)
         if bad:
             r.gaps.append(f"report cited unknown documents, removed: {sorted(bad)}")
-            for b in bad:
-                rep["summary"] = rep["summary"].replace(f"[{b}]", "")
+            rep = json.loads(re.sub(r"\[(?:%s)\]" % "|".join(re.escape(b) for b in bad), "", json.dumps(rep)))
     r.put("report", rep)
     plan["hunters"] = r.loop["hunters"]
     stats = {"docs": len(by_id), "queries": len(r.queries_used),

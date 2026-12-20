@@ -213,18 +213,38 @@ def check_prompt(items: list[dict]) -> str:
 
 
 # ---- AG-1 Orchestrator: report --------------------------------------------
+ISSUE_KINDS = ["cite_and_compare", "add_baseline", "add_experiment", "narrow_claim", "reposition", "search_further"]
 REPORT_SCHEMA = {
     "type": "object",
     "properties": {
+        "verdict": {"type": "string", "description": "one plain sentence, ≤30 words, no citations: has this been done?"},
         "summary": {"type": "string", "description": "≤150 words, plain language, cite [doc_id]"},
+        "issues": {"type": "array", "minItems": 1, "maxItems": 6, "items": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string", "description": "≤12 words"},
+                "severity": {"type": "string", "enum": ["major", "minor"]},
+                "elements": {"type": "array", "items": {"type": "string"}},
+                "docs": {"type": "array", "items": {"type": "string"}, "description": "doc_ids from the chart"},
+                "objection": {"type": "string", "description": "≤45 words: what a peer reviewer would write, first person, as they'd phrase it"},
+                "why": {"type": "string", "description": "≤60 words: why the objection holds, cite [doc_id]"},
+                "fixes": {"type": "array", "minItems": 1, "maxItems": 3, "items": {
+                    "type": "object",
+                    "properties": {"kind": {"type": "string", "enum": ISSUE_KINDS},
+                                   "action": {"type": "string", "description": "≤35 words, concrete, cite [doc_id] where relevant"}},
+                    "required": ["kind", "action"]}},
+            },
+            "required": ["title", "severity", "elements", "docs", "objection", "why", "fixes"]}},
         "claim_room": {"type": "array", "maxItems": 5, "items": {
             "type": "object",
             "properties": {"direction": {"type": "string", "description": "≤20 words"},
                            "why": {"type": "string", "description": "≤60 words, cite [doc_id] where relevant"},
                            "elements": {"type": "array", "items": {"type": "string"}}},
             "required": ["direction", "why", "elements"]}},
+        "next_steps": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string"},
+                       "description": "ordered, each ≤25 words, an action the researcher can take this week"},
     },
-    "required": ["summary", "claim_room"],
+    "required": ["verdict", "summary", "issues", "claim_room", "next_steps"],
 }
 
 
@@ -237,16 +257,27 @@ def report_prompt(topic: str, elements: list[dict], chart: dict, risk: dict, doc
         for h in hits[:4]:
             d = docs[h["doc_id"]]
             lines.append(f"   - {h['match']}: [{h['doc_id']}] {d['title']} ({d.get('year')}) "
-                         f"— lacks: {h['difference']}")
+                         f"quote: \"{h['quote'][:220]}\" — lacks: {h['difference']}")
         if not hits:
             lines.append("   - nothing found")
     return (
-        f"Invention field: {topic}\nNovelty risk (computed by code): {json.dumps(risk)}\n\n"
-        "Prior-art chart:\n" + "\n".join(lines) + "\n\n"
-        "Write (1) a plain-language summary for the inventor: what already exists, how close it is, "
-        "what looks new. Cite [doc_id] for every factual statement. Do not restate the risk rule. "
-        "(2) up to 5 claim-room directions: where claims or further R&D could focus, based on elements "
-        "with partial or no prior art. These are for discussion with a patent attorney, not legal advice."
+        f"Research idea field: {topic}\nNovelty risk (computed by code): {json.dumps(risk)}\n\n"
+        "Evidence chart (audited):\n" + "\n".join(lines) + "\n\n"
+        "The reader is a researcher or student about to write a PAPER on this idea. Write:\n"
+        "(1) verdict: one plain sentence answering 'has this been done?'\n"
+        "(2) summary: what already exists, how close it is, what looks new. Cite [doc_id] for every factual statement.\n"
+        "(3) issues: the objections a peer reviewer is most likely to raise because of this prior art (e.g. 'already "
+        "done in X', 'incremental over X', 'missing baseline X', 'novelty claim overstated'), most serious first. "
+        "major = could get the paper rejected; minor = needs a fix but not fatal. Each issue: the papers behind it "
+        "(doc_ids from the chart only), the objection in a reviewer's voice, why it holds, and 1-3 concrete fixes: "
+        "papers to cite and compare against, baselines or ablations to add, experiments that would show the "
+        "difference, claims to scope down, a different framing, or what to search further. Fixes must be specific "
+        "to this idea and these papers, never generic advice.\n"
+        "(4) claim_room: up to 5 directions where the contribution can stand out, based on features with partial or "
+        "no prior art.\n"
+        "(5) next_steps: an ordered to-do list for this week.\n"
+        "Only cite doc_ids that appear in the chart. Do not restate the risk rule. Never claim the idea is certainly "
+        "novel: this search can miss work."
     )
 
 

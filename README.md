@@ -54,15 +54,20 @@ A failed answer is sent back once with the exact errors. If it fails again, the 
 Then the Orchestrator writes the summary and the "where you may still have room" directions. It may cite only documents in the evidence chart, and code removes any other citation.
 
 ### What the report contains
-`report.html` (also `report.md`, plus the raw data in `data/`):
-- **Risk badge** and the rule that produced it
-- **Summary** with a citation link on every claim
-- **Prior-art chart:** a grid of features × closest documents, showing the match level in each cell
-- **Evidence:** for each feature, the closest documents with a verbatim quote, what each one lacks, and badges (HUNTER, FULL TEXT)
-- **Where you may still have room:** features or combinations with weak or no prior art
-- **Method:** documents read, full texts read, rounds, citation trails, queries run, audit result, agents used, cost, and why the search stopped
-- **Gaps in this run:** failed searches, failed agents, limits reached
-- A fixed **disclaimer**: not legal advice
+`report.html` is one self-contained page (fonts embedded, nothing loaded from the web) that reads well on a laptop and a phone and prints cleanly to PDF. It is laid out like a manuscript under review: your idea runs down the page, and the evidence and fixes sit in the margin beside it. Also written: `report.md` and the raw data in `data/`.
+
+| Section | What it tells you |
+|---|---|
+| **Verdict** | One plain sentence: has this been done? Beside it, the risk rating, the rule behind it, and every feature of your idea marked ● already published, ◐ partly, or ○ nothing found. |
+| **What already exists** | A short summary of the closest work, with a numbered citation on every claim. |
+| **What a reviewer is likely to say** | The objections this prior art invites, most serious first. Each issue gives the objection in a reviewer's voice, why it holds (with citations), and **how to address it**: papers to cite and compare against, baselines or ablations to add, experiments that show the difference, claims to scope down, or a different framing. Issues are marked *major* (could get the paper rejected) or *minor*. |
+| **Where your paper can stand out** | Features or combinations with little or no prior art, where the contribution can rest. |
+| **Next steps** | An ordered to-do list for the week. |
+| **The evidence** | Each feature beside its closest papers, quoted word for word, with what each paper doesn't cover. Papers read in full or found by a hunter are labelled. |
+| **How this check was done** | Documents read, full texts read, searches, rounds, citation trails, audit result, why the search stopped, and any gaps. |
+| **References** | Every cited paper, numbered once and used everywhere, with links. |
+
+The issues and fixes are written by the orchestrator from the audited evidence only. Code rejects any issue that cites a paper not in the evidence chart.
 
 ### Example
 The idea "cosine-similarity rewards for GRPO training of small language models on maths":
