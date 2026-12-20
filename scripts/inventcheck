@@ -1,21 +1,15 @@
 #!/usr/bin/env bash
-# Launcher: creates a private virtualenv in the data home on first use, then runs inventcheck.
+# Launcher. Runs the engine with uv from the committed uv.lock (exact, pinned packages);
+# nothing is installed outside uv's own cache, and nothing is fetched beyond those pinned wheels.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-HOME_DIR="${INVENTCHECK_HOME:-$HOME/.inventcheck}"
-VENV="$HOME_DIR/venv"
-PY="${PYTHON:-python3}"
-mkdir -p "$HOME_DIR"
-"$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' \
-  || { echo "inventcheck needs Python 3.9+ (found: $("$PY" --version 2>&1))" >&2; exit 1; }
-REQ_HASH="$(cksum "$ROOT/requirements.txt" | cut -d' ' -f1)"
-if [ ! -x "$VENV/bin/python" ] || [ "$(cat "$VENV/.req-hash" 2>/dev/null)" != "$REQ_HASH" ]; then
-  echo "inventcheck: setting up Python dependencies in $VENV (first run only)..." >&2
-  "$PY" -m venv "$VENV"
-  "$VENV/bin/python" -m pip install -q --upgrade pip >&2
-  "$VENV/bin/python" -m pip install -q -r "$ROOT/requirements.txt" >&2
-  echo "$REQ_HASH" > "$VENV/.req-hash"
+if ! command -v uv >/dev/null 2>&1; then
+  echo "inventcheck needs uv (https://docs.astral.sh/uv/) and Python 3.10 or later." >&2
+  echo "Install uv, then run this again." >&2
+  exit 1
 fi
-# Import the package from this plugin's own folder, never from the current directory.
-export PYTHONSAFEPATH=1 INVENTCHECK_ROOT="$ROOT"
-exec "$VENV/bin/python" -c 'import os, sys; sys.path.insert(0, os.environ["INVENTCHECK_ROOT"]); from inventcheck.cli import main; sys.exit(main())' "$@"
+# uv starts in the plugin folder; remember where the user ran us so relative paths still work.
+export INVENTCHECK_CWD="$PWD"
+exec uv run --directory "$ROOT" --project "$ROOT" \
+  --frozen --isolated --no-dev --no-build --no-config --no-python-downloads \
+  python -m inventcheck "$@"

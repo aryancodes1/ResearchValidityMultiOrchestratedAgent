@@ -31,7 +31,7 @@ def data_home() -> str:
 
 
 def _resolve(path: str) -> str:
-    for base in (os.getcwd(), data_home(), ROOT):
+    for base in (os.environ.get("INVENTCHECK_CWD") or os.getcwd(), data_home(), ROOT):
         p = path if os.path.isabs(path) else os.path.join(base, path)
         if os.path.exists(p):
             return os.path.abspath(p)
@@ -82,7 +82,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     from .llm import load_dotenv
-    for base in (os.getcwd(), data_home(), ROOT):
+    for base in (os.environ.get("INVENTCHECK_CWD") or os.getcwd(), data_home(), ROOT):
         load_dotenv(os.path.join(base, ".env"))
 
     if a.cmd == "doctor":

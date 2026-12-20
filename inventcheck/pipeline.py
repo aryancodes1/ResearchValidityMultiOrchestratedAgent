@@ -17,8 +17,6 @@ import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 from . import agents as A
 from .guards import check_hits, filter_queries
@@ -188,7 +186,10 @@ class Run:
         return self.add_docs(self.harvest(ok, strict=strict), found_by)
 
     def rank(self, docs: list[dict], query: str, k: int) -> list[dict]:
-        """Text-similarity ranking. Used only by the benchmark to fill its top-20 list."""
+        """Text-similarity ranking. Used only by the benchmark to fill its top-20 list (needs scikit-learn:
+        `uv run --with scikit-learn==1.7.2 python -m bench.run`)."""
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.metrics.pairwise import cosine_similarity
         texts = [doc_text(d) for d in docs]
         vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
         m = vec.fit_transform(texts + [query])
@@ -291,9 +292,18 @@ class Run:
 
     def deep_read(self, doc_ids: list[str]) -> int:
         """AG-8: fetch open-access full texts and have a Deep Reader read each whole paper."""
-        cap = self.cfg.get("max_deep_reads", 15)
+        cap = self.cfg.get("max_deep_reads")  # None (default) = every matched open-access paper
         doc_ids = [d for d in dict.fromkeys(doc_ids) if d in self.pool and d not in self.ft_tried]
-        doc_ids = doc_ids[: max(cap - len(self.ft_tried), 0)]
+        if cap is not None:
+            left = max(cap - len(self.ft_tried), 0)
+            if len(doc_ids) > left:
+                self._gap_once(f"full-text limit reached ({cap}); some matched papers were judged on their abstract")
+            doc_ids = doc_ids[:left]
+        if doc_ids and time.time() > self.deadline - 300:
+            self._gap_once(f"time limit approaching: {len(doc_ids)} matched papers were not read in full")
+            for d in doc_ids:
+                self.ft_tried.setdefault(d, "skipped: time limit")
+            return 0
         if not doc_ids:
             return 0
         root = self.cache.root
@@ -407,7 +417,8 @@ class Run:
             "documents_read_so_far": len(self.screened),
             "new_relevant_documents_this_round": new_relevant,
             "queries_used": len(self.queries_used), "queries_left": self.cfg.get("max_queries", 80) - len(self.queries_used),
-            "full_texts_read": len(self.fulltext), "full_text_reads_left": self.cfg.get("max_deep_reads", 15) - len(self.ft_tried),
+            "full_texts_read": len(self.fulltext), "full_text_reads_left": ("no limit" if self.cfg.get("max_deep_reads") is None
+                                     else self.cfg["max_deep_reads"] - len(self.ft_tried)),
             "search_available": not (self.offline or self.search_dead),
             "current_novelty_risk": novelty_risk(els, self.chart)["level"],
             "features": per,
@@ -437,7 +448,7 @@ class Run:
             self.say(f"--- Round {r}: {len(self.pool)} documents in the pool")
             relevant = self.screen()
             added = self.map_new()
-            auto = self.auto_deep_candidates()[: self.cfg.get("deep_reads_per_round", 5)]
+            auto = self.auto_deep_candidates()  # every matched open-access paper not yet read
             read = self.deep_read(list(self.pending_deep) + auto)
             self.pending_deep = []
             risk = novelty_risk(self.plan_["elements"], self.chart)

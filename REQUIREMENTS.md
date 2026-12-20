@@ -242,7 +242,7 @@ Let `P` = papers in a cell, `F` = patent families in a cell, `R` = row total and
 |---|---|
 | AL-1 | Every harvested document is read by an agent (AG-4 Screener, title + abstract, 25 per call, all in parallel). No document is dropped by a similarity score before an agent has read it. |
 | AL-2 | Element Mappers (AG-6) read every document the screeners linked to their feature, 15 per call. |
-| AL-3 | Deep Readers (AG-8) read the full text of the closest open-access papers (arXiv, OpenAlex OA links; PDF text only, never executed), up to `max_deep_reads` (15) a run. Quotes are checked against the full text. |
+| AL-3 | Deep Readers (AG-8) read the full text of every open-access paper matched to a feature (arXiv, OpenAlex OA links; PDF text only, never executed). No limit by default; `max_deep_reads` caps it (`--quick`: 8). Near the time limit, remaining papers are skipped and listed as a gap. Quotes are checked against the full text. |
 | AL-4 | After each round the orchestrator (AG-1) decides: new queries for weak features, citation trails (references + citing works before the priority date), hunters with an angle, full texts to read, or stop. |
 | AL-5 | Stop when two rounds in a row find fewer than `min_new_relevant` (3) relevant documents, when an auditor-confirmed document shows every essential feature, when the orchestrator stops, or at the round, query, full-text, time or budget limit. The reason is in the report. |
 | AL-6 | All CF/SC/IB code checks still apply to every agent output in the loop. `max_workers` (CLI `--workers`, default 8, max 32) sets how many agents run at once. |

@@ -29,10 +29,10 @@ The first searches go to OpenAlex (papers) and Lens (Indian patents, if you have
 |---|---|---|
 | Screen | *Screeners*, many in parallel | **Every** new document is read (title and abstract), 25 per agent. Each is tagged with the features it relates to, or marked irrelevant. Code doesn't drop any document before an agent has read it. |
 | Map | one or more *Mappers* per feature | Each Mapper reads every document tagged with its feature. It returns the closest matches, each **disclosed** (clearly shows the feature) or **partial** (close, but missing a key part), with a verbatim quote and what the document lacks. |
-| Read in full | *Deep Readers* | The closest papers that are open access (arXiv, open-access PDFs) are downloaded, and the whole paper is read against every feature. A full text can upgrade or add matches, which show as **FULL TEXT** in the report. |
+| Read in full | *Deep Readers* | **Every** paper matched to a feature that is open access (arXiv, open-access PDFs) is downloaded, and the whole paper is read against every feature. Paywalled papers are judged on their abstract. A full text can upgrade or add matches, which show as **FULL TEXT** in the report. |
 | Decide | *Orchestrator* | Reads a summary of the evidence: which features are strong, weak or missing, and what has been read. It chooses the next round's actions: new searches for weak features, **citation trails** (what a close paper cites and what cites it), **hunters** with an angle (other fields, older terms, one document combining features), more full texts, or stop. |
 
-**It stops when** two rounds in a row find almost nothing new, when one document shows every essential feature (the citation checker must confirm it first), when the orchestrator decides more searching won't help, or at a limit: rounds, queries, full texts, time or budget. The report gives the reason.
+**It stops when** two rounds in a row find almost nothing new, when one document shows every essential feature (the citation checker must confirm it first), when the orchestrator decides more searching won't help, or at a limit: rounds, queries, time or budget. The report gives the reason. Full texts have no limit by default: every matched open-access paper is read.
 
 Every agent's answer is checked by code before it's used:
 - Each document ID must be one the agent was given, so it can't invent a paper.
@@ -91,13 +91,31 @@ On older versions:
 Then ask Claude: *"Has this been done before? <your idea>"* or *"Run a prior-art check on this invention for India."*
 
 **What you need:**
-- **Claude Code and Python 3.9+.** On first use the skill sets up its own Python environment in `~/.inventcheck/venv`.
+- **Claude Code, [uv](https://docs.astral.sh/uv/) and Python 3.10+.** The engine runs with `uv run --frozen` from the committed `uv.lock`, so every package version is pinned.
 - **No API key for the agents.** By default they run through your own `claude` login: an Opus orchestrator and Haiku workers, about 5–10 minutes and $0.50–1.50 of usage per check (agents read every document found).
 - **Optional keys** go in `~/.inventcheck/.env`. See [Which keys do I need?](#which-keys-do-i-need) and `.env.example`.
   - A free `OPENALEX_API_KEY` is strongly recommended. Without it, OpenAlex allows about 100 searches a day per IP, and a full check uses about 60.
   - `LENS_API_KEY` turns on Indian patent search.
 
 Your ideas and reports stay on your machine in `~/.inventcheck/` (or `$INVENTCHECK_HOME`). Search APIs receive only short generated queries, never your text: code blocks any query that copies 6 or more words from it. `inventcheck purge <name>` deletes a project's files.
+
+## What this plugin runs, sends and stores
+**Runs on your machine**
+- `scripts/inventcheck`, a bash launcher that starts the Python engine with `uv run --frozen` from the committed `uv.lock`. uv downloads only those pinned packages, from PyPI (`pypi.org`, `files.pythonhosted.org`), into its own cache.
+- With no LLM API key set, the agents run through your own `claude` CLI login as `claude -p` calls with all tools turned off, no MCP servers and no session saved.
+- Optional: `ruflo memory` (only if installed and `ruflo_memory: true`) to mirror agent hand-offs locally.
+
+**Sends**
+| Destination | What is sent | When |
+|---|---|---|
+| `api.openalex.org` | Short keyword queries written by the agents (never your text: code blocks any query copying 6+ words from it), plus paper IDs for citation trails | Every check |
+| `export.arxiv.org` and open-access links listed by OpenAlex (publisher and repository sites) | Plain downloads of open-access PDFs; nothing about you or your idea | Every check |
+| `api.lens.org` | The same short keyword queries, and your `LENS_API_KEY` | Only if `LENS_API_KEY` is set |
+| Your LLM provider: Anthropic (via the `claude` CLI or `api.anthropic.com`), or `api.openai.com`, `generativelanguage.googleapis.com`, `api.groq.com` | **Your idea's text**, the papers being judged, and the agents' working notes; the provider's API key | Every check: this is how the agents read |
+
+**Stores, locally only:** your idea, run reports, agent hand-offs and a cache of search results and PDF text under `~/.inventcheck/` (or `$INVENTCHECK_HOME`). Nothing is sent anywhere else, there is no telemetry, and `inventcheck purge <name>` deletes a project's files.
+
+**Keys** are read from `~/.inventcheck/.env` (or a `.env` in the current folder, or your environment) and each one is sent only to its own service.
 
 ## Use from the command line
 ```bash
@@ -174,7 +192,7 @@ Put keys in `~/.inventcheck/.env` (copy `.env.example`). Never commit that file 
 | AG-4 Screener ×N | fast | Reads **every** document found (title and abstract), 25 per call, and tags which features each one relates to |
 | AG-6 Element Mapper ×N | fast | For each feature, reads every document the screeners linked to it and picks the closest ones, with verbatim quotes |
 | AG-7 Prior-Art Hunter ×N | fast | Sent by the orchestrator with an angle (other fields, older terms, one document combining features). Writes new searches. |
-| AG-8 Deep Reader ×N | fast | Reads the **full text** of the closest papers (open-access PDFs, arXiv) and maps every feature against the whole paper |
+| AG-8 Deep Reader ×N | fast | Reads the **full text** of every matched open-access paper (arXiv, open-access PDFs) and maps every feature against the whole paper |
 | AG-9 Citation Checker ×N | fast | Audits every essential-feature match (against the full text when read), plus a sample of the rest, and removes unsupported matches |
 
 See [How it works](#how-it-works) for the loop and when it stops.
@@ -187,8 +205,8 @@ Code-enforced checks:
 
 ## Benchmark (AT-2): does it find what the patent examiner cited?
 ```bash
-python3 -m bench.answer_key 20 US10734673B2     # pick patents from public Google Patents pages
-python3 -m bench.run --limit 9                  # run on each claim 1, score recall@20
+uv run --project . --with scikit-learn==1.7.2 python -m bench.answer_key 20 US10734673B2     # pick patents from public Google Patents pages
+uv run --project . --with scikit-learn==1.7.2 python -m bench.run --limit 9   # run on each claim 1, score recall@20
 ```
 - **Answer key:** examiner-cited references read from individual `patents.google.com/patent/...` pages, which robots.txt allows, at one page every 2 s, and cached. The benchmark uses US patents because they list examiner citations. It scores **paper recall**. Indian-patent recall would need Indian patents with examiner citations, which aren't covered yet.
 - **Pilot (3 battery patents, 23 queries each because of the free OpenAlex allowance):**
@@ -197,7 +215,7 @@ python3 -m bench.run --limit 9                  # run on each claim 1, score rec
 - **Field finding (80 battery patents):** only 5.1% of examiner citations are papers.
 
 ## Limits
-- Full texts are read only for open-access papers (arXiv and OpenAlex's open-access links), and only the closest ones (up to 15 a run). Paywalled papers and patents are judged on title and abstract. Indian patents are searched over their claims, but agents read only the title and abstract.
+- Full texts are read only for open-access papers (arXiv and OpenAlex's open-access links). By default every paper matched to a feature is read in full; set `max_deep_reads` in the run YAML to cap it, and `--quick` caps it at 8. Paywalled papers and patents are judged on title and abstract. Indian patents are searched over their claims, but agents read only the title and abstract.
 - Every document is read by an agent, so a run with 600 documents makes about 25 screener calls. Agent reading costs more than the old keyword ranking did.
 - Indian patents only. No other patent office is searched, by design.
 - No Mode A grid, no `resume`, and no element checkpoint yet.

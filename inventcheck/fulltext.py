@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import logging
 import os
 import re
 import threading
@@ -16,6 +17,7 @@ import time
 
 import requests
 
+logging.getLogger("pypdf").setLevel(logging.CRITICAL)  # malformed PDFs are common; failures fall back to the abstract
 UA = "inventcheck/0.2 (research tool; open-access full-text reader)"
 MAX_BYTES = 25 * 1024 * 1024
 MAX_CHARS = 120_000

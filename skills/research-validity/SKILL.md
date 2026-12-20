@@ -11,7 +11,7 @@ The engine is a Python CLI bundled with this plugin. The plugin root is two fold
 "<plugin-root>/scripts/inventcheck" <command>
 ```
 
-On first use the launcher creates a private virtualenv in the data home (`~/.inventcheck`, or `$INVENTCHECK_HOME`) and installs its dependencies. This takes about a minute and needs Python 3.9+.
+The launcher runs the engine with `uv run --frozen` from the plugin's committed `uv.lock`, so every package is pinned. It needs [uv](https://docs.astral.sh/uv/) and Python 3.10 or later; if uv is missing, the launcher says so, and you should tell the user to install it rather than installing anything yourself. Data lives in `~/.inventcheck` (or `$INVENTCHECK_HOME`).
 
 ## What it does
 - **Plan:** a fast worker splits the idea into 3–12 features (2–4 marked essential) and writes search queries. The orchestrator (strong model) reviews both.
@@ -25,7 +25,7 @@ On first use the launcher creates a private virtualenv in the data home (`~/.inv
   - Low: otherwise.
 - **Report:** the orchestrator writes a summary and up to 5 "where you may still have room" directions. Outputs are `report.md`, `report.html`, data JSON files and a run log.
 
-A run takes about 5–10 minutes. Agents read every document the search finds, and the full text of the closest open-access papers, in rounds led by the orchestrator. With the default setup, the agents run through the user's own `claude` login (`claude -p`, no tools), and that usage counts against their Claude plan, about $0.50–1.50 a run.
+A run takes about 5–10 minutes. Agents read every document the search finds, and the full text of every matched open-access paper, in rounds led by the orchestrator. With the default setup, the agents run through the user's own `claude` login (`claude -p`, no tools), and that usage counts against their Claude plan, about $0.50–1.50 a run.
 
 ## Workflow
 
